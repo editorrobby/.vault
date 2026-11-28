@@ -1,42 +1,38 @@
-# Image replacement guide: *Britain: Why the Instability?*
+# Image replacement guide: *Britain: Why the Instability?* (v2)
 
-Every image in the video is a **separate layer** loading its own file (see `assets/`).
-To replace one, drop a new file over the old one with the same name, or swap the layer.
-All text is live text, not part of any image. Keep replacements **cool-toned**: use a blue/navy
-duotone (Tint or Gradient Map in AE) on any photo so nothing turns warm.
+Every image is a **separate layer** loading its own file (see `assets/`); replace a file with the same name to swap it.
+All text is live text. **Characters are not images:** they are rigs built from shape layers (head, torso, arms, legs, hats, props)
+parented to nulls, so they can be animated and recoloured. Keep photos **cool-toned** (navy tint / gradient map).
 
 | # | Time | Current placeholder (file) | Suggested replacement | Notes |
 |---|------|----------------------------|-----------------------|-------|
-| 1 | 0:00 – 0:06 | `illustrations/westminster_light.svg`: Parliament + Big Ben silhouette | Cut-out photo of the Palace of Westminster / Elizabeth Tower (background removed) | Desaturate + navy duotone; keep the red crack shape layer on top |
-| 2 | 0:10 – 0:16 | `maps/uk_closeup.svg`: flat UK map | Vintage engraved map of the UK, or keep the flat map | Same aspect ratio (1000×1200) |
-| 3 | 0:10 – 0:16 | `illustrations/ballot_paper.svg`: blank ballot | Scan/photo of the real 2016 EU referendum ballot paper | If the scan has printed text, hide the ballot text layers; keep the red **X** shape |
-| 4 | 0:16 – 0:21 | `icons/pawn_grid_*.svg`: 100 pawn icons (52 red / 48 blue) | Keep. Optional: tiny crowd cut-outs | Grids are 3 aligned layers (base / leave / remain) |
-| 5 | 0:22 – 0:23 | `icons/eu_star_ring_blue.svg`: EU star ring | Keep, or an EU flag fabric texture | Low opacity in the background |
-| 6 | 0:24 – 0:34 | `fig_worker / fig_woman / fig_man_light.svg` (Leave side) | B&W cut-outs of a Leave campaign crowd / ordinary voters | Light-toned on the dark half |
-| 7 | 0:29 – 0:34 | `fig_suit / fig_young / fig_woman_ink.svg` (Remain side) | B&W cut-outs: business people, students, Remain marchers | Dark-toned on the light half |
-| 8 | 0:26 – 0:28 | Icons: passport, gavel, £ coin, border barrier | Photo cut-outs: blue UK passport, judge's gavel, £1 coin, border checkpoint barrier | Small, about 58 px inside the pills; icons may read better than photos at this size |
-| 9 | 0:31 – 0:33 | Icons: ship, chart, shield | Container ship at Dover, rising stock chart, shield | Same as above |
-| 10 | 0:35 – 0:37 | `maps/uk_closeup_light.svg`: UK map with crack | Keep, or a textured paper map | The crack is a shape layer (trim path) |
-| 11 | 0:38 – 0:40 | `illustrations/rosette_blue.svg`: party rosette (2 split halves) | Photo of a real Conservative rosette, or the party logo | Replace **both** halves (same file; each half is masked by a wipe) |
-| 12 | 0:40 – 0:49 | `portrait_cameron.svg`: placeholder bust | Press photo / official portrait of David Cameron | Circle crop, B&W or blue duotone, 400×400 |
-| 13 | 0:43 – 0:49 | `portrait_johnson.svg` | Photo of Boris Johnson (2016 Vote Leave campaign) | Same as above |
-| 14 | 0:43 – 0:49 | `portrait_gove.svg` | Photo of Michael Gove (2016 Vote Leave campaign) | Same as above |
-| 15 | 0:50 – 1:03 | `illustrations/rosette_red.svg`: party rosette | Photo of a Labour rosette (red rose) | |
-| 16 | 0:52 – 1:03 | `industrial_town_light.svg`: terraces, chimneys, pit head | Photo of a post-industrial northern English / Midlands town (terraced streets, colliery headframe, old mill) | 45% opacity behind the figures; blue duotone |
-| 17 | 0:52 – 1:03 | `fig_worker_light.svg` etc. (working-class voters) | Archive cut-outs of factory workers / miners | |
-| 18 | 0:56 – 1:03 | `westminster_light.svg` (small), `fig_suit / fig_young_light.svg` | Photo of Labour MPs in the Commons; young voters at the 2018–19 "People's Vote" marches | |
-| 19 | 1:07 – 1:09 | `westminster_ink.svg` | Photo of a packed House of Commons chamber during a Brexit vote | Under the big "HOW?" |
-| 20 | 1:09 – 1:12 | Card icons: handshake, passport | Lorries queueing at the Port of Dover; UK Border Force sign | Circle crop inside the navy disc |
-| 21 | 1:13 – 1:15 | `maps/ireland_republic.svg` + `northern_ireland.svg` | Keep the maps. Optional extra: photo of the open Irish border (road sign / bridge) | The border line is a shape layer |
-| 22 | 1:17 – 1:20 | Timeline portraits: Cameron, May, Johnson | Official portraits of David Cameron, Theresa May, Boris Johnson | 136 px circles |
-| 23 | 1:19 – 1:21 | `fig_protester_light.svg` × 5 | Real Brexit protest photos outside Parliament | If the photo already shows signs, hide the sign text layers |
-| 24 | 1:21 – 1:24 | `maps/europe_context.svg`, `eu27.svg`, `uk_europe.svg` | Keep (UK drifts away), or a shaded relief map | Keep all 3 aligned (1920×1080) |
-| 25 | 1:24 – end | `maps/uk_closeup_light.svg` (finale) | Keep, or a satellite night image of the UK | Crack shape on top |
-| 26 | Throughout | Decor: `pattern_fleur_*` (fleur-de-lis), `rose_window_*` (Gothic rose window), `haussmann_rail_*` (Paris iron balcony), `laurel_frame_*`, `nouveau_corner_*` | Optional: toile de Jouy texture, line art of the Notre-Dame rose window, Art Nouveau Métro ironwork (Guimard) | French heritage layer; keep it at low opacity |
-| 27 | Throughout | `decor/paper_grain.png` | Real paper / canvas scan | Overlay blend, about 80% |
+| 1 | 0:00 – 0:07 | `illustrations/westminster_light.svg`: Parliament + Big Ben | Cut-out photo of the Palace of Westminster | Navy duotone; storm cloud, rain and crack stay on top |
+| 2 | 0:00 – 0:07 | `decor/bigben_dial_dark.svg` + hour/minute hands | Line-art trace of the real Elizabeth Tower clock face | Hands are separate layers and rotate |
+| 3 | 0:00 – 0:07 | `illustrations/phone_box.svg`, `decor/railings_dark.svg` | Photo cut-out of a K6 red phone box; Westminster iron railings | |
+| 4 | 0:07 – 0:09 | `illustrations/bus_body.svg` + `bus_wheel.svg` | Side-on photo of a red Routemaster / New Routemaster | Keep wheels as separate layers so they spin; "BREXIT" is a text layer |
+| 5 | 0:09 – 0:12 | `illustrations/polling_station.svg` + `sign_board.svg` | Photo of a UK polling station (church hall / school) with its real sign | The sign text is a text layer |
+| 6 | 0:09 – 0:16 | `decor/postmark_navy.svg`, `decor/bunting.svg`, `icons/union_flag.svg` | Keep (graphic). Optional: real Union Jack bunting photo | |
+| 7 | 0:12 – 0:16 | `illustrations/ballot_paper.svg` + pencil shape | Scan of the real 2016 referendum ballot | Hide the ballot text layers if the scan has printed text |
+| 8 | 0:16 – 0:21 | `icons/pawn_grid_*.svg` | Keep, or tiny crowd cut-outs | |
+| 9 | 0:21 – 0:34 | Icons: passport, gavel, £ coin, barrier, ship, chart, shield | Photo cut-outs: blue UK passport, gavel, £1 coin, Dover border barrier, container ship | Small (about 58 px), so icons may read better |
+| 10 | 0:35 – 0:37 | `maps/uk_closeup.svg` (two halves split by a crack) | Textured / engraved UK map | Replace both halves (same file) |
+| 11 | 0:38 – 0:40 | `illustrations/rosette_blue.svg` (two halves) | Photo of a real Conservative rosette | |
+| 12 | 0:40 – 0:49 | `portrait_cameron / johnson / gove.svg` inside `decor/stamp_frame.svg` | 2016 campaign press photos, black-and-white or navy tint, square crop | They sit inside postage-stamp frames |
+| 13 | 0:47 – 0:50 | `illustrations/newspaper.svg` | Keep (masthead "The Daily Briton" is fictional, as text), or a real 24 June 2016 front page | Use a real paper's name only with permission |
+| 14 | 0:50 – 1:03 | `illustrations/rosette_red.svg` | Labour rose rosette photo | |
+| 15 | 0:52 – 1:03 | `illustrations/industrial_town_ink.svg` | Photo of a northern / Midlands ex-industrial town: terraced streets, colliery headframe | 26% opacity behind the characters |
+| 16 | 0:56 – 1:03 | `illustrations/london_skyline_ink.svg` + `london_eye_wheel_ink.svg` | London skyline silhouette photo | The Eye wheel is separate and rotates |
+| 17 | 1:07 – 1:09 | Commons benches (shape layers) | Photo of the green benches of the House of Commons | MPs are character rigs that bob up and down |
+| 18 | 1:09 – 1:15 | Card icons: handshake, passport; `maps/ireland_*.svg` | Lorries at Dover; UK Border Force sign; keep the Ireland map | Border line is a shape layer |
+| 19 | 1:16 – 1:21 | `decor/bigben_dial_light.svg`, `illustrations/door_no10.svg` | Photo of the No.10 Downing Street door | "10" is a text layer |
+| 20 | 1:17 – 1:20 | `portrait_cameron / may / johnson.svg` | Official portraits of Cameron, May, Johnson | Circle crop |
+| 21 | 1:19 – 1:21 | `illustrations/rain_cloud_light.svg` + protest signs | Keep; or real Brexit protest photos outside Parliament | Sign texts are text layers |
+| 22 | 1:21 – 1:24 | `maps/europe_context.svg`, `eu27.svg`, `uk_europe.svg` | Keep (UK drifts away) | |
+| 23 | 1:24 – end | `illustrations/fingerpost_post.svg` + `fingerpost_arm.svg`, `maps/uk_closeup_light.svg` | Photo of a traditional white British fingerpost | Arm texts are text layers |
+| 24 | Throughout | `decor/pattern_check_light.svg` (Prince of Wales check), `decor/pattern_tudor_dark.svg` (Tudor-rose damask), `decor/roundel_badge.svg` | Optional: real tweed / Prince of Wales check fabric scan; William Morris wallpaper scan | Low opacity |
+| 25 | Throughout | `decor/paper_grain.png` | Real paper scan | Overlay blend |
 
-**Fonts used** (all free Google Fonts, needed for the AE project): Playfair Display (700, 400 italic, 700 italic),
-Oswald (500/600), Barlow Condensed (500/600), Parisienne.
+**Fonts** (free Google Fonts): Libre Caslon Display, Libre Baskerville (700, italics), Oswald, Barlow Condensed, Pinyon Script.
 
-**Photo licensing:** official UK government / Parliament portraits are usually under the Open Government Licence or
-the Parliamentary Copyright licence (Wikimedia Commons lists the licence for each file). Check each one before publishing.
+**Photo licensing:** official UK government / Parliament portraits are usually under the Open Government Licence or the
+Parliamentary Copyright licence (Wikimedia Commons lists the licence for each file). Check each one before publishing.

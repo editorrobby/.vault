@@ -71,6 +71,40 @@ for k in range(14):
     f0 = rng.uniform(250, 900); am = np.abs(lp(rng.normal(0, 1, n), 4)); cw += bp(rng.normal(0, 1, n), f0, f0 * 1.6) * am
 S['crowd'] = stereo(norm(cw * env_ad(n, 0.35, 0.65, 1.2), 0.3))
 
+# --- v2 additions ---
+st = np.zeros(int(1.6 * SR))  # footsteps (soft heel taps)
+for i in range(6):
+    a = int(i * 0.27 * SR); tt_ = t_(0.07); c = lp(rng.normal(0, 1, len(tt_)), 900) * np.exp(-tt_ * 70) + 0.5 * np.sin(2 * np.pi * 140 * tt_) * np.exp(-tt_ * 60)
+    st[a:a + len(c)] += c * (0.7 + 0.3 * (i % 2))
+S['steps'] = stereo(norm(st, 0.35))
+n = int(3.0 * SR); rn = hp(rng.normal(0, 1, n), 1800) * 0.5 + bp(rng.normal(0, 1, n), 300, 1200) * 0.5
+for i in rng.integers(0, n - 2000, 90): rn[i:i + 300] += hp(rng.normal(0, 1, 300), 3000) * np.exp(-np.arange(300) / 50) * 3
+S['rain'] = stereo(norm(rn * env_ad(n, 0.25, 0.75, 1.0), 0.35))
+t = t_(2.6); th = lp(rng.normal(0, 1, len(t)), 220) * np.exp(-t * 1.4) * (1 + 0.6 * np.sin(2 * np.pi * 3 * t)) + 0.6 * hp(rng.normal(0, 1, len(t)), 2000) * np.exp(-t * 18)
+S['thunder'] = stereo(norm(th, 0.85))
+def tone(f, d):
+    tt_ = t_(d); y = np.sign(np.sin(2 * np.pi * f * tt_)) * 0.5 + np.sin(2 * np.pi * f * 1.5 * tt_) * 0.3
+    e = np.ones(len(tt_)); r = int(0.015 * SR); e[:r] = np.linspace(0, 1, r); e[-r:] = np.linspace(1, 0, r); return lp(y * e, 2500)
+hn = np.concatenate([tone(392, 0.13), np.zeros(int(0.07 * SR)), tone(392, 0.22)]) + np.concatenate([tone(494, 0.13), np.zeros(int(0.07 * SR)), tone(494, 0.22)])
+S['horn'] = stereo(norm(hn, 0.4))
+t = t_(1.3); f = 45 + 25 * t; bs = lp(np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * 0.6 + rng.normal(0, 0.3, len(t)), 400) * env_ad(len(t), 0.3, 0.7, 1.2)
+bs += sweep_bp(rng.normal(0, 1, len(t)), 300, 1800, 500) * env_ad(len(t), 0.5, 0.5, 2) * 0.6
+S['bus'] = stereo(norm(bs, 0.6))
+n = int(1.6 * SR); ch_ = np.zeros(n)
+for k in range(18):
+    f0 = rng.uniform(400, 1400); am = np.abs(lp(rng.normal(0, 1, n), 7)); ch_ += bp(rng.normal(0, 1, n), f0, f0 * 1.5) * am
+S['cheer'] = stereo(norm(ch_ * env_ad(n, 0.2, 0.8, 1.4), 0.35))
+n = int(2.2 * SR); mu = np.zeros(n)
+for k in range(16):
+    f0 = rng.uniform(180, 700); am = np.abs(lp(rng.normal(0, 1, n), 3)); mu += bp(rng.normal(0, 1, n), f0, f0 * 1.4) * am
+S['murmur'] = stereo(norm(mu * env_ad(n, 0.3, 0.7, 1.0), 0.32))
+t = t_(1.2); sr_ = bp(rng.normal(0, 1, len(t)), 120, 600) * (0.6 + 0.4 * np.sin(2 * np.pi * 0.9 * t)) * env_ad(len(t), 0.3, 0.7, 1)
+S['strain'] = stereo(norm(sr_, 0.3))
+ck = np.zeros(int(2.8 * SR))
+for i in range(22):
+    a = int(i * 0.125 * SR); tt_ = t_(0.03); c = np.sin(2 * np.pi * (3200 if i % 2 else 2400) * tt_) * np.exp(-tt_ * 160); ck[a:a + len(c)] += c
+S['clock'] = stereo(norm(ck, 0.3))
+
 for k, v in S.items(): wavfile.write(os.path.join(OUT, 'sfx', f'sfx_{k}.wav'), SR, (v * 32767).astype(np.int16))
 
 # ---- SFX track (single layer) ----

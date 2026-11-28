@@ -3,32 +3,6 @@ const C={ink:'#0B1430',navy:'#13224A',navy2:'#1B2D5E',blue:'#1F3F8F',blue2:'#2E5
 const svg=(w,h,b)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}">${b}</svg>\n`;
 const W=(p,s)=>fs.writeFileSync(p,s);
 
-/* ---------- FIGURES (tall thin silhouettes) ---------- */
-function figure(kind, col, det){
-  let b='';
-  const legs = kind==='woman'
-    ? `<path d="M92,330 L88,580 M108,330 L114,580" stroke="${col}" stroke-width="9" stroke-linecap="round" fill="none"/>`
-    : `<path d="M91,246 L87,420 L84,580 M109,246 L113,420 L117,580" stroke="${col}" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
-  b+=`<ellipse cx="100" cy="591" rx="50" ry="5" fill="${col}" opacity="0.18"/>`;
-  b+=legs+`<ellipse cx="80" cy="584" rx="14" ry="5" fill="${col}"/><ellipse cx="121" cy="584" rx="14" ry="5" fill="${col}"/>`;
-  const armsDown=`<path d="M73,104 L62,180 L66,250 M127,104 L138,180 L134,250" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
-  const armsUp=`<path d="M73,104 L88,40 L96,-4 M127,104 L112,40 L104,-4" stroke="${col}" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`;
-  b+= kind==='protester'?armsUp:armsDown;
-  if(kind==='woman') b+=`<path d="M74,98 Q100,90 126,98 L121,200 L142,332 L58,332 L79,200 Z" fill="${col}"/>`;
-  else if(kind==='worker') b+=`<path d="M66,98 Q100,88 134,98 L126,250 L74,250 Z" fill="${col}"/>`;
-  else b+=`<path d="M70,98 Q100,90 130,98 L124,250 L76,250 Z" fill="${col}"/>`;
-  b+=`<rect x="95" y="76" width="10" height="18" fill="${col}"/><circle cx="100" cy="62" r="17" fill="${col}"/>`;
-  if(kind==='woman') b+=`<circle cx="114" cy="50" r="9" fill="${col}"/><path d="M83,62 Q84,92 76,100 L90,96 Z" fill="${col}"/>`;
-  if(kind==='worker') b+=`<path d="M81,58 Q100,30 119,58 Z" fill="${det}"/><path d="M75,59 L125,59" stroke="${det}" stroke-width="5" stroke-linecap="round"/>`;
-  if(kind==='young') b+=`<path d="M82,58 Q100,32 118,58 Z" fill="${det}"/><circle cx="100" cy="38" r="5" fill="${det}"/><path d="M80,100 L84,200 M120,100 L116,200" stroke="${det}" stroke-width="4" stroke-linecap="round"/>`;
-  if(kind==='suit') b+=`<path d="M100,96 L94,104 L100,180 L106,104 Z" fill="${det}"/><rect x="128" y="250" width="34" height="26" rx="3" fill="${col}"/><path d="M138,250 L138,244 L152,244 L152,250" stroke="${col}" stroke-width="3" fill="none"/>`;
-  if(kind==='protester') b=`<g transform="translate(30,110)">${b}</g><rect x="20" y="0" width="220" height="110" rx="6" fill="${C.white}" stroke="${col}" stroke-width="6"/>`;
-  return kind==='protester'? svg(260,710,b) : svg(200,600,b);
-}
-for(const k of ['man','woman','worker','young','suit','protester']){
-  W(`assets/illustrations/fig_${k}_ink.svg`, figure(k,C.ink,C.blue2));
-  W(`assets/illustrations/fig_${k}_light.svg`, figure(k,C.paper2,C.red));
-}
 /* ---------- PAWNS ---------- */
 const pawn=c=>svg(60,80,`<circle cx="30" cy="17" r="12" fill="${c}"/><path d="M19,33 Q30,27 41,33 L50,73 Q30,80 10,73 Z" fill="${c}"/>`);
 W('assets/icons/pawn_red.svg',pawn(C.red));W('assets/icons/pawn_blue.svg',pawn(C.blue2));W('assets/icons/pawn_gray.svg',pawn('#4A5878'));W('assets/icons/pawn_light.svg',pawn(C.mist));
@@ -141,48 +115,6 @@ const star=(cx,cy,r,c)=>{let p='';for(let i=0;i<10;i++){const a=-Math.PI/2+i*Mat
 let s='';for(let i=0;i<12;i++){const a=i/12*Math.PI*2-Math.PI/2;s+=star(150+Math.cos(a)*110,150+Math.sin(a)*110,17,C.white);}
 W('assets/icons/eu_star_ring.svg', svg(300,300,s));
 
-/* ---------- FRENCH HERITAGE DECOR ---------- */
-const fleur=(c)=>`<g fill="${c}"><path d="M50,5 C62,20 64,40 56,58 L44,58 C36,40 38,20 50,5 Z"/><path d="M56,56 C66,40 82,34 92,42 C98,48 94,58 86,56 C90,50 84,44 76,48 C68,52 64,60 60,64 Z"/><path d="M44,56 C34,40 18,34 8,42 C2,48 6,58 14,56 C10,50 16,44 24,48 C32,52 36,60 40,64 Z"/><rect x="33" y="58" width="34" height="7" rx="2"/><path d="M44,65 L40,82 C46,77 48,79 50,92 C52,79 54,77 60,82 L56,65 Z"/></g>`;
-W('assets/decor/fleur_de_lis.svg', svg(100,100,fleur(C.blue)));
-function pattern(bg,c,op){
-  return svg(1920,1080,`<defs><pattern id="p" width="140" height="140" patternUnits="userSpaceOnUse"><g opacity="${op}"><g transform="translate(55,55) scale(0.3)">${fleur(c)}</g><g transform="translate(125,125) scale(0.3)">${fleur(c)}</g><path d="M70,0 L74,4 L70,8 L66,4 Z M0,70 L4,74 L0,78 L-4,74 Z M140,70 L144,74 L140,78 L136,74 Z M70,140 L74,136 L70,132 L66,136 Z" fill="${c}"/><path d="M0,140 L140,0" stroke="${c}" stroke-width="0.8" opacity="0.5"/></g></pattern></defs><rect width="1920" height="1080" fill="url(#p)"/>`);
-}
-W('assets/decor/pattern_fleur_light.svg', pattern(null,C.blue,0.07));
-W('assets/decor/pattern_fleur_dark.svg', pattern(null,'#9FB4E3',0.06));
-// Gothic rose window (Notre-Dame inspired)
-function rose(c){
-  let b=`<g fill="none" stroke="${c}" stroke-width="3">`;
-  for(const r of [490,476,400,300,292,190,90,40]) b+=`<circle cx="500" cy="500" r="${r}"/>`;
-  for(let i=0;i<24;i++){const a=i/24*Math.PI*2; b+=`<path d="M${500+Math.cos(a)*90},${500+Math.sin(a)*90} L${500+Math.cos(a)*476},${500+Math.sin(a)*476}"/>`; b+=`<circle cx="${500+Math.cos(a+Math.PI/24)*438}" cy="${500+Math.sin(a+Math.PI/24)*438}" r="30"/>`;}
-  for(let i=0;i<12;i++){const a=i/12*Math.PI*2; const cx=500+Math.cos(a)*350,cy=500+Math.sin(a)*350; b+=`<circle cx="${cx}" cy="${cy}" r="44"/>`; for(let k=0;k<4;k++){const q=k*Math.PI/2+a; b+=`<circle cx="${cx+Math.cos(q)*20}" cy="${cy+Math.sin(q)*20}" r="18"/>`;}}
-  for(let i=0;i<8;i++){const a=i/8*Math.PI*2; b+=`<circle cx="${500+Math.cos(a)*140}" cy="${500+Math.sin(a)*140}" r="50"/>`;}
-  return svg(1000,1000,b+'</g>');
-}
-W('assets/decor/rose_window_dark.svg', rose('#9FB4E3'));
-W('assets/decor/rose_window_light.svg', rose(C.blue));
-// Haussmann wrought-iron balcony strip
-function rail(c){
-  let b=`<g fill="none" stroke="${c}" stroke-width="4"><path d="M0,10 L1920,10 M0,20 L1920,20 M0,150 L1920,150 M0,160 L1920,160"/>`;
-  for(let x=0;x<1920;x+=120){ b+=`<path d="M${x},20 L${x},150"/><circle cx="${x+60}" cy="85" r="26"/><circle cx="${x+60}" cy="85" r="9"/>`;
-    b+=`<path d="M${x+60},20 Q${x+60},50 ${x+34},70 M${x+60},20 Q${x+60},50 ${x+86},70 M${x+60},150 Q${x+60},120 ${x+34},100 M${x+60},150 Q${x+60},120 ${x+86},100"/>`;
-    b+=`<path d="M${x+8},40 Q${x+30},40 ${x+30},60 Q${x+30},74 ${x+18},74 M${x+112},40 Q${x+90},40 ${x+90},60 Q${x+90},74 ${x+102},74 M${x+8},130 Q${x+30},130 ${x+30},110 Q${x+30},96 ${x+18},96 M${x+112},130 Q${x+90},130 ${x+90},110 Q${x+90},96 ${x+102},96"/>`;}
-  return svg(1920,170,b+'</g>');
-}
-W('assets/decor/haussmann_rail_dark.svg', rail('#9FB4E3'));
-W('assets/decor/haussmann_rail_light.svg', rail(C.blue));
-// Laurel medallion frame
-function laurel(c){
-  let b=`<g fill="none" stroke="${c}" stroke-width="3"><circle cx="250" cy="250" r="212"/><circle cx="250" cy="250" r="202"/></g>`;
-  for(const side of [-1,1]) for(let i=0;i<14;i++){const a=Math.PI/2+side*(0.25+i*0.17); const x=250+Math.cos(a)*228,y=250+Math.sin(a)*228; const deg=a*180/Math.PI+(side>0?-60:60);
-    b+=`<ellipse cx="${x}" cy="${y}" rx="18" ry="7" transform="rotate(${deg} ${x} ${y})" fill="${c}"/>`;}
-  b+=`<circle cx="250" cy="482" r="8" fill="${c}"/>`;
-  return svg(500,500,b);
-}
-W('assets/decor/laurel_frame_light.svg', laurel('#5E77AE'));
-W('assets/decor/laurel_frame_dark.svg', laurel('#9FB4E3'));
-// Art-nouveau corner ornament (one corner; mirror via scale in layout)
-W('assets/decor/nouveau_corner_light.svg', svg(200,200,`<g fill="none" stroke="${C.blue}" stroke-width="4" stroke-linecap="round"><path d="M10,190 L10,40 Q10,10 40,10 L190,10"/><path d="M24,190 L24,60 Q24,24 60,24 L190,24" opacity="0.6"/><path d="M40,40 Q80,40 80,80 Q80,110 55,110 Q36,110 36,92 Q36,78 52,78"/><path d="M40,40 Q40,80 80,80"/><circle cx="40" cy="40" r="7" fill="${C.red}" stroke="none"/></g>`));
-W('assets/decor/nouveau_corner_dark.svg', svg(200,200,`<g fill="none" stroke="#9FB4E3" stroke-width="4" stroke-linecap="round"><path d="M10,190 L10,40 Q10,10 40,10 L190,10"/><path d="M24,190 L24,60 Q24,24 60,24 L190,24" opacity="0.6"/><path d="M40,40 Q80,40 80,80 Q80,110 55,110 Q36,110 36,92 Q36,78 52,78"/><path d="M40,40 Q40,80 80,80"/><circle cx="40" cy="40" r="7" fill="${C.red}" stroke="none"/></g>`));
 console.log('art done');
 
 /* ---------- extras ---------- */

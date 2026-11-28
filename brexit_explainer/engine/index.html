@@ -2,13 +2,13 @@
 <link rel="stylesheet" href="../node_modules/@fontsource/oswald/500.css"><link rel="stylesheet" href="../node_modules/@fontsource/oswald/600.css">
 <link rel="stylesheet" href="../node_modules/@fontsource/playfair-display/700.css"><link rel="stylesheet" href="../node_modules/@fontsource/playfair-display/400-italic.css"><link rel="stylesheet" href="../node_modules/@fontsource/playfair-display/700-italic.css">
 <link rel="stylesheet" href="../node_modules/@fontsource/barlow-condensed/500.css"><link rel="stylesheet" href="../node_modules/@fontsource/barlow-condensed/600.css">
-<link rel="stylesheet" href="../node_modules/@fontsource/parisienne/400.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/pinyon-script/400.css"><link rel="stylesheet" href="../node_modules/@fontsource/libre-caslon-display/400.css"><link rel="stylesheet" href="../node_modules/@fontsource/libre-baskerville/400-italic.css"><link rel="stylesheet" href="../node_modules/@fontsource/libre-baskerville/700.css"><link rel="stylesheet" href="../node_modules/@fontsource/libre-baskerville/700-italic.css">
 <style>html,body{margin:0;background:#000}#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:#0D1733}.t{white-space:pre;position:absolute}</style>
 </head><body><div id="stage"></div>
 <script src="engine.js"></script><script src="../scenes/ni_border.js"></script><script src="../scenes/scenes.js"></script>
 <script>
 (async()=>{
-  const fams=[["Oswald",500],["Oswald",600],["Playfair Display",700],["Barlow Condensed",500],["Barlow Condensed",600],["Parisienne",400]];
+  const fams0=0; const fams=[["Oswald",500],["Oswald",600],["Playfair Display",700],["Barlow Condensed",500],["Barlow Condensed",600],["Pinyon Script",400],["Libre Caslon Display",400],["Libre Baskerville",700]]; await document.fonts.load("italic 400 40px 'Libre Baskerville'"); await document.fonts.load("italic 700 40px 'Libre Baskerville'");
   await Promise.all(fams.map(([f,w])=>document.fonts.load(`${w} 40px '${f}'`))); await document.fonts.load(`italic 400 40px 'Playfair Display'`); await document.fonts.load(`italic 700 40px 'Playfair Display'`);
   Engine.build(PROJECT,document.getElementById('stage'));
   await Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;})));

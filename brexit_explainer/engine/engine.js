@@ -49,13 +49,24 @@ function build(project,root){
     else if(!L.anchor){ const al=L.align||'center'; L.anchor=[al==='left'?0:al==='right'?w:w/2,h/2]; }
   }
 }
-function prop(L,name,t,def){ const k=L.k&&L.k[name]; return k?sample(k,t):def; }
+function oscVal(o,t){ // additive looping motion (AE: one expression per property)
+  if(t<o.t0||t>o.t1+ (o.ramp||0.25)) return 0;
+  const r=o.ramp??0.25; let g=1; if(r>0){ g=Math.min(1,(t-o.t0)/r, Math.max(0,(o.t1+r-t)/r)); g=g*g*(3-2*g); }
+  const ph=(t-o.t0)*o.f+(o.ph||0)/(2*Math.PI);
+  let w= o.type==='saw'? (ph-Math.floor(ph)) : o.type==='abs'? Math.abs(Math.sin(ph*Math.PI*2)) : Math.sin(ph*Math.PI*2);
+  if(o.type==='saw') g=1;
+  return w*g;
+}
+function prop(L,name,t,def){ const k=L.k&&L.k[name]; let v=k?sample(k,t):def;
+  if(L.osc) for(const o of L.osc){ if(o.p!==name) continue; const w=oscVal(o,t); if(!w) continue;
+    v=Array.isArray(v)? v.map((x,i)=>x+(Array.isArray(o.amp)?o.amp[i]:o.amp)*w) : v+o.amp*w; }
+  return v; }
 function seek(t){
   for(const L of P.layers){ const el=els[L.id];
     const vis = t>=L.in && t<L.out; el.style.display=vis?'block':'none'; if(!vis)continue;
     const pos=prop(L,'position',t,[L.x||0,L.y||0]); let sc=prop(L,'scale',t,L.scale||[100,100]); if(!Array.isArray(sc))sc=[sc,sc];
     let rot=prop(L,'rotation',t,L.rotation||0); if(L.wiggle){const w=L.wiggle; if(t>w[0]) rot+=noise(t*w[3],w[4]||1)*w[2]*Math.min(1,(t-w[0])/0.3)*(t<w[1]?1:Math.max(0,1-(t-w[1])/0.3));}
-    const op=prop(L,'opacity',t,L.opacity??100);
+    const op=Math.max(0,Math.min(100,prop(L,'opacity',t,L.opacity??100)));
     el.style.transform=`translate(${pos[0]}px,${pos[1]}px) rotate(${rot}deg) scale(${sc[0]/100},${sc[1]/100}) translate(${-L.anchor[0]}px,${-L.anchor[1]}px)`;
     if(L.type!=='group') el.style.opacity=op/100;
     if(L.k&&L.k.wipe || L.wipe!=null){ const v=prop(L,'wipe',t,L.wipe??100); const r=100-v; const d=L.wipeDir||'l';
