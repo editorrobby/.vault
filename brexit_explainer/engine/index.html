@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8">
+<link rel="stylesheet" href="../node_modules/@fontsource/oswald/500.css"><link rel="stylesheet" href="../node_modules/@fontsource/oswald/600.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/playfair-display/700.css"><link rel="stylesheet" href="../node_modules/@fontsource/playfair-display/400-italic.css"><link rel="stylesheet" href="../node_modules/@fontsource/playfair-display/700-italic.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/barlow-condensed/500.css"><link rel="stylesheet" href="../node_modules/@fontsource/barlow-condensed/600.css">
+<link rel="stylesheet" href="../node_modules/@fontsource/parisienne/400.css">
+<style>html,body{margin:0;background:#000}#stage{position:relative;width:1920px;height:1080px;overflow:hidden;background:#0D1733}.t{white-space:pre;position:absolute}</style>
+</head><body><div id="stage"></div>
+<script src="engine.js"></script><script src="../scenes/ni_border.js"></script><script src="../scenes/scenes.js"></script>
+<script>
+(async()=>{
+  const fams=[["Oswald",500],["Oswald",600],["Playfair Display",700],["Barlow Condensed",500],["Barlow Condensed",600],["Parisienne",400]];
+  await Promise.all(fams.map(([f,w])=>document.fonts.load(`${w} 40px '${f}'`))); await document.fonts.load(`italic 400 40px 'Playfair Display'`); await document.fonts.load(`italic 700 40px 'Playfair Display'`);
+  Engine.build(PROJECT,document.getElementById('stage'));
+  await Promise.all([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r;})));
+  const q=new URLSearchParams(location.search); Engine.seek(parseFloat(q.get('t')||'0'));
+  window.READY=true;
+})();
+</script></body></html>
