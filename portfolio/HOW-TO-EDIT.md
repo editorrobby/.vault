@@ -13,6 +13,7 @@ portfolio/
 ├── index.html      ← the content: text, links, video cards
 ├── style.css       ← the look: colours, sizes, animations (SETTINGS at the very top)
 ├── script.js       ← the behaviour: popup, filters, navbar (SETTINGS at the very top)
+├── libs/           ← Lenis, a small free library for smooth scrolling (don't edit)
 ├── HOW-TO-EDIT.md  ← this guide
 └── assets/
     ├── logo/        ← logo.mp4 goes here
@@ -159,6 +160,8 @@ Open `script.js` for behaviour settings in **SETTINGS** at the top:
 | Contact links glow in their brand colour | `style.css` → 8. CONTACT (`--brand` on each link) |
 | Footer letters climb in, a light sweeps across, and a round light follows the mouse | `style.css` → 9. FOOTER, `script.js` → 12. FOOTER, `--footer-light-size` in SETTINGS |
 | Theme button (bottom-right corner) | `style.css` → 2. SCROLL PROGRESS LINE + THEME BUTTON |
+| Smooth scrolling | `smoothness` in `script.js` SETTINGS (lower = smoother, 1 = off) |
+| Navbar link glows blue for the section you're on | `style.css` → 3. NAVBAR (`--glow-blue` in SETTINGS) |
 
 ### A note on sizes
 Sizes use `%`, `vw` (1% of screen width) and `vh` (1% of screen height), so the
@@ -171,9 +174,10 @@ big monitors.
 
 ## 7. Light & dark theme
 
-The site starts in the visitor's device theme (light or dark). The round
-sun/moon button in the bottom-right corner lets them switch (the new theme
-spreads out in a circle), and the site remembers their choice.
+The site always opens in **dark** theme. Visitors can switch with the round
+sun/moon button in the bottom-right corner (the new theme spreads out in a circle).
+To open in light theme instead, change `"dark"` to `"light"` in the small script
+near the top of `index.html` (marked ✏️).
 
 ---
 

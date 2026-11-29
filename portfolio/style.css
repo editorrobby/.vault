@@ -47,6 +47,7 @@
   --nav-glass-page: rgba(236, 236, 236, 0.6);       /* resting, over page */
   --nav-glass-scrolling: rgba(255, 255, 255, 0.85); /* while scrolling */
   --nav-border: rgba(20, 20, 20, 0.08);
+  --glow-blue: rgba(36, 80, 255, 0.55); /* glow behind the current navbar link / active filter */
 
   /* ---- Fonts ---- */
   --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
@@ -66,7 +67,7 @@
   --ease-heavy: cubic-bezier(0.7, 0, 0.12, 1);  /* slow start, heavy landing (footer) */
 
   /* ---- Footer name ---- */
-  --footer-name-visible: 0.6em;  /* how much of the name shows before it is cut (0.73em = full letters) */
+  --footer-name-visible: 0.88em; /* height of the footer name area (0.88em = full letters + room to lift) */
   --footer-name-weight: 400;     /* 300 = thin, 400 = regular, 600 = bold */
   --footer-light-size: 22vw;     /* size of the round light that follows the mouse */
 }
@@ -89,6 +90,7 @@
   --nav-glass-page: rgba(20, 20, 22, 0.6);
   --nav-glass-scrolling: rgba(44, 44, 46, 0.88);
   --nav-border: rgba(255, 255, 255, 0.1);
+  --glow-blue: rgba(111, 140, 255, 0.7);
 }
 
 /* Lets the footer light grow and shrink smoothly */
@@ -109,6 +111,12 @@
 html {
   scroll-behavior: smooth;
 }
+
+/* Smooth scrolling (Lenis library, set up in script.js) */
+html.lenis,
+html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
 
 body {
   background: var(--bg);
@@ -154,7 +162,7 @@ header {
   font-weight: 500;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--accent-2);
 }
 
 
@@ -168,7 +176,7 @@ header {
   width: 100%;
   height: 2px;
   z-index: 60;
-  background: var(--accent);
+  background: var(--accent-2);
   transform: scaleX(0);
   transform-origin: left;
 }
@@ -281,32 +289,25 @@ header {
   display: inline-block;
   font-size: clamp(12px, 0.95vw, 15px);
   font-weight: 500;
-  transition: transform var(--hover-time) var(--ease);
+  transition: transform var(--hover-time) var(--ease), color 0.5s, text-shadow 0.5s;
 }
 
 .nav-links a:hover {
   transform: translateY(-8%);
+  text-shadow: 0 0 0.8em currentColor;
 }
 
-/* Orange underline: grows on hover, stays on the current section */
-.nav-links a::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -0.45em;
-  width: 100%;
-  height: 1.5px;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform var(--hover-time) var(--ease);
+/* The link for the section you're on glows softly in blue */
+.nav-links a.is-current {
+  color: var(--accent-2);
+  text-shadow: 0 0 0.5em var(--glow-blue), 0 0 1.4em var(--glow-blue);
 }
 
-.nav-links a:hover::after,
-.nav-links a.is-current::after {
-  transform: scaleX(1);
-  transform-origin: left;
+/* Over the banner the text is white, so the current link glows white-blue */
+.nav:not(.is-on-page):not(.is-scrolling) .nav-links a.is-current {
+  color: #fff;
 }
+
 
 /* Round logo video (left side) */
 .logo {
@@ -485,25 +486,6 @@ header {
   align-items: flex-end;
   flex-wrap: wrap;
   gap: 3vh 4%;
-  padding-bottom: 3vh;
-}
-
-/* Divider line that draws itself from left to right */
-.work-head::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 1px;
-  background: var(--line);
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 1.4s var(--ease) 0.2s;
-}
-
-.work-head.is-visible::after {
-  transform: scaleX(1);
 }
 
 .work-title {
@@ -520,7 +502,7 @@ header {
   color: var(--muted);
 }
 
-/* Filter buttons + the orange line that slides to the active one */
+/* Filter buttons: the active one turns blue and glows */
 .filters {
   position: relative;
   display: flex;
@@ -536,19 +518,13 @@ header {
   transition: color var(--hover-time);
 }
 
-.filter:hover,
-.filter.is-active {
+.filter:hover {
   color: var(--text);
 }
 
-.filter-indicator {
-  position: absolute;
-  left: 0;
-  bottom: -3.1vh; /* sits on the divider line */
-  width: 0;
-  height: 1.5px;
-  background: var(--accent);
-  transition: left 0.5s var(--ease), width 0.5s var(--ease);
+.filter.is-active {
+  color: var(--accent-2);
+  text-shadow: 0 0 0.5em var(--glow-blue), 0 0 1.4em var(--glow-blue);
 }
 
 /* Pinterest-style board: cards flow down in columns */
@@ -657,7 +633,7 @@ header {
 .card:hover .card-play,
 .card:focus-visible .card-play { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 .card:hover .card-title,
-.card:focus-visible .card-title { color: var(--accent); transform: translateX(3%); }
+.card:focus-visible .card-title { color: var(--accent-2); transform: translateX(3%); }
 
 
 /* ==============================================================
@@ -761,7 +737,7 @@ header {
   display: inline-block;
   font-size: clamp(10px, 0.75vw, 12px);
   font-weight: 500;
-  color: var(--accent);
+  color: var(--accent-2);
   transition: transform 0.5s var(--ease);
 }
 
@@ -781,7 +757,7 @@ header {
 }
 
 .service:hover .service-name {
-  color: var(--accent);
+  color: var(--accent-2);
   transform: translateY(-6%);
 }
 
@@ -807,8 +783,8 @@ header {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 1.6vh 2.4vw;
-  margin-top: 3vh;
+  gap: 1.6vh 4.5vw;
+  margin-top: 3.4vh;
 }
 
 .contact-link {
@@ -816,8 +792,6 @@ header {
   display: flex;
   align-items: center;
   gap: 0.55em;
-  padding: 0.55em 1em;
-  border-radius: 999px;
   font-size: clamp(15px, 1.45vw, 23px);
   font-weight: 600;
   letter-spacing: -0.01em;
@@ -827,8 +801,6 @@ header {
   transition:
     opacity 0.8s var(--ease) var(--delay, 0s),
     transform 0.8s var(--ease) var(--delay, 0s),
-    background-color var(--hover-time),
-    box-shadow var(--hover-time),
     filter var(--hover-time);
 }
 
@@ -840,7 +812,7 @@ header {
 /* Once visible, hover follows the mouse quickly (no stagger delay) */
 .contact-links.is-visible .contact-link:hover {
   transition-delay: 0s;
-  transition-duration: 0.25s, 0.25s, var(--hover-time), var(--hover-time), var(--hover-time);
+  transition-duration: 0.25s, 0.25s, var(--hover-time);
 }
 
 .contact-link svg {
@@ -850,14 +822,11 @@ header {
   transition: transform 0.5s var(--ease);
 }
 
-/* GLOW on hover, in each brand's own colour */
+/* GLOW on hover: the text and icon glow in the brand's own colour */
 .contact-link:hover {
-  background: color-mix(in srgb, var(--brand) 12%, transparent);
-  box-shadow:
-    0 0 0 1px color-mix(in srgb, var(--brand) 35%, transparent),
-    0 0 1.6em color-mix(in srgb, var(--brand) 45%, transparent),
-    0 0 4em color-mix(in srgb, var(--brand) 25%, transparent);
-  filter: drop-shadow(0 0 0.45em color-mix(in srgb, var(--brand) 55%, transparent));
+  filter:
+    drop-shadow(0 0 0.3em color-mix(in srgb, var(--brand) 80%, transparent))
+    drop-shadow(0 0 1em color-mix(in srgb, var(--brand) 55%, transparent));
 }
 
 .contact-link:hover svg {
@@ -894,7 +863,7 @@ header {
    9. FOOTER
    ============================================================== */
 .footer {
-  padding-top: 9vh;
+  padding: 9vh 0 3vh;
   overflow: hidden;
 }
 
@@ -919,11 +888,12 @@ header {
 .footer-name-wrap {
   font-size: 30vw; /* rough size until script.js fits it exactly */
   height: var(--footer-name-visible);
+  padding-top: 0.08em; /* room for letters to lift on hover */
   overflow: hidden;
   cursor: default;
   transition: --light-r 0.7s var(--ease);
-  -webkit-mask-image: linear-gradient(to bottom, #000 15%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 15%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 35%, rgba(0, 0, 0, 0.35) 100%);
+  mask-image: linear-gradient(to bottom, #000 35%, rgba(0, 0, 0, 0.35) 100%);
 }
 
 .footer-name {
@@ -1273,10 +1243,6 @@ header {
     gap: 6vw;
   }
 
-  .filter-indicator {
-    bottom: -0.4vh;
-  }
-
   .card-meta {
     flex-direction: column;
     gap: 0.4vh;
@@ -1307,7 +1273,7 @@ header {
   }
 
   .contact-links {
-    gap: 1vh 2vw;
+    gap: 2.4vh 7vw;
   }
 
   .popup-box {

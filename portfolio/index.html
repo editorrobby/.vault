@@ -13,15 +13,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
 
-  <!-- Picks light or dark theme BEFORE the page draws, so there is no flash.
-       It uses the visitor's saved choice, otherwise their device setting. -->
+  <!-- ✏️ The site always opens in DARK theme. Change "dark" to "light" to open in light.
+       Visitors can still switch with the round button in the bottom-right corner. -->
   <script>
-    (function () {
-      var saved = null;
-      try { saved = localStorage.getItem("theme"); } catch (e) {}
-      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
-    })();
+    document.documentElement.setAttribute("data-theme", "dark");
   </script>
 
   <link rel="stylesheet" href="style.css">
@@ -63,7 +58,8 @@
        ========================================================= -->
   <header class="hero" id="home">
     <!-- ✏️ SHOWREEL: put your file at assets/showreel/showreel.mp4 -->
-    <video class="hero-video" src="assets/showreel/showreel.mp4" autoplay muted loop playsinline></video>
+    <!-- Loops forever; script.js restarts it if the browser ever pauses it -->
+    <video class="hero-video" src="assets/showreel/showreel.mp4" autoplay muted loop playsinline preload="auto" disablepictureinpicture></video>
 
     <div class="hero-content">
       <!-- ✏️ Your name. The letters animate in one by one automatically. -->
@@ -94,9 +90,7 @@
           <button class="filter is-active" data-filter="all">All</button>
           <button class="filter" data-filter="long-form">Long-form</button>
           <button class="filter" data-filter="reels">Reels</button>
-          <button class="filter" data-filter="saas">SaaS</button>
-          <span class="filter-indicator" id="filterIndicator"></span>
-        </div>
+          <button class="filter" data-filter="saas">SaaS</button>        </div>
       </div>
 
       <div class="board" id="board">
@@ -387,6 +381,8 @@
     </div>
   </div>
 
+  <!-- Lenis: makes mouse-wheel scrolling smooth (small free library, kept in libs/) -->
+  <script src="libs/lenis.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

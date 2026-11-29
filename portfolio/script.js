@@ -4,6 +4,7 @@
    What's in here (each part is its own small function):
      0. SETTINGS              ← easy things to change
      1. Theme switch (light / dark, circle animation)
+     1b. Smooth scrolling
      2. Scroll progress line
      3. Navbar (glass on scroll, current section, colour over banner)
      4. Banner (name animation, showreel, scroll effects)
@@ -27,7 +28,7 @@ const SETTINGS = {
   parallaxName: 0.2,             // how much the banner name drifts up on scroll (0 = off)
   nameSpreadOnScroll: 0.25,      // how far the banner letters spread apart as you scroll (0 = off)
   closePopupWhenVideoEnds: true, // close the popup automatically when the video finishes
-  rememberTheme: true,           // remember the visitor's light/dark choice
+  smoothness: 0.08,              // smooth scrolling: lower = smoother and floatier, 1 = off
   cardStagger: 0.1,              // seconds between cards in the same row fading in
   cardTilt: 5,                   // how much thumbnails tilt toward the mouse, in degrees (0 = off)
   aboutOrangeLetters: 10,        // how many of the newest lit About letters glow orange
@@ -59,9 +60,8 @@ function onScrollFrame(fn) {
 
 /* ==============================================================
    1. THEME SWITCH
-   The starting theme is set in <head> (saved choice, or the
-   device's setting). The button spreads the new theme out in a
-   circle where supported.
+   The site opens in dark theme (set in <head> of index.html).
+   The button spreads the new theme out in a circle where supported.
    ============================================================== */
 function setupThemeSwitch() {
   const root = document.documentElement;
@@ -69,9 +69,6 @@ function setupThemeSwitch() {
 
   function apply(theme) {
     root.setAttribute("data-theme", theme);
-    if (SETTINGS.rememberTheme) {
-      try { localStorage.setItem("theme", theme); } catch (e) {}
-    }
   }
 
   button.addEventListener("click", () => {
@@ -96,12 +93,36 @@ function setupThemeSwitch() {
       );
     });
   });
+}
 
-  // If the visitor hasn't picked a theme, follow their device when it changes
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", (event) => {
-    let saved = null;
-    try { saved = localStorage.getItem("theme"); } catch (e) {}
-    if (!saved) root.setAttribute("data-theme", event.matches ? "dark" : "light");
+
+/* ==============================================================
+   1b. SMOOTH SCROLLING
+   Uses the small Lenis library (libs/lenis.min.js) to make mouse-wheel
+   scrolling glide smoothly. Phones keep their normal touch scrolling.
+   ============================================================== */
+let smoothScroll = null;
+
+function setupSmoothScroll() {
+  if (reduceMotion || !window.Lenis || SETTINGS.smoothness >= 1) return;
+
+  smoothScroll = new Lenis({ lerp: SETTINGS.smoothness });
+
+  function frame(time) {
+    smoothScroll.raf(time);
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+
+  // Navbar links, logo and "Back to top" glide to their section too
+  $$('a[href^="#"]').forEach((link) => {
+    link.addEventListener("click", (event) => {
+      const id = link.getAttribute("href");
+      const target = id === "#home" ? 0 : $(id);
+      if (target === null) return;
+      event.preventDefault();
+      smoothScroll.scrollTo(target, { offset: target === 0 ? 0 : -innerHeight * 0.1, duration: 1.4 });
+    });
   });
 }
 
@@ -186,6 +207,19 @@ function setupBanner() {
   video.addEventListener("playing", () => video.classList.add("is-ready"));
   if (!video.paused) video.classList.add("is-ready");
 
+  // Keep the showreel playing non-stop: if the browser pauses it (to save
+  // power, after switching tabs, etc.) start it again straight away
+  const keepPlaying = () => {
+    if (video.paused && video.readyState > 0 && !video.error) {
+      const playing = video.play();
+      if (playing) playing.catch(() => {});
+    }
+  };
+  video.addEventListener("pause", keepPlaying);
+  video.addEventListener("ended", () => { video.currentTime = 0; keepPlaying(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) keepPlaying(); });
+  window.addEventListener("scroll", keepPlaying, { passive: true });
+
   if (reduceMotion) return;
 
   // On scroll: video moves slower and zooms a little, the letters spread
@@ -247,25 +281,12 @@ function splitWords() {
 function setupFilters() {
   const buttons = $$(".filter");
   const cards = $$(".card");
-  const indicator = $("#filterIndicator");
-
-  // Slide the orange line under the active button
-  function moveIndicator() {
-    const active = $(".filter.is-active");
-    indicator.style.left = active.offsetLeft + "px";
-    indicator.style.width = active.offsetWidth + "px";
-  }
-
-  moveIndicator();
-  window.addEventListener("resize", moveIndicator);
-  if (document.fonts) document.fonts.ready.then(moveIndicator);
 
   buttons.forEach((button) => {
     button.addEventListener("click", () => {
       const filter = button.dataset.filter;
 
       buttons.forEach((b) => b.classList.toggle("is-active", b === button));
-      moveIndicator();
 
       // 1) shrink every card away
       cards.forEach((card) => card.classList.add("is-fading"));
@@ -327,6 +348,7 @@ function setupPopup() {
     popup.classList.add("is-open");
     popup.setAttribute("aria-hidden", "false");
     document.body.classList.add("no-scroll");
+    if (smoothScroll) smoothScroll.stop();
 
     // Start playing with sound (allowed because the visitor clicked)
     video.muted = false;
@@ -340,6 +362,7 @@ function setupPopup() {
     popup.classList.remove("is-open");
     popup.setAttribute("aria-hidden", "true");
     document.body.classList.remove("no-scroll");
+    if (smoothScroll) smoothScroll.start();
     video.pause();
     // Clear the video after the fade-out so it stops loading
     setTimeout(() => {
@@ -533,11 +556,11 @@ function fitFooterName() {
   const last = ctx.measureText(text[text.length - 1]);
   const spaceLeft = -first.actualBoundingBoxLeft;
   const spaceRight = last.width - last.actualBoundingBoxRight;
-  const inkWidth = width - spaceLeft - spaceRight;
+  const inkWidth = (width - spaceLeft - spaceRight) * 1.004; // tiny safety margin so edges are never clipped
 
   // Font size in vw so it keeps fitting when the window is resized
   footerWrap.style.fontSize = `${(100 / inkWidth) * 100}vw`;
-  footerName.style.marginLeft = `${-spaceLeft / 100}em`;
+  footerName.style.marginLeft = `${-spaceLeft / 100 + 0.002 * inkWidth / 100}em`;
 }
 
 /* Moves the round light to a point on the screen. Each letter gets the
@@ -617,6 +640,7 @@ function setupFooter() {
    START EVERYTHING
    ============================================================== */
 setupThemeSwitch();
+setupSmoothScroll();
 setupScrollProgress();
 setupNavbar();
 setupBanner();
