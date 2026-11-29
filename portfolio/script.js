@@ -873,7 +873,7 @@ function wobbleFooterLight() {
 
   function step(now) {
     const t = now / 1000;
-    const size = innerWidth * (innerWidth <= 700 ? 0.4 : 0.22) * SETTINGS.footerWobble;
+    const size = innerWidth * (innerWidth <= 700 ? 0.7 : 0.38) * SETTINGS.footerWobble; // matches --footer-light-size
     const set = (name, value) => footerWrap.style.setProperty(name, `${(value * size).toFixed(1)}px`);
     set("--b1x", Math.sin(t * 1.7) * 0.16);        set("--b1y", Math.cos(t * 1.3) * 0.1);
     set("--b2x", Math.sin(t * 0.9 + 1) * 0.3);     set("--b2y", Math.sin(t * 1.4 + 2) * 0.16);
@@ -902,7 +902,7 @@ function startFooterSweep() {
   cancelAnimationFrame(sweepFrame);
 
   setTimeout(() => {
-    const duration = 2200;
+    const duration = 3200; // ms the light takes to sweep across
     const startTime = performance.now();
     footerWrap.classList.add("is-lit");
     wobbleFooterLight();
@@ -912,7 +912,7 @@ function startFooterSweep() {
       const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; // smooth start and finish
       const box = footerWrap.getBoundingClientRect();
       placeFooterLight(-0.2 * innerWidth + eased * 1.4 * innerWidth, box.top + box.height * 0.45);
-      if (t > 0.7 && !footerWrap.matches(":hover")) footerWrap.classList.remove("is-lit");
+      if (t > 0.85 && !footerWrap.matches(":hover")) footerWrap.classList.remove("is-lit");
       if (t < 1) sweepFrame = requestAnimationFrame(step);
     }
     sweepFrame = requestAnimationFrame(step);

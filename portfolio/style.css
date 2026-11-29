@@ -86,7 +86,7 @@
   /* ---- Footer name ---- */
   --footer-name-visible: 0.88em; /* height of the footer name area (0.88em = full letters + room to lift) */
   --footer-name-weight: 400;     /* 300 = thin, 400 = regular, 600 = bold */
-  --footer-light-size: 22vw;     /* size of the light that follows the mouse */
+  --footer-light-size: 38vw;     /* size of the blue + red light on the footer name */
 }
 
 /* ---- Dark theme colours (only what changes) ---- */
@@ -269,7 +269,8 @@ header {
   color: #fff; /* white while over the banner */
   transform: translateY(-160%);
   animation: nav-drop 1s var(--ease) 0.2s forwards;
-  transition: background-color 0.4s var(--ease), border-color 0.4s, color 0.4s;
+  transition: background-color 0.4s var(--ease), border-color 0.4s, color 0.4s,
+              opacity 0.35s ease, translate 0.5s var(--ease);
 }
 
 @keyframes nav-drop {
@@ -284,10 +285,11 @@ header {
 }
 
 /* While the page is scrolling: brighter glass */
+/* While the page is scrolling the navbar almost disappears: it fades
+   out and slides up a little, then comes back when scrolling stops */
 .nav.is-scrolling {
-  background: var(--nav-glass-scrolling);
-  border-color: var(--nav-border);
-  color: var(--text);
+  opacity: 0.08;
+  translate: 0 -35%;
 }
 
 .nav-links {
@@ -1441,7 +1443,10 @@ header {
    deep red. The glows use drop-shadow because a text-shadow would
    cover the gradient.
    ============================================================== */
-/* Blue: navbar glow, video titles on hover / while open, service names on hover */
+/* Blue: navbar glow, section labels, service numbers, video titles on
+   hover / while open, service names on hover */
+.label,
+.service-number,
 .nav-links a.is-current,
 .card:hover .card-title,
 .card:focus-visible .card-title,
@@ -1453,16 +1458,13 @@ header {
   color: transparent;
 }
 
-/* Red: section headings, section labels, active filter, service
-   numbers, the About line lighting up, the popup label */
-.work-title .word,
+/* Red: section headings (except the Work one), active filter, the About
+   line lighting up, the popup label */
 .beat-title .word,
 .about-title .word,
 .tools-title .word,
 .services-title .word,
-.label,
 .filter.is-active,
-.service-number,
 .popup-tag,
 .about-text .line.is-front {
   background: var(--grad-red);
@@ -1472,7 +1474,6 @@ header {
 }
 
 /* Every gradient text slowly slides its colours sideways, forever */
-.work-title .word,
 .beat-title .word,
 .about-title .word,
 .tools-title .word,
@@ -1533,18 +1534,22 @@ header {
   :root {
     --side-space: 5%;
     --corner: 1.6vw;
-    --footer-light-size: 40vw;
+    --footer-light-size: 70vw;
   }
 
   .nav {
-    top: 1.6vh;
+    top: 1.2vh;
     left: 3%;
     width: 94%;
-    padding: 0.8vh 5% 0.8vh 1.4%;
+    padding: 0.35vh 5% 0.35vh 1.2%;
   }
 
   .nav-links { gap: 5vw; }
-  .nav-links a { font-size: 12.5px; }
+  .nav-links a { font-size: 12px; }
+
+  .logo {
+    width: 26px;
+  }
 
   .theme-toggle {
     right: 4%;
