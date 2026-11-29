@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="900" viewBox="0 0 1200 900">
+  <rect width="1200" height="900" fill="#b9b9bb"/>
+  <text x="50%" y="48%" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="600" font-size="81" fill="#4a4a4d">YOUR THUMBNAIL</text>
+  <text x="50%" y="58%" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-size="40" fill="#6b6b6e">4:3 · replace this image</text>
+</svg>

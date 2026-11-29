@@ -1,0 +1,1032 @@
+/* ==============================================================
+   RONIE · PORTFOLIO · STYLES
+   --------------------------------------------------------------
+   How this file is organised:
+     0. SETTINGS        ← change colours, fonts, sizes, timings here
+     1. Basics
+     2. Navbar
+     3. Banner
+     4. Work (board + cards + filters)
+     5. About
+     6. Services
+     7. Contact
+     8. Footer
+     9. Video popup
+    10. Scroll animations
+    11. Phone & tablet layout
+    12. Reduced motion
+
+   About sizes: everything uses % / vw / vh / em so it scales with
+   the screen.  1vw = 1% of the screen width, 1vh = 1% of the screen
+   height.  Text uses clamp(smallest, preferred, largest) so it never
+   gets too tiny on phones or too huge on big monitors.
+   ============================================================== */
+
+
+/* ==============================================================
+   0. SETTINGS
+   ============================================================== */
+:root {
+  /* ---- Light theme colours ---- */
+  --bg: #ececec;                 /* page background */
+  --text: #141414;               /* main text */
+  --muted: #6b6b6b;              /* grey secondary text */
+  --line: rgba(20, 20, 20, 0.14);/* thin divider lines */
+  --accent: #ff5a1f;             /* orange: hovers, active filter */
+  --accent-2: #2450ff;           /* blue: category tags */
+  --thumb-bg: #d6d6d6;           /* shown while a thumbnail loads */
+  --hero-bg: #1c1c1e;            /* banner colour if no showreel yet */
+  --footer-name-color: #c9c9c9;  /* big footer name */
+  --twitter-color: #141414;
+
+  /* Navbar glass */
+  --nav-glass: rgba(255, 255, 255, 0.16);        /* resting, over banner */
+  --nav-glass-page: rgba(236, 236, 236, 0.6);    /* resting, over page */
+  --nav-glass-scrolling: rgba(255, 255, 255, 0.85); /* while scrolling */
+  --nav-border: rgba(20, 20, 20, 0.08);
+
+  /* ---- Fonts ---- */
+  --font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /* ---- Layout ---- */
+  --side-space: 4%;              /* empty space on the left/right of sections */
+  --board-columns: 3;            /* columns in the video board on desktop */
+  --board-gap: 1.6%;             /* space between board columns */
+  --corner: 0.4vw;               /* roundness of thumbnails */
+
+  /* ---- Animation timings ---- */
+  --name-delay: 0.8s;            /* wait before the banner name appears */
+  --letter-stagger: 0.07s;       /* gap between each letter of the name */
+  --reveal-time: 0.9s;           /* how long scroll fade-ins take */
+  --hover-time: 0.35s;           /* how fast hover effects happen */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* ---- Footer name ---- */
+  --footer-name-visible: 0.6em;  /* how much of the name shows before it is cut (0.73em = full letters) */
+  --footer-name-weight: 400;     /* 300 = thin, 400 = regular, 600 = bold */
+}
+
+/* ---- Dark theme colours (only what changes) ---- */
+[data-theme="dark"] {
+  --bg: #0e0e0f;
+  --text: #ededed;
+  --muted: #8c8c8c;
+  --line: rgba(255, 255, 255, 0.12);
+  --accent: #ff6a33;
+  --accent-2: #6f8cff;
+  --thumb-bg: #232325;
+  --hero-bg: #161618;
+  --footer-name-color: #3a3a3c;
+  --twitter-color: #ffffff;
+
+  --nav-glass-page: rgba(20, 20, 22, 0.6);
+  --nav-glass-scrolling: rgba(44, 44, 46, 0.88);
+  --nav-border: rgba(255, 255, 255, 0.1);
+}
+
+
+/* ==============================================================
+   1. BASICS
+   ============================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition: background-color 0.4s, color 0.4s;
+}
+
+body.no-scroll {
+  overflow: hidden;
+}
+
+img,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* Stops the fixed navbar covering section tops when you jump to them */
+section,
+header {
+  scroll-margin-top: 10vh;
+}
+
+/* Small grey uppercase label used above headings */
+.label {
+  font-size: clamp(10px, 0.75vw, 12px);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+
+/* ==============================================================
+   2. NAVBAR
+   ============================================================== */
+.nav {
+  position: fixed;
+  top: 2.4vh;
+  left: 3%;
+  width: 94%;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9vh 0.7% 0.9vh 2.2%;
+  border-radius: 999px;
+  background: var(--nav-glass);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #fff; /* white while over the banner */
+  transition: background-color 0.4s var(--ease), border-color 0.4s, color 0.4s;
+}
+
+/* After you scroll past the banner */
+.nav.is-on-page {
+  background: var(--nav-glass-page);
+  border-color: var(--nav-border);
+  color: var(--text);
+}
+
+/* While the page is scrolling: brighter glass */
+.nav.is-scrolling {
+  background: var(--nav-glass-scrolling);
+  border-color: var(--nav-border);
+  color: var(--text);
+}
+
+.nav-links {
+  display: flex;
+  gap: 3vw;
+  list-style: none;
+}
+
+.nav-links a {
+  position: relative;
+  font-size: clamp(12px, 0.95vw, 15px);
+  font-weight: 500;
+}
+
+/* Orange underline: grows on hover, stays on the current section */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -0.45em;
+  width: 100%;
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--hover-time) var(--ease);
+}
+
+.nav-links a:hover::after,
+.nav-links a.is-current::after {
+  transform: scaleX(1);
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 0.8vw;
+}
+
+/* Light / dark switch */
+.theme-toggle {
+  width: clamp(30px, 2.5vw, 38px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  transition: background-color var(--hover-time);
+}
+
+.theme-toggle:hover {
+  background: rgba(128, 128, 128, 0.18);
+}
+
+.theme-toggle svg {
+  width: 50%;
+  height: 50%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.theme-toggle .icon-moon { fill: currentColor; stroke: none; }
+.theme-toggle .icon-sun  { display: none; }
+[data-theme="dark"] .theme-toggle .icon-sun  { display: block; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+/* Round logo video */
+.logo {
+  position: relative;
+  width: clamp(32px, 2.8vw, 44px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  background: #1d1d1f;
+  transition: transform var(--hover-time) var(--ease);
+}
+
+.logo:hover {
+  transform: scale(1.08);
+}
+
+.logo-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Shown only until assets/logo/logo.mp4 exists */
+.logo-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 600;
+  font-size: clamp(13px, 1.1vw, 17px);
+}
+
+.logo.has-video .logo-fallback {
+  display: none;
+}
+
+
+/* ==============================================================
+   3. BANNER
+   ============================================================== */
+.hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 100vh;
+  overflow: hidden;
+  background: var(--hero-bg);
+}
+
+.hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 112%; /* a little taller than the banner, room for the parallax */
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  will-change: transform;
+}
+
+.hero-video.is-ready {
+  opacity: 1;
+}
+
+.hero-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  will-change: transform, opacity;
+}
+
+.hero-name {
+  font-size: clamp(56px, 11vw, 200px);
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+
+/* Each letter (script.js wraps them) rises in one after another */
+.hero-name .letter {
+  display: inline-block;
+  opacity: 0;
+  transform: translateY(35%);
+  filter: blur(8px);
+  animation: letter-in 1s var(--ease) forwards;
+  animation-delay: calc(var(--name-delay) + var(--i) * var(--letter-stagger));
+}
+
+.hero-subtitle {
+  margin-top: 2.2vh;
+  padding-left: 0.55em; /* balances the letter-spacing so it looks centred */
+  font-size: clamp(10px, 0.85vw, 13px);
+  letter-spacing: 0.55em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fade-in 1s ease forwards;
+  animation-delay: calc(var(--name-delay) + 0.9s);
+}
+
+@keyframes letter-in {
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+
+@keyframes fade-in {
+  to { opacity: 0.8; }
+}
+
+
+/* ==============================================================
+   4. WORK
+   ============================================================== */
+.work {
+  padding: 14vh var(--side-space) 8vh;
+}
+
+.work-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 3vh 4%;
+  padding-bottom: 3vh;
+  border-bottom: 1px solid var(--line);
+}
+
+.work-title {
+  margin-top: 1.6vh;
+  font-size: clamp(28px, 3.4vw, 54px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.work-lede {
+  margin-top: 1.4vh;
+  font-size: clamp(13px, 1vw, 16px);
+  color: var(--muted);
+}
+
+/* Filter buttons */
+.filters {
+  display: flex;
+  gap: 2.4vw;
+}
+
+.filter {
+  position: relative;
+  padding: 0.6vh 0;
+  font-size: clamp(12px, 0.95vw, 15px);
+  font-weight: 500;
+  color: var(--muted);
+  transition: color var(--hover-time);
+}
+
+.filter:hover,
+.filter.is-active {
+  color: var(--text);
+}
+
+.filter::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -3.1vh; /* sits on the divider line */
+  height: 1.5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform var(--hover-time) var(--ease);
+}
+
+.filter.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Pinterest-style board: cards flow down in columns */
+.board {
+  margin-top: 4vh;
+  columns: var(--board-columns);
+  column-gap: var(--board-gap);
+}
+
+.card {
+  break-inside: avoid;
+  margin-bottom: 5%;
+  cursor: pointer;
+  outline: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.card.is-fading {
+  opacity: 0;
+  transform: scale(0.97);
+}
+
+.card-thumb {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--corner);
+  background: var(--thumb-bg);
+}
+
+.card-thumb img {
+  width: 100%;
+  height: auto;
+  transition: transform 0.6s var(--ease);
+}
+
+/* Dark layer that appears on hover */
+.card-thumb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.28);
+  opacity: 0;
+  transition: opacity var(--hover-time);
+}
+
+.card-duration {
+  position: absolute;
+  right: 3%;
+  bottom: 4%;
+  z-index: 1;
+  padding: 0.45em 0.6em;
+  border-radius: 0.3em;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: clamp(9px, 0.7vw, 11px);
+  font-weight: 500;
+}
+
+.card-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.9em 1.3em;
+  border-radius: 999px;
+  background: #fff;
+  color: #141414;
+  font-size: clamp(11px, 0.85vw, 13px);
+  font-weight: 500;
+  opacity: 0;
+  transform: translate(-50%, -40%) scale(0.9);
+  transition: opacity var(--hover-time), transform var(--hover-time) var(--ease);
+}
+
+.card-play::before {
+  content: "";
+  border-left: 0.65em solid var(--accent);
+  border-top: 0.4em solid transparent;
+  border-bottom: 0.4em solid transparent;
+}
+
+.card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4%;
+  margin-top: 1.3vh;
+}
+
+.card-title {
+  font-size: clamp(13px, 1vw, 16px);
+  font-weight: 500;
+  transition: color var(--hover-time);
+}
+
+.card-tag {
+  font-size: clamp(10px, 0.75vw, 12px);
+  color: var(--accent-2);
+  white-space: nowrap;
+}
+
+/* Hover (and keyboard focus) */
+.card:hover .card-thumb img,
+.card:focus-visible .card-thumb img { transform: scale(1.03); }
+.card:hover .card-thumb::after,
+.card:focus-visible .card-thumb::after { opacity: 1; }
+.card:hover .card-play,
+.card:focus-visible .card-play { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.card:hover .card-title,
+.card:focus-visible .card-title { color: var(--accent); }
+
+
+/* ==============================================================
+   5. ABOUT
+   ============================================================== */
+.about {
+  padding: 12vh var(--side-space) 0;
+  text-align: center;
+}
+
+.about-title {
+  margin-top: 2.4vh;
+  font-size: clamp(36px, 4.6vw, 76px);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.about-text {
+  max-width: 56ch;
+  margin: 3.4vh auto 0;
+  font-size: clamp(14px, 1.15vw, 19px);
+  line-height: 1.75;
+  opacity: 0.82;
+}
+
+
+/* ==============================================================
+   6. SERVICES
+   ============================================================== */
+.services {
+  padding: 14vh var(--side-space) 0;
+  text-align: center;
+}
+
+.services-title {
+  margin-top: 1.4vh;
+  font-size: clamp(20px, 1.8vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.services-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  max-width: 72%;
+  margin: 5vh auto 0;
+  border-top: 1px solid var(--line);
+}
+
+.service {
+  padding: 3.4vh 6% 0;
+  border-left: 1px solid var(--line);
+}
+
+.service:first-child {
+  border-left: 0;
+}
+
+.service-number {
+  font-size: clamp(10px, 0.75vw, 12px);
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.service-name {
+  margin-top: 1.2vh;
+  font-size: clamp(16px, 1.35vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: color var(--hover-time);
+}
+
+.service-text {
+  margin-top: 1vh;
+  font-size: clamp(12px, 0.92vw, 15px);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.service:hover .service-name {
+  color: var(--accent);
+}
+
+
+/* ==============================================================
+   7. CONTACT
+   ============================================================== */
+.contact {
+  padding: 18vh var(--side-space) 0;
+  text-align: center;
+}
+
+.contact-text {
+  font-size: clamp(14px, 1.1vw, 18px);
+  color: var(--muted);
+}
+
+.contact-links {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2.4vh 4.5vw;
+  margin-top: 3.4vh;
+}
+
+.contact-link {
+  display: flex;
+  align-items: center;
+  gap: 0.55em;
+  font-size: clamp(15px, 1.45vw, 23px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  transition: transform var(--hover-time) var(--ease), filter var(--hover-time);
+}
+
+.contact-link svg {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+}
+
+.contact-link:hover {
+  transform: translateY(-12%);
+  filter: brightness(1.12);
+}
+
+/* ✏️ Brand colours */
+.link-email     { color: #ea4335; }   /* Gmail red */
+.link-discord   { color: #5865f2; }   /* Discord blurple */
+.link-twitter   { color: var(--twitter-color); } /* black on light, white on dark */
+.link-instagram span {                 /* Instagram gradient */
+  background: linear-gradient(45deg, #f58529, #dd2a7b 45%, #8134af 75%, #515bd4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Little "soon" tag next to Twitter (delete it in index.html when you add the link) */
+.soon {
+  font-style: normal;
+  font-size: 0.45em;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 0.3em 0.5em;
+  border-radius: 0.3em;
+}
+
+
+/* ==============================================================
+   8. FOOTER
+   ============================================================== */
+.footer {
+  padding-top: 9vh;
+  overflow: hidden;
+}
+
+.footer-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 var(--side-space) 1.5vh;
+  font-size: clamp(10px, 0.8vw, 13px);
+  color: var(--muted);
+}
+
+.back-to-top {
+  transition: color var(--hover-time);
+}
+
+.back-to-top:hover {
+  color: var(--accent);
+}
+
+/* The wrapper cuts the name off at the bottom and fades it out.
+   script.js sets its font-size so the letters touch both screen edges. */
+.footer-name-wrap {
+  font-size: 30vw; /* rough size until script.js fits it exactly */
+  height: var(--footer-name-visible);
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, #000 15%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 15%, transparent 100%);
+}
+
+.footer-name {
+  display: block;
+  width: max-content;
+  white-space: nowrap;
+  line-height: 0.77; /* ≈ height of a capital letter, so the letters start right at the top */
+  font-weight: var(--footer-name-weight);
+  letter-spacing: 0;
+  color: var(--footer-name-color);
+  transform: translateY(18%);
+  transition: transform 1.4s var(--ease), color 0.4s;
+}
+
+.footer.is-visible .footer-name {
+  transform: none;
+}
+
+
+/* ==============================================================
+   9. VIDEO POPUP
+   ============================================================== */
+.popup {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 10, 10, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0.35s;
+}
+
+.popup.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.popup-box {
+  width: 60%;
+  max-height: 94vh;
+  padding: 1.4%;
+  border-radius: 0.8vw;
+  background: #151516;
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: #fff;
+  transform: scale(0.94) translateY(2%);
+  transition: transform 0.45s var(--ease);
+}
+
+.popup.is-open .popup-box {
+  transform: none;
+}
+
+/* Vertical videos (reels) get a narrower popup */
+.popup-box.is-vertical {
+  width: 42.5vh; /* 9:16 video at 68vh tall + padding */
+  padding: 2vh;
+}
+
+.popup-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 4%;
+  margin-bottom: 2vh;
+}
+
+.popup-tag {
+  font-size: clamp(10px, 0.75vw, 12px);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.popup-title {
+  margin-top: 0.8vh;
+  font-size: clamp(17px, 1.6vw, 26px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.popup-close {
+  flex: none;
+  width: clamp(30px, 2.3vw, 38px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-size: clamp(12px, 1vw, 15px);
+  transition: background-color var(--hover-time), transform var(--hover-time) var(--ease);
+}
+
+.popup-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: rotate(90deg);
+}
+
+.popup-video {
+  width: 100%;
+  max-height: 68vh;
+  border-radius: 0.4vw;
+  background: #000;
+}
+
+.popup-error {
+  display: none;
+  padding: 18% 6%;
+  border-radius: 0.4vw;
+  background: #262628;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: clamp(12px, 0.95vw, 15px);
+}
+
+.popup-box.has-error .popup-video { display: none; }
+.popup-box.has-error .popup-error { display: block; }
+
+.popup-info {
+  display: flex;
+  justify-content: space-between;
+  gap: 5%;
+  margin-top: 2.2vh;
+  font-size: clamp(12px, 0.92vw, 15px);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.66);
+}
+
+.popup-details {
+  display: flex;
+  gap: 1.6vw;
+  flex: none;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.popup-box.is-vertical .popup-info {
+  flex-direction: column;
+  gap: 1vh;
+}
+
+
+/* ==============================================================
+   10. SCROLL ANIMATIONS
+   Anything with data-reveal in the HTML fades up when it scrolls
+   into view (script.js adds the "is-visible" class).
+   ============================================================== */
+[data-reveal],
+.card {
+  opacity: 0;
+  transform: translateY(3vh);
+  transition: opacity var(--reveal-time) var(--ease), transform var(--reveal-time) var(--ease);
+  transition-delay: var(--delay, 0s);
+}
+
+[data-reveal].is-visible,
+.card.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Filter fade must win over the reveal */
+.card.is-visible.is-fading {
+  opacity: 0;
+  transform: scale(0.97);
+  transition-delay: 0s;
+  transition-duration: 0.3s;
+}
+
+
+/* ==============================================================
+   11. PHONE & TABLET LAYOUT
+   ============================================================== */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  :root {
+    --board-columns: 2;
+    --board-gap: 3%;
+    --corner: 1vw;
+  }
+
+  .services-list {
+    max-width: 90%;
+  }
+
+  .popup-box {
+    width: 80%;
+  }
+}
+
+/* Phone */
+@media (max-width: 700px) {
+  :root {
+    --side-space: 5%;
+    --corner: 1.6vw;
+  }
+
+  .nav {
+    top: 1.6vh;
+    padding: 0.8vh 1.4% 0.8vh 5%;
+  }
+
+  .nav-links { gap: 4.5vw; }
+  .nav-links a { font-size: 12.5px; }
+  .nav-right { gap: 1.5vw; }
+
+  .hero {
+    aspect-ratio: 1 / 1; /* square banner on phones */
+  }
+
+  .hero-subtitle {
+    letter-spacing: 0.45em;
+  }
+
+  .work {
+    padding-top: 9vh;
+  }
+
+  .work-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .filters {
+    gap: 6vw;
+  }
+
+  .filter::after {
+    bottom: -0.4vh;
+  }
+
+  .card-meta {
+    flex-direction: column;
+    gap: 0.4vh;
+  }
+
+  .about,
+  .services {
+    padding-left: 6%;
+    padding-right: 6%;
+  }
+
+  .about { padding-top: 8vh; }
+  .services { padding-top: 10vh; }
+
+  .services-list {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+  }
+
+  .service {
+    border-left: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 2.6vh 0;
+  }
+
+  .contact {
+    padding-top: 12vh;
+  }
+
+  .contact-links {
+    gap: 2.4vh 7vw;
+  }
+
+  .popup-box {
+    width: 92%;
+    padding: 4%;
+    border-radius: 3vw;
+  }
+
+  .popup-box.is-vertical {
+    width: 80%;
+    padding: 4%;
+  }
+
+  .popup-info {
+    flex-direction: column;
+    gap: 1.4vh;
+  }
+}
+
+
+/* ==============================================================
+   12. REDUCED MOTION
+   If a visitor's device asks for less motion, switch it all off.
+   ============================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01s !important;
+    transition-delay: 0s !important;
+  }
+}

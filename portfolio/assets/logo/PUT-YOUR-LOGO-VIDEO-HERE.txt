@@ -1,0 +1,8 @@
+Put your logo video in this folder and name it:  logo.mp4
+
+Tips:
+- Make it square (for example 400 x 400 px). It is shown inside a circle.
+- Keep it short (2 to 5 seconds). It loops forever and plays without sound.
+- Keep the file small (under 1 MB) so the site loads fast.
+
+Until logo.mp4 exists, the site shows a simple "R" circle instead.

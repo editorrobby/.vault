@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- ✏️ Browser tab title + the text Google shows under your link -->
+  <title>Ronie | Video Editor & Motion Designer</title>
+  <meta name="description" content="Ronie, a video editor and motion designer based in Mumbai.">
+
+  <!-- Font: Inter (one clean typeface for the whole site) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap" rel="stylesheet">
+
+  <!-- Picks light or dark theme BEFORE the page draws, so there is no flash.
+       It uses the visitor's saved choice, otherwise their device setting. -->
+  <script>
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("theme"); } catch (e) {}
+      var prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+    })();
+  </script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       1. NAVBAR
+       Links on the left, theme switch + logo video on the right.
+       ========================================================= -->
+  <nav class="nav" id="nav">
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+      <!-- Light / dark switch -->
+      <button class="theme-toggle" id="themeToggle" aria-label="Switch light or dark theme">
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2.5M12 20v2.5M1.5 12H4M20 12h2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></svg>
+      </button>
+
+      <!-- ✏️ LOGO VIDEO: put your file at assets/logo/logo.mp4
+           Clicking the logo takes you back to the banner (home). -->
+      <a href="#home" class="logo" aria-label="Back to home">
+        <video class="logo-video" src="assets/logo/logo.mp4" autoplay muted loop playsinline></video>
+        <span class="logo-fallback">R</span>
+      </a>
+    </div>
+  </nav>
+
+
+  <!-- =========================================================
+       2. BANNER (your showreel)
+       ========================================================= -->
+  <header class="hero" id="home">
+    <!-- ✏️ SHOWREEL: put your file at assets/showreel/showreel.mp4 -->
+    <video class="hero-video" src="assets/showreel/showreel.mp4" autoplay muted loop playsinline></video>
+
+    <div class="hero-content">
+      <!-- ✏️ Your name. The letters animate in one by one automatically. -->
+      <h1 class="hero-name" id="heroName">Ronie</h1>
+      <p class="hero-subtitle">Portfolio</p>
+    </div>
+  </header>
+
+
+  <main>
+
+    <!-- =========================================================
+         3. WORK (Pinterest-style video board)
+         ========================================================= -->
+    <section class="work" id="work">
+      <div class="work-head" data-reveal>
+        <div>
+          <p class="label">Selected work</p>
+          <h2 class="work-title">A few things I've made.</h2>
+          <p class="work-lede">Pick a category, or just scroll. Click any video to watch it.</p>
+        </div>
+
+        <!-- Filter buttons. data-filter must match the cards' data-category. -->
+        <div class="filters" id="filters">
+          <button class="filter is-active" data-filter="all">All</button>
+          <button class="filter" data-filter="long-form">Long-form</button>
+          <button class="filter" data-filter="reels">Reels</button>
+          <button class="filter" data-filter="saas">SaaS</button>
+        </div>
+      </div>
+
+      <div class="board" id="board">
+
+        <!-- ✏️ ─────────────── HOW TO ADD A VIDEO ───────────────
+             Copy one whole <article> ... </article> block and change:
+               data-category → long-form, reels or saas (for the filters)
+               data-video    → path to your video file
+               data-info     → text shown under the video in the popup
+               data-client / data-year → small details in the popup (optional)
+               img src       → your custom thumbnail
+               card-duration → the length shown on the thumbnail
+               card-title / card-tag → the title and category label
+             Cards appear on the board in the order you write them.
+             ────────────────────────────────────────────────── -->
+
+        <article class="card" data-category="long-form"
+                 data-video="assets/videos/sample-landscape.mp4"
+                 data-info="A YouTube documentary edit. Pacing, sound design and colour so viewers stay till the end."
+                 data-client="Client name" data-year="2026">
+          <div class="card-thumb">
+            <img src="assets/thumbnails/sample-16x9.svg" alt="How one cut changes a story" loading="lazy">
+            <span class="card-duration">12:21</span>
+            <span class="card-play">Play</span>
+          </div>
+          <div class="card-meta">
+            <h3 class="card-title">How one cut changes a story</h3>
+            <span class="card-tag">Long-form</span>
+          </div>
+        </article>
+
+        <article class="card" data-category="reels"
+                 data-video="assets/videos/sample-vertical.mp4"
+                 data-info="A 30-second teaser built for Instagram Reels. Quick cuts and punchy sound."
+                 data-client="Client name" data-year="2026">
+          <div class="card-thumb">
+            <img src="assets/thumbnails/sample-9x16.svg" alt="Product teaser" loading="lazy">
+            <span class="card-duration">0:30</span>
+            <span class="card-play">Play</span>
+          </div>
+          <div class="card-meta">
+            <h3 class="card-title">Product teaser</h3>
+            <span class="card-tag">Reel</span>
+          </div>
+        </article>
+
+        <article class="card" data-category="saas"
+                 data-video="assets/videos/sample-landscape.mp4"
+                 data-info="A launch explainer for a SaaS dashboard: screen recordings, motion graphics and voice-over."
+                 data-client="Client name" data-year="2026">
+          <div class="card-thumb">
+            <img src="assets/thumbnails/sample-4x3.svg" alt="Dashboard launch explainer" loading="lazy">
+            <span class="card-duration">1:45</span>
+            <span class="card-play">Play</span>
+          </div>
+          <div class="card-meta">
+            <h3 class="card-title">Dashboard launch explainer</h3>
+            <span class="card-tag">SaaS</span>
+          </div>
+        </article>
+
+        <article class="card" data-category="reels"
+                 data-video="assets/videos/sample-vertical.mp4"
+                 data-info="A travel reel cut to the beat."
+                 data-client="Personal" data-year="2026">
+          <div class="card-thumb">
+            <img src="assets/thumbnails/sample-9x16.svg" alt="Travel edit, Goa" loading="lazy">
+            <span class="card-duration">0:22</span>
+            <span class="card-play">Play</span>
+          </div>
+          <div class="card-meta">
+            <h3 class="card-title">Travel edit, Goa</h3>
+            <span class="card-tag">Reel</span>
+          </div>
+        </article>
+
+        <article class="card" data-category="long-form"
+                 data-video="assets/videos/sample-landscape.mp4"
+                 data-info="A video essay with motion-graphic chapters and archival footage."
+                 data-client="Client name" data-year="2025">
+          <div class="card-thumb">
+            <img src="assets/thumbnails/sample-16x9.svg" alt="YouTube video essay" loading="lazy">
+            <span class="card-duration">18:04</span>
+            <span class="card-play">Play</span>
+          </div>
+          <div class="card-meta">
+            <h3 class="card-title">YouTube video essay</h3>
+            <span class="card-tag">Long-form</span>
+          </div>
+        </article>
+
+        <article class="card" data-category="saas"
+                 data-video="assets/videos/sample-landscape.mp4"
+                 data-info="An onboarding walkthrough with clean UI animations."
+                 data-client="Client name" data-year="2025">
+          <div class="card-thumb">
+            <img src="assets/thumbnails/sample-16x9.svg" alt="Onboarding walkthrough" loading="lazy">
+            <span class="card-duration">2:10</span>
+            <span class="card-play">Play</span>
+          </div>
+          <div class="card-meta">
+            <h3 class="card-title">Onboarding walkthrough</h3>
+            <span class="card-tag">SaaS</span>
+          </div>
+        </article>
+
+        <article class="card" data-category="long-form"
+                 data-video="assets/videos/sample-landscape.mp4"
+                 data-info="Podcast highlights cut into a tight, watchable episode."
+                 data-client="Client name" data-year="2025">
+          <div class="card-thumb">
+            <img src="assets/thumbnails/sample-16x9.svg" alt="Podcast highlights" loading="lazy">
+            <span class="card-duration">9:40</span>
+            <span class="card-play">Play</span>
+          </div>
+          <div class="card-meta">
+            <h3 class="card-title">Podcast highlights</h3>
+            <span class="card-tag">Long-form</span>
+          </div>
+        </article>
+
+        <article class="card" data-category="reels"
+                 data-video="assets/videos/sample-vertical.mp4"
+                 data-info="A high-energy promo reel for a gym brand."
+                 data-client="Client name" data-year="2025">
+          <div class="card-thumb">
+            <img src="assets/thumbnails/sample-9x16.svg" alt="Gym brand reel" loading="lazy">
+            <span class="card-duration">0:18</span>
+            <span class="card-play">Play</span>
+          </div>
+          <div class="card-meta">
+            <h3 class="card-title">Gym brand reel</h3>
+            <span class="card-tag">Reel</span>
+          </div>
+        </article>
+
+        <article class="card" data-category="saas"
+                 data-video="assets/videos/sample-landscape.mp4"
+                 data-info="A short motion promo for a new feature."
+                 data-client="Client name" data-year="2025">
+          <div class="card-thumb">
+            <img src="assets/thumbnails/sample-4x3.svg" alt="Feature promo" loading="lazy">
+            <span class="card-duration">0:58</span>
+            <span class="card-play">Play</span>
+          </div>
+          <div class="card-meta">
+            <h3 class="card-title">Feature promo</h3>
+            <span class="card-tag">SaaS</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         4. ABOUT
+         ========================================================= -->
+    <section class="about" id="about">
+      <p class="label" data-reveal>About</p>
+      <h2 class="about-title" data-reveal>Hey, I'm Ronie</h2>
+      <p class="about-text" data-reveal>
+        a video editor and motion designer based in Mumbai. I enjoy turning ideas into visuals through
+        editing, motion, and storytelling. I always try to understand what my clients have in mind and
+        bring their vision to life as closely as possible. I believe good communication is key to creating
+        work that truly matches what they want. I'm always learning, experimenting, and looking for new
+        ways to improve my craft.
+      </p>
+    </section>
+
+
+    <!-- =========================================================
+         5. SERVICES
+         ========================================================= -->
+    <section class="services" id="services">
+      <p class="label" data-reveal>Services</p>
+      <h2 class="services-title" data-reveal>What I can do for you</h2>
+
+      <div class="services-list">
+        <!-- ✏️ Copy one <div class="service"> block to add a service -->
+        <div class="service" data-reveal>
+          <span class="service-number">01</span>
+          <h3 class="service-name">Video Editing</h3>
+          <p class="service-text">You send me raw footage, I turn it into a story people watch till the end.</p>
+        </div>
+        <div class="service" data-reveal>
+          <span class="service-number">02</span>
+          <h3 class="service-name">Motion Design</h3>
+          <p class="service-text">Titles, explainers and graphics that move with purpose.</p>
+        </div>
+        <div class="service" data-reveal>
+          <span class="service-number">03</span>
+          <h3 class="service-name">Sound Design</h3>
+          <p class="service-text">Music, effects and clean audio that make your video feel right.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
+         6. CONTACT
+         ========================================================= -->
+    <section class="contact" id="contact">
+      <p class="contact-text" data-reveal>Have a project in mind? I'd love to hear about it.</p>
+
+      <div class="contact-links" data-reveal>
+
+        <!-- ✏️ EMAIL: replace your-email@gmail.com (after "to=") with your email.
+             This link opens Gmail's "new email" page with your address filled in. -->
+        <a class="contact-link link-email" target="_blank" rel="noopener"
+           href="https://mail.google.com/mail/?view=cm&fs=1&to=your-email@gmail.com">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 6.5V18a1.5 1.5 0 0 0 1.5 1.5H6V10l-4-3.5Z" fill="#4285f4"/><path d="M22 6.5V18a1.5 1.5 0 0 1-1.5 1.5H18V10l4-3.5Z" fill="#34a853"/><path d="M18 10V5.2l2.1-1.4A1.2 1.2 0 0 1 22 4.9v1.6Z" fill="#fbbc04"/><path d="M6 10 12 14.5 18 10V5.2L12 9.6 6 5.2Z" fill="#ea4335"/><path d="M2 6.5V4.9a1.2 1.2 0 0 1 1.9-1.1L6 5.2V10Z" fill="#c5221f"/></svg>
+          <span>Email</span>
+        </a>
+
+        <!-- ✏️ INSTAGRAM -->
+        <a class="contact-link link-instagram" target="_blank" rel="noopener"
+           href="https://www.instagram.com/ronie_poddar/">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igGradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f58529"/><stop offset=".45" stop-color="#dd2a7b"/><stop offset=".75" stop-color="#8134af"/><stop offset="1" stop-color="#515bd4"/></linearGradient></defs><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="url(#igGradient)" stroke-width="2.2"/><circle cx="12" cy="12" r="4.3" fill="none" stroke="url(#igGradient)" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="url(#igGradient)"/></svg>
+          <span>Instagram</span>
+        </a>
+
+        <!-- ✏️ DISCORD -->
+        <a class="contact-link link-discord" target="_blank" rel="noopener"
+           href="https://discord.gg/A2zsMCXt">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#5865f2" d="M19.6 5.3A17 17 0 0 0 15.4 4l-.5 1.1a15.6 15.6 0 0 0-5.8 0L8.6 4a17 17 0 0 0-4.2 1.3C1.7 9.3 1 13.2 1.3 17a17 17 0 0 0 5.2 2.6l1.1-1.8a11 11 0 0 1-1.7-.8l.4-.3a12.2 12.2 0 0 0 11.4 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.8a17 17 0 0 0 5.2-2.6c.4-4.4-.7-8.3-3.1-11.7ZM8.5 14.7c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Zm7 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1Z"/></svg>
+          <span>Discord</span>
+        </a>
+
+        <!-- ✏️ TWITTER / X: replace "#" with your profile link, e.g. https://x.com/yourname
+             and delete the <em class="soon">…</em> tag. -->
+        <a class="contact-link link-twitter" target="_blank" rel="noopener" href="#">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M18.9 1.2h3.7l-8 9.2L24 22.8h-7.4l-5.8-7.6-6.6 7.6H.5l8.6-9.8L0 1.2h7.6l5.2 6.9Zm-1.3 19.4h2L6.5 3.2H4.3Z"/></svg>
+          <span>Twitter</span>
+          <em class="soon">soon</em>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- =========================================================
+       7. FOOTER
+       The big name stretches to touch both edges of the screen
+       automatically (see script.js → fitFooterName).
+       ========================================================= -->
+  <footer class="footer">
+    <div class="footer-row">
+      <span>© <span id="year">2026</span> Ronie · Mumbai</span>
+      <a href="#home" class="back-to-top">Back to top ↑</a>
+    </div>
+    <div class="footer-name-wrap">
+      <!-- ✏️ Your name in the footer -->
+      <span class="footer-name" id="footerName">RONIE</span>
+    </div>
+  </footer>
+
+
+  <!-- =========================================================
+       VIDEO POPUP
+       Filled in by script.js when a card is clicked. You don't
+       need to edit anything here.
+       ========================================================= -->
+  <div class="popup" id="popup" aria-hidden="true">
+    <div class="popup-box" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+      <div class="popup-head">
+        <div>
+          <p class="popup-tag" id="popupTag"></p>
+          <h3 class="popup-title" id="popupTitle"></h3>
+        </div>
+        <button class="popup-close" id="popupClose" aria-label="Close video">✕</button>
+      </div>
+
+      <video class="popup-video" id="popupVideo" controls playsinline></video>
+      <p class="popup-error" id="popupError">Can't find this video. Check the data-video path on the card.</p>
+
+      <div class="popup-info">
+        <p id="popupInfo"></p>
+        <div class="popup-details">
+          <span id="popupClient"></span>
+          <span id="popupYear"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
