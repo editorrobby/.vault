@@ -8,6 +8,7 @@
      3. Navbar
      4. Banner
      5. Work (board + cards + filters)
+     5b. Beat grid (after Work)
      6. About
      6b. Tools I use
      7. Services
@@ -34,11 +35,23 @@
   --text: #141414;               /* main text */
   --muted: #6b6b6b;              /* grey secondary text */
   --line: rgba(20, 20, 20, 0.14);/* thin divider lines */
-  --accent: #ff5a1f;             /* orange: hovers, active filter */
-  --accent-2: #2450ff;           /* blue: category tags */
+  --accent: #e5242f;             /* red: play icon, About highlight, footer light */
+  --accent-2: #2450ff;           /* blue: glows, tags */
+
+  /* ✏️ Gradients used on coloured text (light → medium) */
+  --blue-1: #5b9bff;             /* light blue */
+  --blue-2: #2450ff;             /* medium blue */
+  --red-1: #ff6b6b;              /* light red */
+  --red-2: #d4111f;              /* deep red */
+  --grad-blue: linear-gradient(90deg, var(--blue-1), var(--blue-2));
+  --grad-red: linear-gradient(90deg, var(--red-1), var(--red-2));
+
+  /* Beat grid (section after Work) */
+  --beat-cell: #dfe3ec;          /* resting pad colour */
+  --beat-rail: #d2d8e4;          /* thin lines between the rows */
+  --beat-playhead: brightness(0.93); /* how the playhead column is highlighted */
   --thumb-bg: #d6d6d6;           /* shown while a thumbnail loads */
   --hero-bg: #1c1c1e;            /* banner colour if no showreel yet */
-  --about-dim: rgba(20, 20, 20, 0.16); /* About letters before they light up */
   --footer-name-color: #c9c9c9;  /* big footer name */
   --footer-light: #141414;       /* colour the round light reveals on the footer name */
   --twitter-color: #141414;
@@ -60,8 +73,7 @@
   --corner: 0.4vw;               /* roundness of thumbnails */
 
   /* ---- Animation timings ---- */
-  --name-delay: 0.5s;            /* wait before the banner name appears */
-  --letter-stagger: 0.08s;       /* gap between each letter of the banner name */
+  --name-delay: 0.5s;            /* wait before the banner name starts (also in script.js SETTINGS) */
   --reveal-time: 1s;             /* how long scroll animations take */
   --hover-time: 0.35s;           /* how fast hover effects happen */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);        /* smooth, fast-then-slow */
@@ -70,7 +82,7 @@
   /* ---- Footer name ---- */
   --footer-name-visible: 0.88em; /* height of the footer name area (0.88em = full letters + room to lift) */
   --footer-name-weight: 400;     /* 300 = thin, 400 = regular, 600 = bold */
-  --footer-light-size: 22vw;     /* size of the round light that follows the mouse */
+  --footer-light-size: 22vw;     /* size of the light that follows the mouse */
 }
 
 /* ---- Dark theme colours (only what changes) ---- */
@@ -79,11 +91,17 @@
   --text: #ededed;
   --muted: #8c8c8c;
   --line: rgba(255, 255, 255, 0.12);
-  --accent: #ff6a33;
-  --accent-2: #6f8cff;
+  --accent: #ff4545;
+  --accent-2: #5f86ff;
+  --blue-1: #a8c8ff;
+  --blue-2: #4f7dff;
+  --red-1: #ff9b9b;
+  --red-2: #ff3030;
+  --beat-cell: #10172a;
+  --beat-rail: #19223a;
+  --beat-playhead: brightness(1.18);
   --thumb-bg: #232325;
   --hero-bg: #161618;
-  --about-dim: rgba(237, 237, 237, 0.14);
   --footer-name-color: #3a3a3c;
   --footer-light: #f5f5f5;
   --twitter-color: #ffffff;
@@ -177,7 +195,7 @@ header {
   width: 100%;
   height: 2px;
   z-index: 60;
-  background: var(--accent-2);
+  background: var(--grad-blue);
   transform: scaleX(0);
   transform-origin: left;
 }
@@ -386,24 +404,20 @@ header {
   will-change: transform, opacity;
 }
 
-/* The name: letters slide up from behind an invisible line while
-   the spacing between them tightens */
+/* The name: each letter first flickers through little editing symbols
+   (cut, play, keyframe, playhead, film frame, waveform, timecode…) in
+   blue and red, then settles into the real white letter.
+   script.js runs the flicker (see 4. BANNER there). */
 .hero-name {
   font-size: clamp(56px, 11vw, 200px);
   font-weight: 600;
   line-height: 1;
-  letter-spacing: 0.25em;
-  animation: name-tighten 2s var(--ease) var(--name-delay) forwards;
+  letter-spacing: -0.045em;
 }
 
-@keyframes name-tighten {
-  to { letter-spacing: -0.045em; }
-}
-
-/* Each letter sits in a box that hides it until it slides up */
 .hero-name .letter-box {
+  position: relative;
   display: inline-block;
-  overflow: hidden;
   padding: 0 0.02em 0.06em;
   vertical-align: top;
   will-change: transform;
@@ -411,14 +425,31 @@ header {
 
 .hero-name .letter {
   display: inline-block;
-  transform: translateY(105%) rotate(8deg);
-  transform-origin: left bottom;
-  animation: letter-rise 1.3s var(--ease) forwards;
-  animation-delay: calc(var(--name-delay) + var(--i) * var(--letter-stagger));
+  opacity: 0;
+  transform: scale(0.85);
+  filter: blur(6px);
+  transition: opacity 0.25s ease, transform 0.6s var(--ease), filter 0.5s ease;
 }
 
-@keyframes letter-rise {
-  to { transform: none; }
+.hero-name .letter.is-set {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+/* The flickering symbol sits on top of its letter */
+.hero-name .flicker {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.hero-name .flicker svg {
+  width: 0.5em;
+  height: 0.5em;
+  overflow: visible;
 }
 
 /* "PORTFOLIO": spreads apart and fades in after the name */
@@ -428,8 +459,11 @@ header {
   letter-spacing: 0;
   text-transform: uppercase;
   opacity: 0;
+}
+
+/* Starts once the last letter of the name has settled (script.js) */
+.hero-subtitle.is-in {
   animation: subtitle-in 1.6s var(--ease) forwards;
-  animation-delay: calc(var(--name-delay) + 0.9s);
 }
 
 @keyframes subtitle-in {
@@ -633,6 +667,96 @@ header {
 
 
 /* ==============================================================
+   5b. BEAT GRID
+   A full-width band of tall pads (like a beat maker) that light up
+   in rhythm. script.js builds the pads and plays the pattern.
+   ============================================================== */
+.beat {
+  padding-top: 10vh;
+}
+
+.beat-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7vw;
+}
+
+.beat-rail {
+  height: 0.3vw;
+  min-height: 2px;
+  background: var(--beat-rail);
+}
+
+.beat-row {
+  display: grid;
+  grid-template-columns: repeat(var(--beat-cols, 16), 1fr);
+  gap: 0.7vw;
+}
+
+.beat-row:nth-of-type(2) { --row-color: color-mix(in srgb, var(--blue-1) 45%, var(--blue-2)); }
+.beat-row:nth-of-type(4) { --row-color: var(--blue-2); }
+.beat-row:nth-of-type(6) { --row-color: color-mix(in srgb, var(--red-2) 80%, var(--beat-cell)); }
+
+.beat-cell {
+  aspect-ratio: 0.58;
+  border-radius: 0.5vw;
+  background-color: var(--beat-cell);
+  transition: background-color 1.8s ease-out, box-shadow 1.8s ease-out, filter 0.4s ease-out;
+}
+
+/* A pad being "played" */
+.beat-cell.is-on {
+  background-color: var(--row-color);
+  box-shadow: 0 0 2.2vw color-mix(in srgb, var(--row-color) 55%, transparent);
+  transition-duration: 0.05s;
+}
+
+/* A softer glow somewhere on the grid */
+.beat-cell.is-ghost {
+  background-color: color-mix(in srgb, var(--row-color) 55%, var(--beat-cell));
+  box-shadow: 0 0 1.6vw color-mix(in srgb, var(--row-color) 30%, transparent);
+  transition-duration: 0.2s;
+}
+
+/* The column the playhead is on is slightly brighter */
+.beat-cell.is-col {
+  filter: var(--beat-playhead);
+  transition-duration: 0.1s;
+}
+
+/* Pads cascade in when the band scrolls into view */
+.beat-grid.is-visible .beat-cell {
+  animation: pad-in 0.7s var(--ease) backwards;
+  animation-delay: calc(var(--c) * 25ms + var(--r) * 90ms);
+}
+
+@keyframes pad-in {
+  from { opacity: 0; transform: scaleY(0.4); }
+}
+
+.beat-text {
+  padding: 7vh var(--side-space) 0;
+  max-width: 60rem;
+}
+
+.beat-title {
+  margin-top: 1.6vh;
+  font-size: clamp(28px, 3.4vw, 54px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.beat-lede {
+  margin-top: 2vh;
+  max-width: 46ch;
+  font-size: clamp(14px, 1.1vw, 18px);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+
+/* ==============================================================
    6. ABOUT
    ============================================================== */
 .about {
@@ -655,35 +779,31 @@ header {
   line-height: 1.75;
 }
 
-/* Letter-by-letter: script.js wraps every letter. Letters start faint
-   and light up as you scroll; the newest ones flash orange. */
-.about-text .word {
-  display: inline-block;
-  white-space: nowrap;
+/* Line by line: script.js splits the paragraph into its lines. Each
+   line starts faint and lights up as you scroll; the line that is
+   lighting up right now shows the red gradient. */
+.about-text .line {
+  display: block;
+  opacity: 0.16;
+  transition: opacity 0.2s linear, transform 0.5s var(--ease);
 }
 
-.about-text .ch {
-  display: inline-block;
-  color: var(--about-dim);
-  transform: translateY(18%);
-  transition: color 0.4s ease, transform 0.6s var(--ease);
-}
-
-.about-text .ch.is-lit {
-  color: var(--text);
-  transform: none;
-}
-
-.about-text .ch.is-front {
-  color: var(--accent);
+.about-text .line.is-front {
+  background: var(--grad-red);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 
 /* ==============================================================
    6b. TOOLS I USE
+   Icons glide sideways in an endless loop (script.js). The icon in
+   the middle grows a little and shows its name. Click an icon: it
+   pops like a Mac Dock icon and glows.
    ============================================================== */
 .tools {
-  padding: 14vh var(--side-space) 0;
+  padding-top: 14vh;
   text-align: center;
 }
 
@@ -694,54 +814,80 @@ header {
   letter-spacing: -0.02em;
 }
 
-.tools-list {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
-  gap: 3vh 2%;
-  max-width: 72%;
-  margin: 5vh auto 0;
+/* The window the icons move through; edges fade out */
+.tools-stage {
+  margin-top: 3vh;
+  padding: 5vh 0 8vh;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 20%, #000 80%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 20%, #000 80%, transparent 100%);
+}
+
+.tools-track {
+  display: flex;
+  gap: 2.4vw;
+  width: max-content;
+  will-change: transform;
 }
 
 .tool {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.6vh;
-}
-
-/* Icons pop in one after another (delays set in script.js) */
-.tool[data-reveal] {
-  transform: translateY(5vh) scale(0.7);
-}
-
-.tool[data-reveal].is-visible {
-  transform: none;
+  position: relative;
+  flex: none;
+  width: clamp(84px, 8.6vw, 150px);
+  transform: scale(var(--s, 1));
+  transform-origin: center 45%;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .tool-icon {
-  width: clamp(48px, 4.4vw, 76px);
+  width: 100%;
   aspect-ratio: 1;
-  border-radius: 22%;
-  transition: transform 0.5s var(--ease), filter var(--hover-time);
+  border-radius: 22.5%;
+  box-shadow: 0 1.4vh 3.4vh rgba(0, 0, 0, 0.45);
+  transition: filter 0.5s ease;
 }
 
+/* Name under the icon: only visible for the one in the middle */
 .tool-name {
-  font-size: clamp(12px, 0.92vw, 15px);
+  position: absolute;
+  top: calc(100% + 1.6vh);
+  left: 50%;
+  white-space: nowrap;
+  font-size: clamp(11px, 0.85vw, 14px);
   font-weight: 500;
   color: var(--muted);
-  transition: color var(--hover-time);
+  opacity: 0;
+  transform: translate(-50%, 40%);
+  transition: opacity 0.35s ease, transform 0.45s var(--ease);
 }
 
-/* Hover: icon lifts, tilts and glows in the app's own colour */
+.tool.is-center .tool-name {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
 .tool:hover .tool-icon {
-  transform: translateY(-12%) rotate(-6deg) scale(1.06);
-  filter:
-    drop-shadow(0 0 0.6em color-mix(in srgb, var(--brand) 70%, transparent))
-    drop-shadow(0 0 1.6em color-mix(in srgb, var(--brand) 40%, transparent));
+  filter: drop-shadow(0 0 0.5em color-mix(in srgb, var(--brand) 45%, transparent));
 }
 
-.tool:hover .tool-name {
-  color: var(--text);
+/* Clicked: glows in the app's colour… */
+.tool.is-glowing .tool-icon {
+  filter:
+    drop-shadow(0 0 0.7em color-mix(in srgb, var(--brand) 75%, transparent))
+    drop-shadow(0 0 2.2em color-mix(in srgb, var(--brand) 45%, transparent));
+}
+
+/* …and pops up and settles, like a Mac Dock icon */
+.tool.is-popping .tool-icon {
+  animation: dock-pop 0.75s var(--ease);
+}
+
+@keyframes dock-pop {
+  0%   { transform: none; }
+  28%  { transform: translateY(-16%) scale(1.3); }
+  55%  { transform: translateY(-3%) scale(0.95); }
+  75%  { transform: translateY(-7%) scale(1.06); }
+  100% { transform: none; }
 }
 
 
@@ -980,13 +1126,27 @@ header {
   transform: none;
 }
 
-/* The letter itself, coloured through a round light. script.js moves
-   the light (--lx / --ly) to follow the mouse, and sweeps it across
-   once each time the footer scrolls into view. */
+/* The letter itself, lit by a soft, wobbly light. The light is made of
+   four overlapping soft blobs that drift around each other (script.js
+   moves them), so its shape keeps warping like an After Effects
+   distortion, with faded edges. It follows the mouse (--lx / --ly) and
+   sweeps across once each time the footer scrolls into view. */
 .footer-glyph {
   display: inline-block;
-  background: radial-gradient(circle var(--light-r) at var(--lx, 50%) var(--ly, 50%),
-              var(--accent) 0%, var(--footer-light) 35%, var(--footer-name-color) 100%);
+  background:
+    radial-gradient(ellipse calc(var(--light-r) * 0.34 + 0.1px) calc(var(--light-r) * 0.24 + 0.1px)
+      at calc(var(--lx, 50%) + var(--b1x, 0px)) calc(var(--ly, 50%) + var(--b1y, 0px)),
+      var(--accent) 0%, transparent 100%),
+    radial-gradient(ellipse calc(var(--light-r) * 0.8 + 0.1px) calc(var(--light-r) * 0.42 + 0.1px)
+      at calc(var(--lx, 50%) + var(--b2x, 0px)) calc(var(--ly, 50%) + var(--b2y, 0px)),
+      var(--footer-light) 0%, transparent 100%),
+    radial-gradient(ellipse calc(var(--light-r) * 0.42 + 0.1px) calc(var(--light-r) * 0.82 + 0.1px)
+      at calc(var(--lx, 50%) + var(--b3x, 0px)) calc(var(--ly, 50%) + var(--b3y, 0px)),
+      var(--footer-light) 0%, transparent 100%),
+    radial-gradient(ellipse calc(var(--light-r) * 0.62 + 0.1px) calc(var(--light-r) * 0.58 + 0.1px)
+      at calc(var(--lx, 50%) + var(--b4x, 0px)) calc(var(--ly, 50%) + var(--b4y, 0px)),
+      color-mix(in srgb, var(--footer-light) 70%, transparent) 0%, transparent 100%),
+    var(--footer-name-color);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1247,6 +1407,40 @@ header {
 
 
 /* ==============================================================
+   11b. GRADIENT TEXT
+   Coloured text uses a light → medium gradient (blue) or light →
+   deep red. The glows use drop-shadow because a text-shadow would
+   cover the gradient.
+   ============================================================== */
+.label,
+.nav-links a.is-current,
+.filter.is-active,
+.card-tag,
+.service-number,
+.card:hover .card-title,
+.card:focus-visible .card-title,
+.service:hover .service-name {
+  background: var(--grad-blue);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.popup-tag {
+  background: var(--grad-red);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nav-links a.is-current,
+.filter.is-active {
+  text-shadow: none;
+  filter: drop-shadow(0 0 0.35em var(--glow-blue)) drop-shadow(0 0 0.9em var(--glow-blue));
+}
+
+
+/* ==============================================================
    12. PHONE & TABLET LAYOUT
    ============================================================== */
 
@@ -1325,13 +1519,29 @@ header {
   }
 
   .tools {
-    padding: 10vh 6% 0;
+    padding-top: 10vh;
   }
 
-  .tools-list {
-    grid-template-columns: repeat(3, 1fr);
-    max-width: 100%;
-    gap: 3.4vh 4%;
+  .tools-track {
+    gap: 5vw;
+  }
+
+  .tool {
+    width: 21vw;
+  }
+
+  .tools-stage {
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  }
+
+  .beat-grid,
+  .beat-row {
+    gap: 1.6vw;
+  }
+
+  .beat-cell {
+    border-radius: 1.2vw;
   }
 
   /* Footer name: bottom part is cut off and fades out (like on laptop) */

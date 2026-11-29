@@ -1,11 +1,35 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
-  <rect width="240" height="240" rx="52" fill="#000"/>
-  <g fill="none" stroke="#fff" stroke-width="11" stroke-linejoin="round" transform="translate(120 120)">
-    <rect x="-24" y="-74" width="48" height="96" rx="24" transform="rotate(0)"/>
-    <rect x="-24" y="-74" width="48" height="96" rx="24" transform="rotate(60)"/>
-    <rect x="-24" y="-74" width="48" height="96" rx="24" transform="rotate(120)"/>
-    <rect x="-24" y="-74" width="48" height="96" rx="24" transform="rotate(180)"/>
-    <rect x="-24" y="-74" width="48" height="96" rx="24" transform="rotate(240)"/>
-    <rect x="-24" y="-74" width="48" height="96" rx="24" transform="rotate(300)"/>
+  <defs>
+    <linearGradient id="bg-chatgpt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3a3e"/>
+      <stop offset="1" stop-color="#18181b"/>
+    </linearGradient>
+    <linearGradient id="rim-chatgpt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#bdbdbd" stop-opacity="0.85"/>
+    </linearGradient>
+    <radialGradient id="glow-chatgpt" cx="0.5" cy="0.55" r="0.5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shine-chatgpt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="54" fill="url(#bg-chatgpt)"/>
+  <rect width="240" height="240" rx="54" fill="url(#glow-chatgpt)"/>
+  <path d="M54 0h132a54 54 0 0 1 54 54v46H0V54A54 54 0 0 1 54 0Z" fill="url(#shine-chatgpt)"/>
+  <rect x="1.75" y="1.75" width="236.5" height="236.5" rx="52.5" fill="none" stroke="url(#rim-chatgpt)" stroke-width="3.5"/>
+  <defs><linearGradient id="g-chatgpt" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#b9b9be"/></linearGradient></defs>
+  <g fill="none" stroke="url(#g-chatgpt)" stroke-width="10" transform="translate(120 120)">
+    <rect x="-22" y="-68" width="44" height="88" rx="22" transform="rotate(0)"/>
+    <rect x="-22" y="-68" width="44" height="88" rx="22" transform="rotate(60)"/>
+    <rect x="-22" y="-68" width="44" height="88" rx="22" transform="rotate(120)"/>
+    <rect x="-22" y="-68" width="44" height="88" rx="22" transform="rotate(180)"/>
+    <rect x="-22" y="-68" width="44" height="88" rx="22" transform="rotate(240)"/>
+    <rect x="-22" y="-68" width="44" height="88" rx="22" transform="rotate(300)"/>
   </g>
 </svg>

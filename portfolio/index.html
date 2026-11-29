@@ -247,12 +247,31 @@
 
 
     <!-- =========================================================
+         3b. BEAT GRID
+         A band of pads that light up in rhythm (script.js builds the
+         pads). ✏️ Change the words below to whatever you like.
+         ========================================================= -->
+    <section class="beat" id="beat">
+      <div class="beat-grid" id="beatGrid" aria-hidden="true"></div>
+
+      <div class="beat-text">
+        <p class="label" data-reveal>Sound &amp; rhythm</p>
+        <h2 class="beat-title" data-reveal data-split>Every cut lands on the beat.</h2>
+        <p class="beat-lede" data-reveal>
+          I edit to the music, so every cut, transition and title hits right on time.
+          Good sound design is half of what makes a video feel right.
+        </p>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
          4. ABOUT
          ========================================================= -->
     <section class="about" id="about">
       <p class="label" data-reveal>About</p>
       <h2 class="about-title" data-reveal data-split>Hey, I'm Ronie</h2>
-      <!-- This paragraph lights up letter by letter as you scroll (script.js → setupAboutLetters) -->
+      <!-- This paragraph lights up line by line as you scroll (script.js → setupAboutLines) -->
       <p class="about-text" id="aboutText">
         a video editor and motion designer based in Mumbai. I enjoy turning ideas into visuals through
         editing, motion, and storytelling. I always try to understand what my clients have in mind and
@@ -265,37 +284,41 @@
 
     <!-- =========================================================
          4b. TOOLS I USE
-         ✏️ To add a tool: copy one <div class="tool"> block, put its
+         The icons glide sideways in an endless loop (script.js copies
+         them to fill the row). Clicking an icon makes it pop and glow.
+         ✏️ To add a tool: copy one <button class="tool"> block, put its
          icon in assets/icons/ and set --brand to its glow colour.
          ========================================================= -->
     <section class="tools" id="tools">
       <p class="label" data-reveal>Tools</p>
       <h2 class="tools-title" data-reveal data-split>Tools I use</h2>
 
-      <div class="tools-list">
-        <div class="tool" data-reveal style="--brand: #9999ff">
-          <img class="tool-icon" src="assets/icons/after-effects.svg" alt="" loading="lazy">
-          <span class="tool-name">After Effects</span>
-        </div>
-        <div class="tool" data-reveal style="--brand: #9999ff">
-          <img class="tool-icon" src="assets/icons/premiere-pro.svg" alt="" loading="lazy">
-          <span class="tool-name">Premiere Pro</span>
-        </div>
-        <div class="tool" data-reveal style="--brand: #31a8ff">
-          <img class="tool-icon" src="assets/icons/photoshop.svg" alt="" loading="lazy">
-          <span class="tool-name">Photoshop</span>
-        </div>
-        <div class="tool" data-reveal style="--brand: #ff9a00">
-          <img class="tool-icon" src="assets/icons/illustrator.svg" alt="" loading="lazy">
-          <span class="tool-name">Illustrator</span>
-        </div>
-        <div class="tool" data-reveal style="--brand: #e6e6e6">
-          <img class="tool-icon" src="assets/icons/chatgpt.svg" alt="" loading="lazy">
-          <span class="tool-name">ChatGPT</span>
-        </div>
-        <div class="tool" data-reveal style="--brand: #d97757">
-          <img class="tool-icon" src="assets/icons/claude.svg" alt="" loading="lazy">
-          <span class="tool-name">Claude</span>
+      <div class="tools-stage" data-reveal>
+        <div class="tools-track" id="toolsTrack">
+          <button class="tool" type="button" style="--brand: #9999ff">
+            <img class="tool-icon" src="assets/icons/after-effects.svg" alt="">
+            <span class="tool-name">After Effects</span>
+          </button>
+          <button class="tool" type="button" style="--brand: #b77bff">
+            <img class="tool-icon" src="assets/icons/premiere-pro.svg" alt="">
+            <span class="tool-name">Premiere Pro</span>
+          </button>
+          <button class="tool" type="button" style="--brand: #31a8ff">
+            <img class="tool-icon" src="assets/icons/photoshop.svg" alt="">
+            <span class="tool-name">Photoshop</span>
+          </button>
+          <button class="tool" type="button" style="--brand: #ff9a00">
+            <img class="tool-icon" src="assets/icons/illustrator.svg" alt="">
+            <span class="tool-name">Illustrator</span>
+          </button>
+          <button class="tool" type="button" style="--brand: #e6e6e6">
+            <img class="tool-icon" src="assets/icons/chatgpt.svg" alt="">
+            <span class="tool-name">ChatGPT</span>
+          </button>
+          <button class="tool" type="button" style="--brand: #d97757">
+            <img class="tool-icon" src="assets/icons/claude.svg" alt="">
+            <span class="tool-name">Claude</span>
+          </button>
         </div>
       </div>
     </section>

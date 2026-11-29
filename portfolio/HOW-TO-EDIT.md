@@ -123,7 +123,8 @@ The brand colours are in `style.css` → section **7. CONTACT** → "Brand colou
 | Name in the footer | `index.html` → `<span class="footer-name">`. It resizes itself to touch both screen edges. |
 | About text | `index.html` → About section |
 | Services | `index.html` → Services section (copy a `<div class="service">` block to add one) |
-| Tools I use | `index.html` → Tools section. Copy a `<div class="tool">` block, put the icon (SVG or PNG) in `assets/icons/`, and set `--brand` to the colour it glows on hover |
+| Tools I use | `index.html` → Tools section. Copy a `<button class="tool">` block, put the icon (SVG or PNG, square) in `assets/icons/`, and set `--brand` to the colour it glows when clicked. The script copies the icons to fill the endless row automatically |
+| Beat grid (after Work) | Words: `index.html` → BEAT GRID section. Rhythm: `BEAT_PATTERN` in `script.js` (1 = pad lights up). Speed: `beatBpm` in SETTINGS |
 | Browser tab title | `index.html` → `<title>` at the top |
 
 ---
@@ -132,7 +133,8 @@ The brand colours are in `style.css` → section **7. CONTACT** → "Brand colou
 
 Open `style.css`. Everything is in **SETTINGS** at the very top:
 
-- **Colours:** `--bg`, `--text`, `--accent` (orange), `--accent-2` (blue)…
+- **Colours:** `--bg`, `--text`, `--accent` (red), `--accent-2` (blue), and the text gradients
+  `--blue-1` → `--blue-2` (light → medium blue) and `--red-1` → `--red-2` (light → deep red)…
   The light theme is in `:root { }` and the dark theme is in `[data-theme="dark"] { }`.
 - **Board columns:** `--board-columns: 3;`
 - **Name delay on the banner:** `--name-delay: 0.8s;`
@@ -154,12 +156,13 @@ Open `script.js` for behaviour settings in **SETTINGS** at the top:
 
 | Animation | Where to tweak it |
 |---|---|
-| Banner name slides up and the letter spacing tightens | `style.css` → 4. BANNER (`--name-delay`, `--letter-stagger` in SETTINGS) |
+| Banner name: each letter flickers through editing symbols, then settles | symbols + colours: `EDIT_SYMBOLS` / `EDIT_COLORS` in `script.js`; timing: `nameDelay`, `nameLetterGap`, `nameFlickers`, `nameFlickerSpeed` in SETTINGS |
 | Headings slide up word by word | add `data-split` to any heading in `index.html` |
 | Anything fades up on scroll | add `data-reveal` to it in `index.html` |
-| About paragraph lights up letter by letter as you scroll | `script.js` → 9. ABOUT TEXT |
+| About paragraph lights up line by line as you scroll | `script.js` → 9. ABOUT TEXT |
+| Tools glide sideways; click = Dock-style pop + glow | `script.js` → 9b. TOOLS CAROUSEL (`toolsSpeed` in SETTINGS) |
 | Contact links glow in their brand colour | `style.css` → 8. CONTACT (`--brand` on each link) |
-| Footer letters climb in, a light sweeps across, and a round light follows the mouse | `style.css` → 9. FOOTER, `script.js` → 12. FOOTER, `--footer-light-size` in SETTINGS |
+| Footer letters climb in, a soft warping light sweeps across and follows the mouse | `style.css` → 9. FOOTER, `script.js` → 12. FOOTER (`footerWobble` in SETTINGS, 0 = round) |
 | Theme button (bottom-right corner) | `style.css` → 2. SCROLL PROGRESS LINE + THEME BUTTON |
 | Smooth scrolling | `smoothness` in `script.js` SETTINGS (lower = smoother, 1 = off) |
 | Navbar link glows blue for the section you're on | `style.css` → 3. NAVBAR (`--glow-blue` in SETTINGS) |

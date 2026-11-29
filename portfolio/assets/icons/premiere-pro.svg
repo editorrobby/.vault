@@ -1,4 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 234">
-  <rect width="240" height="234" rx="42.5" fill="#00005B"/>
-  <text x="120" y="160" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-weight="600" font-size="118" letter-spacing="-4" fill="#9999FF">Pr</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="bg-premiere-pro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3a3e"/>
+      <stop offset="1" stop-color="#18181b"/>
+    </linearGradient>
+    <linearGradient id="rim-premiere-pro" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#b77bff" stop-opacity="0.85"/>
+    </linearGradient>
+    <radialGradient id="glow-premiere-pro" cx="0.5" cy="0.55" r="0.5">
+      <stop offset="0" stop-color="#b77bff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#b77bff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shine-premiere-pro" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="54" fill="url(#bg-premiere-pro)"/>
+  <rect width="240" height="240" rx="54" fill="url(#glow-premiere-pro)"/>
+  <path d="M54 0h132a54 54 0 0 1 54 54v46H0V54A54 54 0 0 1 54 0Z" fill="url(#shine-premiere-pro)"/>
+  <rect x="1.75" y="1.75" width="236.5" height="236.5" rx="52.5" fill="none" stroke="url(#rim-premiere-pro)" stroke-width="3.5"/>
+  <defs><linearGradient id="g-premiere-pro" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0" stop-color="#e7b4ff"/><stop offset="1" stop-color="#a865ff"/></linearGradient></defs>
+  <path d="M58.694013422818784 158.0H75.89669798657718V125.52751677852348H94.32354362416106C116.48730201342282 125.52751677852348 128.40676510067112 112.19060402684563 128.40676510067112 93.76375838926174C128.40676510067112 75.46577181208053 116.68059060402685 61.999999999999986 94.58126174496644 61.999999999999986H58.694013422818784ZM75.89669798657718 111.35302013422819V76.43221476510067H91.9396510067114C105.08327516778523 76.43221476510067 110.8175033557047 83.51946308724831 110.8175033557047 93.76375838926174C110.8175033557047 104.00805369127517 105.08327516778523 111.35302013422819 92.06851006711409 111.35302013422819ZM140.39323489932886 158.0H157.14491275167785V115.60536912751678C157.14491275167785 106.45637583892616 164.03887248322147 100.01342281879194 173.3811543624161 100.01342281879194C176.34491275167784 100.01342281879194 179.88853691275168 100.46442953020133 181.30598657718122 100.85100671140938V85.45234899328858C179.69524832214765 85.19463087248322 177.05363758389262 85.00134228187919 175.18518120805368 85.00134228187919C166.93820134228187 85.00134228187919 159.9798120805369 89.70469798657717 157.40263087248323 98.01610738255033H156.62947651006712V85.96778523489932H140.39323489932886Z" fill="url(#g-premiere-pro)"/>
 </svg>

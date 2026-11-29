@@ -1,4 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 234">
-  <rect width="240" height="234" rx="42.5" fill="#330000"/>
-  <text x="120" y="160" text-anchor="middle" font-family="Inter, Arial, Helvetica, sans-serif" font-weight="600" font-size="118" letter-spacing="-4" fill="#FF9A00">Ai</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="bg-illustrator" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3a3e"/>
+      <stop offset="1" stop-color="#18181b"/>
+    </linearGradient>
+    <linearGradient id="rim-illustrator" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#ff9a00" stop-opacity="0.85"/>
+    </linearGradient>
+    <radialGradient id="glow-illustrator" cx="0.5" cy="0.55" r="0.5">
+      <stop offset="0" stop-color="#ff9a00" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#ff9a00" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shine-illustrator" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="54" fill="url(#bg-illustrator)"/>
+  <rect width="240" height="240" rx="54" fill="url(#glow-illustrator)"/>
+  <path d="M54 0h132a54 54 0 0 1 54 54v46H0V54A54 54 0 0 1 54 0Z" fill="url(#shine-illustrator)"/>
+  <rect x="1.75" y="1.75" width="236.5" height="236.5" rx="52.5" fill="none" stroke="url(#rim-illustrator)" stroke-width="3.5"/>
+  <defs><linearGradient id="g-illustrator" x1="0" y1="0" x2="0.4" y2="1">
+    <stop offset="0" stop-color="#ffd28a"/><stop offset="1" stop-color="#ff8a00"/></linearGradient></defs>
+  <path d="M61.40005369127516 158.0H80.21347651006711L88.07387919463088 134.2255033557047H123.96112751677853L132.143677852349 158.0H151.02153020134227L116.74502013422818 61.999999999999986H94.90340939597316ZM92.64837583892617 120.3731543624161 96.70743624161074 108.13154362416107C99.34904697986576 99.56241610738255 102.24837583892617 88.80268456375838 105.66314093959731 75.40134228187918C109.20676510067113 88.6738255033557 112.23495302013423 99.30469798657717 115.0698523489933 108.13154362416107L119.25777181208053 120.3731543624161ZM160.4308187919463 158.0H177.1824966442953V85.96778523489932H160.4308187919463ZM168.8066577181208 75.78791946308723C174.15430872483222 75.78791946308723 178.59994630872484 71.66442953020133 178.59994630872484 66.5744966442953C178.59994630872484 61.48456375838926 174.15430872483222 57.42550335570469 168.8066577181208 57.42550335570469C163.4590067114094 57.42550335570469 159.07779865771812 61.48456375838926 159.07779865771812 66.5744966442953C159.07779865771812 71.66442953020133 163.4590067114094 75.78791946308723 168.8066577181208 75.78791946308723Z" fill="url(#g-illustrator)"/>
 </svg>

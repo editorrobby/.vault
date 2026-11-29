@@ -7,12 +7,14 @@
      1b. Smooth scrolling
      2. Scroll progress line
      3. Navbar (glass on scroll, current section, colour over banner)
-     4. Banner (name animation, showreel, scroll effects)
+     4. Banner (editing-symbol name animation, showreel, scroll effects)
      5. Logo video
      6. Headings (word-by-word animation)
      7. Work filters + card tilt
+     7b. Beat grid (pads that light up in rhythm)
      8. Video popup
-     9. About text (lights up letter by letter as you scroll)
+     9. About text (lights up line by line as you scroll)
+     9b. Tools carousel (endless icon row, Dock-style pop on click)
     10. Contact links (magnetic pull)
     11. Scroll animations (replay every time you scroll past)
     12. Footer (fits the screen edges, rise-in, light that follows the mouse)
@@ -31,9 +33,15 @@ const SETTINGS = {
   smoothness: 0.08,              // smooth scrolling: lower = smoother and floatier, 1 = off
   cardStagger: 0.1,              // seconds between cards in the same row fading in
   cardTilt: 5,                   // how much thumbnails tilt toward the mouse, in degrees (0 = off)
-  aboutOrangeLetters: 10,        // how many of the newest lit About letters glow orange
+  nameDelay: 500,                // ms before the banner name starts
+  nameLetterGap: 170,            // ms between each letter of the banner name starting
+  nameFlickers: [9, 14],         // how many symbols each letter flickers through (min, max)
+  nameFlickerSpeed: 65,          // ms each symbol stays on screen
+  beatBpm: 118,                  // speed of the beat grid, in beats per minute
+  toolsSpeed: 2.2,               // how fast the tool icons glide (% of screen width per second)
   magneticPull: 0.25,            // how strongly contact links follow the mouse (0 = off)
   footerLift: 10,                // how high footer letters lift near the mouse, in % (0 = off)
+  footerWobble: 1,               // how much the footer light warps its shape (0 = round)
   replayAnimations: true         // true = animate again every time you scroll back; false = only once
 };
 
@@ -170,6 +178,8 @@ function setupNavbar() {
     sections.forEach((section, i) => {
       if (section && section.getBoundingClientRect().top + scrollY <= line) current = i;
     });
+    // "Work" already glows once you've scrolled a little (a fifth of the banner)
+    if (current === -1 && scrollY > hero.offsetHeight * 0.2) current = 0;
     // At the very bottom of the page, the last link (Contact) glows
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = links.length - 1;
     links.forEach((link, i) => link.classList.toggle("is-current", i === current));
@@ -185,16 +195,81 @@ function setupNavbar() {
 /* ==============================================================
    4. BANNER
    ============================================================== */
+/* Little editing symbols the banner letters flicker through.
+   Each is a tiny SVG drawn in "currentColor". */
+const EDIT_SYMBOLS = [
+  // play
+  '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>',
+  // scissors (cut)
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>',
+  // keyframe
+  '<svg viewBox="0 0 24 24"><path d="M12 2l10 10-10 10L2 12z" fill="currentColor"/></svg>',
+  // playhead
+  '<svg viewBox="0 0 24 24"><path d="M6 2h12v5l-6 5-6-5z" fill="currentColor"/><path d="M12 11v12" stroke="currentColor" stroke-width="2.4"/></svg>',
+  // film frame
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4"/></svg>',
+  // waveform
+  '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 10v4M7 6v12M11 3v18M15 8v8M19 5v14"/></svg>',
+  // in / out marks
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5v16h4M15 4h4v16h-4"/></svg>',
+  // crop corners
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 2v16h16M2 6h16v16"/></svg>',
+  // record dot
+  '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="currentColor"/></svg>',
+  // pen scribble
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M3 15c3-6 5-6 6-2s3 4 5-1 4-5 7 0"/></svg>',
+  // timecode
+  '<svg viewBox="0 0 48 24"><text x="24" y="17" text-anchor="middle" font-size="15" font-weight="700" font-family="Inter, sans-serif" fill="currentColor">00:24</text></svg>',
+  // speaker
+  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 8a5 5 0 0 1 0 8M20 5a9 9 0 0 1 0 14" stroke-linecap="round"/></svg>'
+];
+// Blue and red shades the symbols are drawn in
+const EDIT_COLORS = ["#a8c8ff", "#5b9bff", "#4f7dff", "#ff9b9b", "#ff4545", "#ffffff"];
+
 function setupBanner() {
-  // Wrap each letter: <span class="letter-box"><span class="letter">R</span></span>
-  // The box hides the letter until it slides up (see style.css → 4. BANNER)
+  // Wrap each letter: <span class="letter-box"><span class="letter">R</span><span class="flicker"></span></span>
   const name = $("#heroName");
   const text = name.textContent.trim();
   name.setAttribute("aria-label", text);
   name.innerHTML = [...text]
-    .map((letter, i) =>
-      `<span class="letter-box" aria-hidden="true"><span class="letter" style="--i:${i}">${letter === " " ? "&nbsp;" : letter}</span></span>`)
+    .map((letter) =>
+      `<span class="letter-box" aria-hidden="true"><span class="letter">${letter === " " ? "&nbsp;" : letter}</span><span class="flicker"></span></span>`)
     .join("");
+
+  // Each letter flickers through random editing symbols, then becomes the real letter
+  const boxesForIntro = $$(".letter-box", name);
+  const subtitle = $(".hero-subtitle");
+  const random = (min, max) => min + Math.random() * (max - min);
+
+  boxesForIntro.forEach((box, i) => {
+    const letter = $(".letter", box);
+    const flicker = $(".flicker", box);
+    const isLast = i === boxesForIntro.length - 1;
+
+    if (reduceMotion) {
+      letter.classList.add("is-set");
+      if (isLast) subtitle.classList.add("is-in");
+      return;
+    }
+
+    const flips = Math.round(random(SETTINGS.nameFlickers[0], SETTINGS.nameFlickers[1]));
+    let count = 0;
+
+    setTimeout(function flip() {
+      if (count < flips) {
+        const symbol = EDIT_SYMBOLS[Math.floor(Math.random() * EDIT_SYMBOLS.length)];
+        flicker.innerHTML = symbol;
+        flicker.style.color = EDIT_COLORS[Math.floor(Math.random() * EDIT_COLORS.length)];
+        flicker.style.transform = `rotate(${random(-25, 25)}deg) scale(${random(0.75, 1.15)})`;
+        count++;
+        setTimeout(flip, SETTINGS.nameFlickerSpeed);
+      } else {
+        flicker.innerHTML = "";
+        letter.classList.add("is-set");
+        if (isLast) subtitle.classList.add("is-in");
+      }
+    }, SETTINGS.nameDelay + i * SETTINGS.nameLetterGap);
+  });
 
   // Fade the showreel in once it starts playing
   const video = $(".hero-video");
@@ -318,6 +393,84 @@ function setupCardTilt() {
 
 
 /* ==============================================================
+   7b. BEAT GRID
+   Builds 3 rows of pads and plays a looping rhythm on them, like a
+   beat maker: top row light blue, middle row blue, bottom row red.
+   It only plays while the band is on screen.
+   ============================================================== */
+// ✏️ The rhythm: 16 steps per row, 1 = pad lights up on that step
+const BEAT_PATTERN = [
+  [1, 0, 1, 0, 1, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0],  // top row (light blue)
+  [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1],  // middle row (blue)
+  [1, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 0, 0]   // bottom row (red)
+];
+
+function setupBeatGrid() {
+  const grid = $("#beatGrid");
+  if (!grid) return;
+  let rows = [];
+  let columns = 0;
+
+  function build() {
+    const wanted = innerWidth <= 700 ? 8 : 16;
+    if (wanted === columns) return;
+    columns = wanted;
+    grid.style.setProperty("--beat-cols", columns);
+
+    let html = '<div class="beat-rail"></div>';
+    for (let r = 0; r < 3; r++) {
+      html += '<div class="beat-row">';
+      for (let c = 0; c < columns; c++) html += `<span class="beat-cell" style="--c:${c}; --r:${r}"></span>`;
+      html += '</div><div class="beat-rail"></div>';
+    }
+    grid.innerHTML = html;
+    rows = $$(".beat-row", grid).map((row) => $$(".beat-cell", row));
+  }
+
+  build();
+  window.addEventListener("resize", build);
+
+  if (reduceMotion) {
+    // Show a still pattern instead of playing it
+    rows.forEach((cells, r) => cells.forEach((cell, c) => cell.classList.toggle("is-on", !!BEAT_PATTERN[r][c % 16])));
+    return;
+  }
+
+  let step = 0;
+  const stepTime = 60000 / SETTINGS.beatBpm / 2; // eighth notes
+
+  setInterval(() => {
+    const box = grid.getBoundingClientRect();
+    if (document.hidden || box.bottom < 0 || box.top > innerHeight) return; // off screen: rest
+
+    const column = step % columns;
+    rows.forEach((cells, r) => {
+      cells.forEach((cell, c) => cell.classList.toggle("is-col", c === column));
+
+      // Every new loop, a couple of middle-row notes change so it never feels robotic
+      let on = BEAT_PATTERN[r][step % 16];
+      if (r === 1 && Math.random() < 0.12) on = !on;
+
+      if (on) {
+        const cell = cells[column];
+        cell.classList.add("is-on");
+        setTimeout(() => cell.classList.remove("is-on"), stepTime * 1.4); // then it fades out
+      }
+    });
+
+    // A softer glow pops up somewhere else on the grid now and then
+    if (Math.random() < 0.75) {
+      const cells = rows[Math.floor(Math.random() * rows.length)];
+      const cell = cells[Math.floor(Math.random() * cells.length)];
+      cell.classList.add("is-ghost");
+      setTimeout(() => cell.classList.remove("is-ghost"), stepTime * 2);
+    }
+    step++;
+  }, stepTime);
+}
+
+
+/* ==============================================================
    8. VIDEO POPUP
    Click a card → popup opens and the video plays with sound.
    It closes with ✕, a click outside, the Esc key, or when the
@@ -406,46 +559,158 @@ function setupPopup() {
 
 
 /* ==============================================================
-   9. ABOUT TEXT: LETTER BY LETTER
-   Every letter starts faint. As you scroll through the paragraph
-   the letters light up in reading order (and fade back if you
-   scroll up). The newest few glow orange.
+   9. ABOUT TEXT: LINE BY LINE
+   The paragraph is split into the lines you see on screen. Each line
+   starts faint and lights up as you scroll through (and fades back
+   if you scroll up). The line lighting up right now is red.
    ============================================================== */
-function setupAboutLetters() {
+function setupAboutLines() {
   const paragraph = $("#aboutText");
   const text = paragraph.textContent.trim().replace(/\s+/g, " ");
   paragraph.setAttribute("aria-label", text);
+  let lines = [];
+  let builtWidth = 0;
 
-  // Words stay together so lines wrap normally; each letter gets its own span
-  paragraph.innerHTML = text
-    .split(" ")
-    .map((word) => `<span class="word" aria-hidden="true">${[...word].map((c) => `<span class="ch">${c}</span>`).join("")}</span>`)
-    .join(" ");
-
-  const letters = $$(".ch", paragraph);
-
-  if (reduceMotion) {
-    letters.forEach((letter) => letter.classList.add("is-lit"));
-    return;
+  // Find where the browser wraps the text, and wrap each line in a span
+  function build() {
+    builtWidth = paragraph.clientWidth;
+    paragraph.innerHTML = text.split(" ").map((w) => `<span class="w">${w}</span>`).join(" ");
+    const groups = [];
+    let lastTop = null;
+    $$(".w", paragraph).forEach((word) => {
+      if (word.offsetTop !== lastTop) { groups.push([]); lastTop = word.offsetTop; }
+      groups[groups.length - 1].push(word.textContent);
+    });
+    paragraph.innerHTML = groups.map((g) => `<span class="line" aria-hidden="true">${g.join(" ")}</span>`).join("");
+    lines = $$(".line", paragraph);
+    update();
   }
 
-  let lastCount = -1;
-
-  onScrollFrame(() => {
+  function update() {
+    if (reduceMotion) {
+      lines.forEach((line) => { line.style.opacity = "1"; });
+      return;
+    }
     const box = paragraph.getBoundingClientRect();
     const start = innerHeight * 0.85;   // starts when the paragraph's top reaches 85% down the screen
     const end = innerHeight * 0.45;     // finishes when its bottom reaches 45% down the screen
     const progress = Math.min(Math.max((start - box.top) / (box.height + start - end), 0), 1);
-    const count = Math.round(progress * letters.length);
-    if (count === lastCount) return;
-    lastCount = count;
+    const lit = progress * lines.length;
 
-    const front = count < letters.length ? SETTINGS.aboutOrangeLetters : 0;
-    letters.forEach((letter, i) => {
-      letter.classList.toggle("is-lit", i < count);
-      letter.classList.toggle("is-front", i < count && i >= count - front);
+    lines.forEach((line, i) => {
+      const amount = Math.min(Math.max(lit - i, 0), 1);  // 0 = faint, 1 = fully lit
+      line.style.opacity = String(0.16 + 0.84 * amount);
+      line.style.transform = `translateY(${(1 - amount) * 0.25}em)`;
+      line.classList.toggle("is-front", amount > 0 && amount < 1);
     });
+  }
+
+  build();
+  if (document.fonts) document.fonts.ready.then(build);
+  let resizeTimer;
+  window.addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { if (paragraph.clientWidth !== builtWidth) build(); }, 200);
   });
+  onScrollFrame(update);
+}
+
+
+/* ==============================================================
+   9b. TOOLS CAROUSEL
+   The icons glide sideways forever. The script copies them enough
+   times to fill the row, and jumps back by one set when a full set
+   has passed, so you never see the end. The icon nearest the middle
+   grows a little and shows its name. Clicking makes an icon pop like
+   a Mac Dock icon and glow for a moment.
+   ============================================================== */
+function setupToolsCarousel() {
+  const stage = $(".tools-stage");
+  const track = $("#toolsTrack");
+  if (!stage || !track) return;
+  const originals = $$(".tool", track);
+
+  function setWidth() {
+    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+    return originals.reduce((total, tool) => total + tool.offsetWidth + gap, 0);
+  }
+
+  // Add copies until there's always enough icons to fill the row
+  let oneSet = setWidth();
+  function fill() {
+    oneSet = setWidth();
+    const setsNeeded = Math.ceil(stage.clientWidth / oneSet) + 2;
+    const setsNow = $$(".tool", track).length / originals.length;
+    for (let s = setsNow; s < setsNeeded; s++) {
+      originals.forEach((tool) => {
+        const copy = tool.cloneNode(true);
+        copy.setAttribute("aria-hidden", "true");
+        copy.tabIndex = -1;
+        track.appendChild(copy);
+      });
+    }
+  }
+  fill();
+  window.addEventListener("resize", fill);
+
+  const tools = () => $$(".tool", track);
+  let x = -oneSet;           // start one set in, so there are icons on the left too
+  let paused = false;
+  let last = performance.now();
+
+  stage.addEventListener("mouseenter", () => { paused = true; });
+  stage.addEventListener("mouseleave", () => { paused = false; });
+
+  // Click: Dock-style pop + glow
+  track.addEventListener("click", (event) => {
+    const tool = event.target.closest(".tool");
+    if (!tool) return;
+    tool.classList.remove("is-popping");
+    void tool.offsetWidth; // restart the animation
+    tool.classList.add("is-popping", "is-glowing");
+    clearTimeout(tool._glowTimer);
+    tool._glowTimer = setTimeout(() => tool.classList.remove("is-glowing"), 1600);
+  });
+  track.addEventListener("animationend", (event) => {
+    const tool = event.target.closest(".tool");
+    if (tool) tool.classList.remove("is-popping");
+  });
+
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000, 0.1);
+    last = now;
+    const box = stage.getBoundingClientRect();
+    const onScreen = box.bottom > 0 && box.top < innerHeight;
+
+    if (onScreen) {
+      if (!paused && !reduceMotion) {
+        x -= innerWidth * (SETTINGS.toolsSpeed / 100) * dt;
+        if (x <= -2 * oneSet) x += oneSet;   // a full set passed: jump back invisibly
+      }
+      track.style.transform = `translateX(${x}px)`;
+
+      // Grow the icons near the middle and label the closest one
+      const middle = box.left + box.width / 2;
+      const reach = box.width * 0.2;
+      let closest = null;
+      let closestDistance = Infinity;
+      const all = tools();
+      const sizes = all.map((tool) => {
+        const r = tool.getBoundingClientRect();
+        const distance = Math.abs(r.left + r.width / 2 - middle);
+        if (distance < closestDistance) { closestDistance = distance; closest = tool; }
+        return (1 + 0.2 * Math.max(0, 1 - distance / reach)).toFixed(3);
+      });
+      // Write all changes after measuring (keeps it smooth)
+      all.forEach((tool, i) => {
+        tool.style.setProperty("--s", sizes[i]);
+        if (tool !== closest && tool.classList.contains("is-center")) tool.classList.remove("is-center");
+      });
+      if (closest && !closest.classList.contains("is-center")) closest.classList.add("is-center");
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 }
 
 
@@ -485,16 +750,16 @@ function setupMagneticLinks() {
 function setupReveal() {
   // Cards in the same row come in one after another
   $$(".card").forEach((card, i) => card.style.setProperty("--delay", `${(i % 3) * SETTINGS.cardStagger}s`));
-  // So do the services and the tool icons
+  // So do the services
   $$(".service").forEach((service, i) => service.style.setProperty("--delay", `${0.15 + i * 0.15}s`));
-  $$(".tool").forEach((tool, i) => tool.style.setProperty("--delay", `${0.1 + i * 0.08}s`));
 
   const items = [
     ...$$("[data-reveal]"),
     ...$$(".card"),
     $(".services-list"),
+    $("#beatGrid"),
     $(".footer")
-  ];
+  ].filter(Boolean);
 
   if (reduceMotion || !("IntersectionObserver" in window)) {
     items.forEach((item) => item.classList.add("is-visible"));
@@ -558,9 +823,34 @@ function fitFooterName() {
   footerName.style.marginLeft = `${-spaceLeft / 100 + 0.002 * inkWidth / 100}em`;
 }
 
-/* Moves the round light to a point on the screen. Each letter gets the
+/* Moves the light to a point on the screen. Each letter gets the
    light's position measured from its own corner. */
 let footerGlyphs = [];
+
+/* Makes the light's shape wobble: the four soft blobs it's made of
+   (see style.css → .footer-glyph) drift around each other while the
+   light is on, so the edge keeps warping like a distortion effect. */
+let wobbleFrame = null;
+let wobbleUntil = 0;
+
+function wobbleFooterLight() {
+  wobbleUntil = performance.now() + 1200; // keep going a moment after the light switches off
+  if (wobbleFrame || reduceMotion) return;
+
+  function step(now) {
+    const t = now / 1000;
+    const size = innerWidth * (innerWidth <= 700 ? 0.4 : 0.22) * SETTINGS.footerWobble;
+    const set = (name, value) => footerWrap.style.setProperty(name, `${(value * size).toFixed(1)}px`);
+    set("--b1x", Math.sin(t * 1.7) * 0.16);        set("--b1y", Math.cos(t * 1.3) * 0.1);
+    set("--b2x", Math.sin(t * 0.9 + 1) * 0.3);     set("--b2y", Math.sin(t * 1.4 + 2) * 0.16);
+    set("--b3x", Math.cos(t * 1.2 + 2) * 0.24);    set("--b3y", Math.sin(t * 0.8 + 1) * 0.24);
+    set("--b4x", Math.sin(t * 1.5 + 3) * 0.34);    set("--b4y", Math.cos(t * 1.8 + 2) * 0.2);
+
+    if (footerWrap.classList.contains("is-lit")) wobbleUntil = now + 1200;
+    wobbleFrame = now < wobbleUntil ? requestAnimationFrame(step) : null;
+  }
+  wobbleFrame = requestAnimationFrame(step);
+}
 
 function placeFooterLight(x, y) {
   footerGlyphs.forEach((glyph) => {
@@ -581,6 +871,7 @@ function startFooterSweep() {
     const duration = 2200;
     const startTime = performance.now();
     footerWrap.classList.add("is-lit");
+    wobbleFooterLight();
 
     function step(now) {
       const t = Math.min((now - startTime) / duration, 1);
@@ -601,6 +892,7 @@ function setupFooterLight() {
   footerWrap.addEventListener("mouseenter", () => {
     cancelAnimationFrame(sweepFrame);
     footerWrap.classList.add("is-lit");
+    wobbleFooterLight();
   });
 
   footerWrap.addEventListener("mousemove", (event) => {
@@ -643,8 +935,10 @@ setupLogo();
 splitWords();
 setupFilters();
 setupCardTilt();
+setupBeatGrid();
 setupPopup();
-setupAboutLetters();
+setupAboutLines();
+setupToolsCarousel();
 setupMagneticLinks();
 setupFooter();
 setupReveal();
