@@ -5,7 +5,6 @@
      0. SETTINGS              ← easy things to change
      1. Theme switch (light / dark, circle animation)
      1b. Smooth scrolling
-     2. Scroll progress line
      3. Navbar (glass on scroll, current section, colour over banner)
      4. Banner (name slides up, showreel, scroll effects)
      5. Logo video
@@ -129,18 +128,6 @@ function setupSmoothScroll() {
       event.preventDefault();
       smoothScroll.scrollTo(target, { offset: target === 0 ? 0 : -innerHeight * 0.1, duration: 1.4 });
     });
-  });
-}
-
-
-/* ==============================================================
-   2. SCROLL PROGRESS LINE
-   ============================================================== */
-function setupScrollProgress() {
-  const bar = $("#scrollProgress");
-  onScrollFrame(() => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
   });
 }
 
@@ -414,7 +401,14 @@ function setupPopup() {
   const box = $(".popup-box", popup);
   const video = $("#popupVideo");
 
+  let openCard = null;
+
   function open(card) {
+    // The clicked card's title turns blue while its video is open
+    if (openCard) openCard.classList.remove("is-active");
+    openCard = card;
+    card.classList.add("is-active");
+
     // Fill in the popup from the card
     $("#popupTag").textContent = $(".card-tag", card).textContent;
     $("#popupTitle").textContent = $(".card-title", card).textContent;
@@ -439,6 +433,8 @@ function setupPopup() {
   }
 
   function close() {
+    if (openCard) { openCard.classList.remove("is-active"); openCard = null; }
+    if (document.activeElement && document.activeElement.classList.contains("card")) document.activeElement.blur(); // title back to white
     popup.classList.remove("is-open");
     popup.setAttribute("aria-hidden", "true");
     document.body.classList.remove("no-scroll");
@@ -966,7 +962,6 @@ function setupFooter() {
    ============================================================== */
 setupThemeSwitch();
 setupSmoothScroll();
-setupScrollProgress();
 setupNavbar();
 setupBanner();
 setupLogo();
