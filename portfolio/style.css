@@ -86,7 +86,6 @@
   /* ---- Footer name ---- */
   --footer-name-visible: 0.88em; /* height of the footer name area (0.88em = full letters + room to lift) */
   --footer-name-weight: 400;     /* 300 = thin, 400 = regular, 600 = bold */
-  --footer-light-size: 38vw;     /* size of the blue + red light on the footer name */
 }
 
 /* ---- Dark theme colours (only what changes) ---- */
@@ -117,8 +116,6 @@
   --glow-red: rgba(255, 69, 69, 0.6);
 }
 
-/* Lets the footer light grow and shrink smoothly */
-@property --light-r { syntax: "<length>"; inherits: true; initial-value: 0px; }
 
 
 /* ==============================================================
@@ -1128,9 +1125,9 @@ header {
   font-size: 30vw; /* rough size until script.js fits it exactly */
   height: var(--footer-name-visible);
   padding-top: 0.08em; /* room for letters to lift on hover */
+  position: relative;
   overflow: hidden;
   cursor: default;
-  transition: --light-r 0.7s var(--ease);
   -webkit-mask-image: linear-gradient(to bottom, #000 35%, rgba(0, 0, 0, 0.35) 100%);
   mask-image: linear-gradient(to bottom, #000 35%, rgba(0, 0, 0, 0.35) 100%);
 }
@@ -1157,38 +1154,45 @@ header {
   transform: none;
 }
 
-/* The letter itself, lit by a soft, wobbly light. The light is made of
-   four overlapping soft blobs that drift around each other (script.js
-   moves them), so its shape keeps warping like an After Effects
-   distortion, with faded edges. It follows the mouse (--lx / --ly) and
-   sweeps across once each time the footer scrolls into view. */
+/* Each letter (in the grey name and in the coloured light layers).
+   --lift is set by script.js so letters near the mouse rise. */
 .footer-glyph {
   display: inline-block;
-  background:
-    radial-gradient(ellipse calc(var(--light-r) * 0.34 + 0.1px) calc(var(--light-r) * 0.24 + 0.1px)
-      at calc(var(--lx, 50%) + var(--b1x, 0px)) calc(var(--ly, 50%) + var(--b1y, 0px)),
-      var(--accent) 0%, transparent 100%),
-    radial-gradient(ellipse calc(var(--light-r) * 0.8 + 0.1px) calc(var(--light-r) * 0.42 + 0.1px)
-      at calc(var(--lx, 50%) + var(--b2x, 0px)) calc(var(--ly, 50%) + var(--b2y, 0px)),
-      var(--accent-2) 0%, transparent 100%),
-    radial-gradient(ellipse calc(var(--light-r) * 0.42 + 0.1px) calc(var(--light-r) * 0.82 + 0.1px)
-      at calc(var(--lx, 50%) + var(--b3x, 0px)) calc(var(--ly, 50%) + var(--b3y, 0px)),
-      var(--footer-light) 0%, transparent 100%),
-    radial-gradient(ellipse calc(var(--light-r) * 0.62 + 0.1px) calc(var(--light-r) * 0.58 + 0.1px)
-      at calc(var(--lx, 50%) + var(--b4x, 0px)) calc(var(--ly, 50%) + var(--b4y, 0px)),
-      color-mix(in srgb, var(--footer-light) 70%, transparent) 0%, transparent 100%),
-    var(--footer-name-color);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--footer-name-color);
   transform: translateY(var(--lift, 0%));
-  transition: transform 0.6s var(--ease);
+  transition: transform 0.6s var(--ease), color 0.4s;
 }
 
-/* Light switched on (mouse over the name, or during the sweep) */
-.footer-name-wrap.is-lit {
-  --light-r: var(--footer-light-size);
+/* The light: three coloured copies of the name, each seen only through
+   a soft oval window (the mask). script.js moves the windows around;
+   they overlap into one warping blue + white + red glow. */
+.footer-light {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+  will-change: transform, opacity;
+  -webkit-mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.55) 50%, transparent 100%);
+  mask-image: radial-gradient(closest-side, #000 0%, rgba(0, 0, 0, 0.55) 50%, transparent 100%);
 }
+
+.footer-light .footer-name {
+  position: absolute;
+  left: 0;
+  top: 0;
+  will-change: transform;
+}
+
+.footer-name-wrap.is-lit .footer-light {
+  opacity: 1;
+}
+
+/* ✏️ The light's colours */
+.footer-light--blue .footer-glyph  { color: var(--accent-2); }
+.footer-light--white .footer-glyph { color: var(--footer-light); }
+.footer-light--red .footer-glyph   { color: var(--accent); }
 
 
 /* ==============================================================
@@ -1458,12 +1462,7 @@ header {
   color: transparent;
 }
 
-/* Red: section headings (except the Work one), active filter, the About
-   line lighting up, the popup label */
-.beat-title .word,
-.about-title .word,
-.tools-title .word,
-.services-title .word,
+/* Red: active filter, the About line lighting up, the popup label */
 .filter.is-active,
 .popup-tag,
 .about-text .line.is-front {
@@ -1474,10 +1473,6 @@ header {
 }
 
 /* Every gradient text slowly slides its colours sideways, forever */
-.beat-title .word,
-.about-title .word,
-.tools-title .word,
-.services-title .word,
 .label,
 .nav-links a.is-current,
 .filter.is-active,
@@ -1534,7 +1529,6 @@ header {
   :root {
     --side-space: 5%;
     --corner: 1.6vw;
-    --footer-light-size: 70vw;
   }
 
   .nav {

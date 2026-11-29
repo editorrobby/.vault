@@ -38,7 +38,8 @@ const SETTINGS = {
   toolsResumeDelay: 3000,        // ms the tools row waits after you touch/drag/click it before moving again
   magneticPull: 0.25,            // how strongly contact links follow the mouse (0 = off)
   footerLift: 10,                // how high footer letters lift near the mouse, in % (0 = off)
-  footerWobble: 1,               // how much the footer light warps its shape (0 = round)
+  footerWobble: 1,               // how much the footer light warps its shape (0 = steady)
+  footerLightSize: 1,            // size of the footer light (1 = normal, 1.5 = bigger)
   replayAnimations: true         // true = animate again every time you scroll back; false = only once
 };
 
@@ -821,18 +822,48 @@ function setupReveal() {
    12. FOOTER
    - Splits the name into letters (each one rises in on scroll)
    - Sizes it so the letters touch the left and right screen edges
-   - A round light follows the mouse over the name and the letters
-     near it lift up
+   - The blue + red light: three soft coloured copies of the name
+     (blue, white, red) sit on top of the grey name, each seen only
+     through a soft oval "window". The windows drift around each
+     other so the light's shape keeps warping, and they glide after
+     the mouse (or sweep across once when the footer appears).
+     Only positions change, never the colours, so it stays smooth.
    ============================================================== */
 const footerWrap = $(".footer-name-wrap");
 const footerName = $("#footerName");
 
+// The three light layers: colour, size (× light size) and how they drift
+const FOOTER_LIGHTS = [
+  { kind: "blue",  w: 1.6,  h: 0.9,  drift: [0.30, 0.9, 1, 0.16, 1.4, 2] },
+  { kind: "white", w: 0.85, h: 1.5,  drift: [0.24, 1.2, 2, 0.24, 0.8, 1] },
+  { kind: "red",   w: 0.7,  h: 0.48, drift: [0.16, 1.7, 0, 0.10, 1.3, 0] }
+];
+let footerLights = [];          // { el, inner, cfg }
+let footerLetters = [];         // footerLetters[i] = that letter's glyph in every layer
+let footerNamePos = { x: 0, y: 0 };
+
+function lettersHTML(text) {
+  return [...text]
+    .map((c, i) => `<span class="footer-letter" style="--i:${i}"><span class="footer-glyph">${c}</span></span>`)
+    .join("");
+}
+
 function splitFooterName() {
   const text = footerName.textContent.trim();
   footerName.setAttribute("aria-label", text);
-  footerName.innerHTML = [...text]
-    .map((c, i) => `<span class="footer-letter" style="--i:${i}" aria-hidden="true"><span class="footer-glyph">${c}</span></span>`)
-    .join("");
+  footerName.innerHTML = lettersHTML(text);
+
+  footerLights = FOOTER_LIGHTS.map((cfg) => {
+    const el = document.createElement("div");
+    el.className = `footer-light footer-light--${cfg.kind}`;
+    el.setAttribute("aria-hidden", "true");
+    el.innerHTML = `<span class="footer-name">${lettersHTML(text)}</span>`;
+    footerWrap.appendChild(el);
+    return { el, inner: el.firstElementChild, cfg };
+  });
+
+  const layers = [footerName, ...footerLights.map((l) => l.inner)];
+  footerLetters = [...text].map((_, i) => layers.map((layer) => $$(".footer-glyph", layer)[i]));
 }
 
 function fitFooterName() {
@@ -841,6 +872,7 @@ function fitFooterName() {
 
   // Width of the whole name at 100px…
   footerWrap.style.fontSize = "100px";
+  footerName.style.marginLeft = "0px";
   const width = footerName.getBoundingClientRect().width;
 
   // …minus the small empty space before the first letter and after the last
@@ -855,96 +887,113 @@ function fitFooterName() {
   // Font size in vw so it keeps fitting when the window is resized
   footerWrap.style.fontSize = `${(100 / inkWidth) * 100}vw`;
   footerName.style.marginLeft = `${-spaceLeft / 100 + 0.002 * inkWidth / 100}em`;
+  measureFooter();
 }
 
-/* Moves the light to a point on the screen. Each letter gets the
-   light's position measured from its own corner. */
-let footerGlyphs = [];
+// Where the grey name sits inside its box, and how big the light is
+let lightSize = 0;
+function measureFooter() {
+  footerNamePos = { x: footerName.offsetLeft, y: footerName.offsetTop };
+  lightSize = innerWidth * (innerWidth <= 700 ? 0.7 : 0.38) * SETTINGS.footerLightSize;
+  footerLights.forEach(({ el, cfg }) => {
+    el.style.width = `${lightSize * cfg.w}px`;
+    el.style.height = `${lightSize * cfg.h}px`;
+  });
+}
 
-/* Makes the light's shape wobble: the four soft blobs it's made of
-   (see style.css → .footer-glyph) drift around each other while the
-   light is on, so the edge keeps warping like a distortion effect. */
-let wobbleFrame = null;
-let wobbleUntil = 0;
+/* ---- the light's movement ---- */
+const footerLight = { x: -9999, y: 0, targetX: -9999, targetY: 0 };
+let footerFrame = null;
+let footerRunUntil = 0;
+let sweep = null;
 
-function wobbleFooterLight() {
-  wobbleUntil = performance.now() + 1200; // keep going a moment after the light switches off
-  if (wobbleFrame || reduceMotion) return;
+function runFooterLight() {
+  footerRunUntil = performance.now() + 1500; // keep moving a moment after it switches off (fade-out)
+  if (footerFrame) return;
 
   function step(now) {
-    const t = now / 1000;
-    const size = innerWidth * (innerWidth <= 700 ? 0.7 : 0.38) * SETTINGS.footerWobble; // matches --footer-light-size
-    const set = (name, value) => footerWrap.style.setProperty(name, `${(value * size).toFixed(1)}px`);
-    set("--b1x", Math.sin(t * 1.7) * 0.16);        set("--b1y", Math.cos(t * 1.3) * 0.1);
-    set("--b2x", Math.sin(t * 0.9 + 1) * 0.3);     set("--b2y", Math.sin(t * 1.4 + 2) * 0.16);
-    set("--b3x", Math.cos(t * 1.2 + 2) * 0.24);    set("--b3y", Math.sin(t * 0.8 + 1) * 0.24);
-    set("--b4x", Math.sin(t * 1.5 + 3) * 0.34);    set("--b4y", Math.cos(t * 1.8 + 2) * 0.2);
+    // During a sweep the target travels across the name
+    if (sweep) {
+      const t = Math.min((now - sweep.start) / sweep.time, 1);
+      const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; // gentle start and finish
+      footerLight.targetX = sweep.fromX + (sweep.toX - sweep.fromX) * eased;
+      footerLight.targetY = sweep.y;
+      if (t > 0.88 && !footerWrap.matches(":hover")) footerWrap.classList.remove("is-lit");
+      if (t >= 1) sweep = null;
+    }
 
-    if (footerWrap.classList.contains("is-lit")) wobbleUntil = now + 1200;
-    wobbleFrame = now < wobbleUntil ? requestAnimationFrame(step) : null;
+    // Glide smoothly towards the target instead of jumping
+    footerLight.x += (footerLight.targetX - footerLight.x) * 0.16;
+    footerLight.y += (footerLight.targetY - footerLight.y) * 0.16;
+
+    // Place each coloured window (with its own gentle drift) and keep the
+    // coloured name inside it lined up exactly with the grey name
+    const s = now / 1000;
+    const wobble = SETTINGS.footerWobble * lightSize;
+    footerLights.forEach(({ el, inner, cfg }) => {
+      const [ax, fx, px, ay, fy, py] = cfg.drift;
+      const bx = footerLight.x + Math.sin(s * fx + px) * ax * wobble - (lightSize * cfg.w) / 2;
+      const by = footerLight.y + Math.cos(s * fy + py) * ay * wobble - (lightSize * cfg.h) / 2;
+      el.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0)`;
+      inner.style.transform = `translate3d(${(footerNamePos.x - bx).toFixed(1)}px, ${(footerNamePos.y - by).toFixed(1)}px, 0)`;
+    });
+
+    if (footerWrap.classList.contains("is-lit")) footerRunUntil = now + 1500;
+    footerFrame = now < footerRunUntil ? requestAnimationFrame(step) : null;
   }
-  wobbleFrame = requestAnimationFrame(step);
-}
-
-function placeFooterLight(x, y) {
-  footerGlyphs.forEach((glyph) => {
-    const box = glyph.getBoundingClientRect();
-    glyph.style.setProperty("--lx", `${x - box.left}px`);
-    glyph.style.setProperty("--ly", `${y - box.top}px`);
-  });
+  footerFrame = requestAnimationFrame(step);
 }
 
 /* A light sweeps once across the name each time the footer appears */
-let sweepFrame;
-
 function startFooterSweep() {
   if (reduceMotion || footerWrap.matches(":hover")) return;
-  cancelAnimationFrame(sweepFrame);
-
   setTimeout(() => {
-    const duration = 3200; // ms the light takes to sweep across
-    const startTime = performance.now();
+    if (footerWrap.matches(":hover")) return;
+    const height = footerWrap.offsetHeight;
+    sweep = { start: performance.now(), time: 3200, fromX: -0.35 * innerWidth, toX: 1.35 * innerWidth, y: height * 0.5 };
+    footerLight.x = footerLight.targetX = sweep.fromX;
+    footerLight.y = footerLight.targetY = sweep.y;
     footerWrap.classList.add("is-lit");
-    wobbleFooterLight();
-
-    function step(now) {
-      const t = Math.min((now - startTime) / duration, 1);
-      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; // smooth start and finish
-      const box = footerWrap.getBoundingClientRect();
-      placeFooterLight(-0.2 * innerWidth + eased * 1.4 * innerWidth, box.top + box.height * 0.45);
-      if (t > 0.85 && !footerWrap.matches(":hover")) footerWrap.classList.remove("is-lit");
-      if (t < 1) sweepFrame = requestAnimationFrame(step);
-    }
-    sweepFrame = requestAnimationFrame(step);
-  }, 1200); // wait for the letters to land first
+    runFooterLight();
+  }, 1600); // wait for the letters to land first
 }
 
 function setupFooterLight() {
-  footerGlyphs = $$(".footer-glyph", footerName);
+  window.addEventListener("resize", measureFooter);
   if (!canHover || reduceMotion) return;
 
-  footerWrap.addEventListener("mouseenter", () => {
-    cancelAnimationFrame(sweepFrame);
+  const toLocal = (event) => {
+    const box = footerWrap.getBoundingClientRect();
+    return { x: event.clientX - box.left, y: event.clientY - box.top };
+  };
+
+  footerWrap.addEventListener("mouseenter", (event) => {
+    sweep = null;
+    const p = toLocal(event);
+    footerLight.x = footerLight.targetX = p.x;   // start right under the mouse
+    footerLight.y = footerLight.targetY = p.y;
     footerWrap.classList.add("is-lit");
-    wobbleFooterLight();
+    runFooterLight();
   });
 
   footerWrap.addEventListener("mousemove", (event) => {
-    placeFooterLight(event.clientX, event.clientY);
+    const p = toLocal(event);
+    footerLight.targetX = p.x;
+    footerLight.targetY = p.y;
 
-    // Letters near the mouse lift up
+    // Letters near the mouse lift up (in every layer, so they stay lined up)
     const reach = innerWidth * 0.22;
-    footerGlyphs.forEach((glyph) => {
-      const box = glyph.getBoundingClientRect();
+    footerLetters.forEach((glyphs) => {
+      const box = glyphs[0].getBoundingClientRect();
       const distance = Math.abs(event.clientX - (box.left + box.width / 2));
-      const strength = Math.max(0, 1 - distance / reach);
-      glyph.style.setProperty("--lift", `${-strength * SETTINGS.footerLift}%`);
+      const lift = `${-Math.max(0, 1 - distance / reach) * SETTINGS.footerLift}%`;
+      glyphs.forEach((glyph) => glyph.style.setProperty("--lift", lift));
     });
   });
 
   footerWrap.addEventListener("mouseleave", () => {
     footerWrap.classList.remove("is-lit");
-    footerGlyphs.forEach((glyph) => glyph.style.setProperty("--lift", "0%"));
+    footerLetters.forEach((glyphs) => glyphs.forEach((glyph) => glyph.style.setProperty("--lift", "0%")));
   });
 }
 

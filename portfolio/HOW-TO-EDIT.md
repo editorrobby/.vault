@@ -163,7 +163,7 @@ Open `script.js` for behaviour settings in **SETTINGS** at the top:
 | Tools glide one step at a time (slow → faster → slow, then rest); drag / swipe / sideways scroll moves it; it starts again by itself a few seconds after you let go (`toolsResumeDelay`); click = Dock-style pop + glow; thin borders with a slow shimmer | `script.js` → 9b. TOOLS CAROUSEL (`toolsMoveTime`, `toolsPauseTime` in SETTINGS); shimmer speed: `--ring-speed` in `style.css` |
 | Gradient text slowly slides its colours | `--grad-speed` in `style.css` SETTINGS |
 | Contact links glow in their brand colour | `style.css` → 8. CONTACT (`--brand` on each link) |
-| Footer letters climb in, a soft warping light sweeps across and follows the mouse | `style.css` → 9. FOOTER, `script.js` → 12. FOOTER (`footerWobble` in SETTINGS, 0 = round) |
+| Footer letters climb in, a soft warping light sweeps across and follows the mouse | `style.css` → 9. FOOTER, `script.js` → 12. FOOTER (`footerLightSize` and `footerWobble` in SETTINGS); colours: `.footer-light--blue / --white / --red` in `style.css` |
 | Theme button (bottom-right corner) | `style.css` → 2. SCROLL PROGRESS LINE + THEME BUTTON |
 | Smooth scrolling | `smoothness` in `script.js` SETTINGS (lower = smoother, 1 = off) |
 | Navbar link glows blue for the section you're on | `style.css` → 3. NAVBAR (`--glow-blue` in SETTINGS) |
