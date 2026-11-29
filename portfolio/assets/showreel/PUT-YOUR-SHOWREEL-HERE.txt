@@ -1,8 +1,7 @@
 Put your showreel video in this folder and name it:  showreel.mp4
 
 Tips:
-- Export it 16:9 (1920 x 1080). On phones it is cropped to a square from the centre,
-  so keep important things near the middle.
+- Export it 16:9 (1920 x 1080). It shows as the same 16:9 rectangle on laptops and phones.
 - It plays muted and on loop (browsers do not allow autoplay with sound).
 - Aim for under 15 MB. Export as H.264 MP4 so it plays in every browser.
 

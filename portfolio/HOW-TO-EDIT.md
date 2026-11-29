@@ -31,7 +31,7 @@ VS Code, the "Live Server" extension reloads the page every time you save.
 
 | What | Put it here | Tips |
 |---|---|---|
-| Showreel (banner) | `assets/showreel/showreel.mp4` | 16:9, 1920×1080, under ~15 MB. On phones it's cropped to a square from the centre. |
+| Showreel (banner) | `assets/showreel/showreel.mp4` | 16:9, 1920×1080, under ~15 MB. Shows as a 16:9 rectangle on every screen. |
 | Logo video | `assets/logo/logo.mp4` | Square (e.g. 400×400), 2–5 sec, under 1 MB. Shown in a circle. |
 
 Both play **muted and on loop**, because browsers block autoplay with sound.
@@ -160,7 +160,7 @@ Open `script.js` for behaviour settings in **SETTINGS** at the top:
 | Headings slide up word by word | add `data-split` to any heading in `index.html` |
 | Anything fades up on scroll | add `data-reveal` to it in `index.html` |
 | About paragraph lights up line by line as you scroll | `script.js` → 9. ABOUT TEXT |
-| Tools glide one step at a time (slow → faster → slow, then rest); click = Dock-style pop + glow; thin borders with a slow shimmer | `script.js` → 9b. TOOLS CAROUSEL (`toolsMoveTime`, `toolsPauseTime` in SETTINGS); shimmer speed: `--ring-speed` in `style.css` |
+| Tools glide one step at a time (slow → faster → slow, then rest); drag / swipe / sideways scroll moves it; it starts again by itself a few seconds after you let go (`toolsResumeDelay`); click = Dock-style pop + glow; thin borders with a slow shimmer | `script.js` → 9b. TOOLS CAROUSEL (`toolsMoveTime`, `toolsPauseTime` in SETTINGS); shimmer speed: `--ring-speed` in `style.css` |
 | Gradient text slowly slides its colours | `--grad-speed` in `style.css` SETTINGS |
 | Contact links glow in their brand colour | `style.css` → 8. CONTACT (`--brand` on each link) |
 | Footer letters climb in, a soft warping light sweeps across and follows the mouse | `style.css` → 9. FOOTER, `script.js` → 12. FOOTER (`footerWobble` in SETTINGS, 0 = round) |

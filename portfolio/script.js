@@ -14,7 +14,7 @@
      7b. Beat grid (pads that light up in rhythm)
      8. Video popup
      9. About text (lights up line by line as you scroll)
-     9b. Tools carousel (endless icon row, Dock-style pop on click)
+     9b. Tools carousel (endless icon row, drag/swipe, Dock-style pop on click)
     10. Contact links (magnetic pull)
     11. Scroll animations (replay every time you scroll past)
     12. Footer (fits the screen edges, rise-in, light that follows the mouse)
@@ -36,6 +36,7 @@ const SETTINGS = {
   beatBpm: 118,                  // speed of the beat grid, in beats per minute
   toolsMoveTime: 1400,           // ms each tool icon takes to glide one step (slow → faster → slow)
   toolsPauseTime: 900,           // ms it rests with an icon in the middle before the next step
+  toolsResumeDelay: 3000,        // ms the tools row waits after you touch/drag/click it before moving again
   magneticPull: 0.25,            // how strongly contact links follow the mouse (0 = off)
   footerLift: 10,                // how high footer letters lift near the mouse, in % (0 = off)
   footerWobble: 1,               // how much the footer light warps its shape (0 = round)
@@ -550,17 +551,22 @@ function setupAboutLines() {
 
 /* ==============================================================
    9b. TOOLS CAROUSEL
-   The icons glide sideways forever. The script copies them enough
-   times to fill the row, and jumps back by one set when a full set
-   has passed, so you never see the end. The icon nearest the middle
-   grows a little and shows its name. Clicking makes an icon pop like
-   a Mac Dock icon and glow for a moment.
+   The icons move one step at a time (slow → faster → slow, then a
+   short rest). The script copies them enough times to fill the row
+   and quietly jumps back by one set, so you never see the end.
+   - Drag / swipe it, or scroll sideways on a trackpad: it follows,
+     then snaps to the nearest icon.
+   - Click an icon: it pops like a Mac Dock icon and glows.
+   - After you touch, drag, scroll or click it, it waits a few seconds
+     (toolsResumeDelay) and then starts moving again by itself.
+   The icon nearest the middle grows a little and shows its name.
    ============================================================== */
 function setupToolsCarousel() {
   const stage = $(".tools-stage");
   const track = $("#toolsTrack");
   if (!stage || !track) return;
   const originals = $$(".tool", track);
+  const count = originals.length;
 
   // Distance from one icon to the next
   function pitch() {
@@ -569,11 +575,10 @@ function setupToolsCarousel() {
   }
 
   // Add copies until there's always enough icons to fill the row
-  let oneSet = pitch() * originals.length;
   function fill() {
-    oneSet = pitch() * originals.length;
+    const oneSet = pitch() * count;
     const setsNeeded = Math.ceil(stage.clientWidth / oneSet) + 3;
-    const setsNow = $$(".tool", track).length / originals.length;
+    const setsNow = $$(".tool", track).length / count;
     for (let s = setsNow; s < setsNeeded; s++) {
       originals.forEach((tool) => {
         const copy = tool.cloneNode(true);
@@ -582,24 +587,98 @@ function setupToolsCarousel() {
         track.appendChild(copy);
       });
     }
+    $$("img", track).forEach((img) => { img.draggable = false; });
   }
   fill();
   window.addEventListener("resize", fill);
 
   const tools = () => $$(".tool", track);
-  const count = originals.length;
-  let index = count;          // which icon is in the middle (starts in the 2nd set, so there are icons on the left)
-  let elapsed = 0;            // time spent in the current rest + glide
-  let paused = false;
+  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2); // slow → faster → slow
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+
+  let pos = count;        // which icon is in the middle (can be in-between, e.g. 7.4)
+  let base = count;       // the icon the automatic movement starts each step from
+  let elapsed = 0;        // time spent in the current rest + glide
+  let waitUntil = 0;      // after an interaction, don't move by itself until this time
+  let drag = null;        // info about a drag in progress
+  let snap = null;        // info about a snap-to-icon in progress
+  let blockClick = false; // a drag shouldn't also count as a click
   let last = performance.now();
-  // slow → faster → slow
-  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-  stage.addEventListener("mouseenter", () => { paused = true; });
-  stage.addEventListener("mouseleave", () => { paused = false; });
+  const pauseForAWhile = () => { waitUntil = performance.now() + SETTINGS.toolsResumeDelay; };
 
-  // Click: Dock-style pop + glow
+  function snapTo(target) {
+    snap = { from: pos, to: target, start: performance.now(), time: 550 };
+  }
+
+  // Keep the position inside the middle set (copies make this invisible)
+  function wrap() {
+    let shift = 0;
+    if (pos >= 2 * count) shift = -count;
+    if (pos < count) shift = count;
+    if (!shift) return;
+    pos += shift;
+    base += shift;
+    if (drag) drag.startPos += shift;
+    if (snap) { snap.from += shift; snap.to += shift; }
+  }
+
+  // ---- drag / swipe (mouse, finger or pen)
+  stage.addEventListener("pointerdown", (event) => {
+    if (event.button !== 0) return;
+    drag = { startX: event.clientX, startPos: pos, lastX: event.clientX, lastTime: performance.now(), speed: 0, moved: false, id: event.pointerId };
+    snap = null;
+    pauseForAWhile();
+  });
+
+  window.addEventListener("pointermove", (event) => {
+    if (!drag || event.pointerId !== drag.id) return;
+    const dx = event.clientX - drag.startX;
+    if (!drag.moved && Math.abs(dx) > 6) {
+      drag.moved = true;
+      stage.classList.add("is-dragging");
+    }
+    if (!drag.moved) return;
+    const now = performance.now();
+    drag.speed = (event.clientX - drag.lastX) / Math.max(now - drag.lastTime, 1); // px per ms
+    drag.lastX = event.clientX;
+    drag.lastTime = now;
+    pos = drag.startPos - dx / pitch();
+    pauseForAWhile();
+  });
+
+  function endDrag(event) {
+    if (!drag || event.pointerId !== drag.id) return;
+    if (drag.moved) {
+      blockClick = true;
+      setTimeout(() => { blockClick = false; }, 0);
+      // a quick flick carries on a little further
+      const fling = -drag.speed * 220 / pitch();
+      snapTo(Math.round(pos + Math.max(-3, Math.min(3, fling))));
+    }
+    stage.classList.remove("is-dragging");
+    drag = null;
+    pauseForAWhile();
+  }
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
+
+  // ---- sideways scrolling (trackpad, or Shift + mouse wheel)
+  let wheelTimer;
+  stage.addEventListener("wheel", (event) => {
+    const sideways = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : (event.shiftKey ? event.deltaY : 0);
+    if (!sideways) return; // normal up/down scrolling keeps scrolling the page
+    event.preventDefault();
+    snap = null;
+    pos += sideways / pitch();
+    pauseForAWhile();
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => snapTo(Math.round(pos)), 140);
+  }, { passive: false });
+
+  // ---- click: Dock-style pop + glow
   track.addEventListener("click", (event) => {
+    if (blockClick) return;
     const tool = event.target.closest(".tool");
     if (!tool) return;
     tool.classList.remove("is-popping");
@@ -607,32 +686,45 @@ function setupToolsCarousel() {
     tool.classList.add("is-popping", "is-glowing");
     clearTimeout(tool._glowTimer);
     tool._glowTimer = setTimeout(() => tool.classList.remove("is-glowing"), 1600);
+    pauseForAWhile();
   });
   track.addEventListener("animationend", (event) => {
+    if (event.animationName !== "dock-pop") return;
     const tool = event.target.closest(".tool");
     if (tool) tool.classList.remove("is-popping");
   });
 
+  // ---- every frame
   function frame(now) {
-    const dt = Math.min((now - last) / 1000, 0.1);
+    const dt = Math.min(now - last, 100);
     last = now;
     const box = stage.getBoundingClientRect();
     const onScreen = box.bottom > 0 && box.top < innerHeight;
 
     if (onScreen) {
-      // Rest with an icon in the middle, then glide one step to the next
-      if (!paused && !reduceMotion) elapsed += dt * 1000;
-      const rest = SETTINGS.toolsPauseTime;
-      const move = SETTINGS.toolsMoveTime;
-      if (elapsed >= rest + move) {
-        elapsed -= rest + move;
-        index++;
-        if (index >= 2 * count) index -= count;   // a full set passed: jump back invisibly
+      if (drag) {
+        // position is set by the pointer
+      } else if (snap) {
+        const t = Math.min((now - snap.start) / snap.time, 1);
+        pos = snap.from + (snap.to - snap.from) * easeOut(t);
+        if (t >= 1) { pos = base = snap.to; snap = null; elapsed = 0; }
+      } else if (now < waitUntil || reduceMotion) {
+        elapsed = 0; // resting after an interaction
+      } else {
+        // automatic: rest with an icon in the middle, then glide one step
+        const rest = SETTINGS.toolsPauseTime;
+        const move = SETTINGS.toolsMoveTime;
+        elapsed += dt;
+        if (elapsed >= rest + move) {
+          elapsed -= rest + move;
+          base++;
+        }
+        pos = base + (elapsed > rest ? easeInOut((elapsed - rest) / move) : 0);
       }
-      const glide = elapsed > rest ? easeInOut((elapsed - rest) / move) : 0;
+      wrap();
+
       const step = pitch();
-      const iconWidth = originals[0].offsetWidth;
-      const x = box.width / 2 - ((index + glide) * step + iconWidth / 2);
+      const x = box.width / 2 - (pos * step + originals[0].offsetWidth / 2);
       track.style.transform = `translateX(${x}px)`;
 
       // Grow the icons near the middle and label the closest one
