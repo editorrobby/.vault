@@ -43,8 +43,10 @@
   --blue-2: #2450ff;             /* medium blue */
   --red-1: #ff6b6b;              /* light red */
   --red-2: #d4111f;              /* deep red */
-  --grad-blue: linear-gradient(90deg, var(--blue-1), var(--blue-2));
-  --grad-red: linear-gradient(90deg, var(--red-1), var(--red-2));
+  --grad-blue: linear-gradient(90deg, var(--blue-1), var(--blue-2), var(--blue-1));
+  --grad-red: linear-gradient(90deg, var(--red-1), var(--red-2), var(--red-1));
+  --grad-speed: 3s;              /* how fast the text gradients slide */
+  --ring-speed: 4s;              /* how fast the tool icon borders rotate */
 
   /* Beat grid (section after Work) */
   --beat-cell: #dfe3ec;          /* resting pad colour */
@@ -114,6 +116,8 @@
 
 /* Lets the footer light grow and shrink smoothly */
 @property --light-r { syntax: "<length>"; inherits: true; initial-value: 0px; }
+/* Lets the tool icon borders rotate */
+@property --ring-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 
 
 /* ==============================================================
@@ -452,6 +456,12 @@ header {
   overflow: visible;
 }
 
+/* Random characters shown while the name shuffles */
+.hero-name .flicker .char {
+  font-weight: 600;
+  line-height: 1;
+}
+
 /* "PORTFOLIO": spreads apart and fades in after the name */
 .hero-subtitle {
   margin-top: 2.2vh;
@@ -678,7 +688,7 @@ header {
 .beat-grid {
   display: flex;
   flex-direction: column;
-  gap: 0.7vw;
+  gap: 1.2vw;
 }
 
 .beat-rail {
@@ -690,31 +700,56 @@ header {
 .beat-row {
   display: grid;
   grid-template-columns: repeat(var(--beat-cols, 16), 1fr);
-  gap: 0.7vw;
+  gap: 1.3vw;
+  padding: 0 0.65vw;
 }
 
-.beat-row:nth-of-type(2) { --row-color: color-mix(in srgb, var(--blue-1) 45%, var(--blue-2)); }
-.beat-row:nth-of-type(4) { --row-color: var(--blue-2); }
-.beat-row:nth-of-type(6) { --row-color: color-mix(in srgb, var(--red-2) 80%, var(--beat-cell)); }
+/* Each row lights up in its own gradient (top colour → bottom colour) */
+.beat-row:nth-of-type(2) { --row-color: var(--blue-1); --row-top: var(--blue-1); --row-bottom: color-mix(in srgb, var(--blue-1) 40%, var(--blue-2)); }
+.beat-row:nth-of-type(4) { --row-color: var(--blue-2); --row-top: color-mix(in srgb, var(--blue-1) 55%, var(--blue-2)); --row-bottom: var(--blue-2); }
+.beat-row:nth-of-type(6) { --row-color: var(--red-2); --row-top: var(--red-1); --row-bottom: var(--red-2); }
 
 .beat-cell {
+  position: relative;
   aspect-ratio: 0.58;
-  border-radius: 0.5vw;
+  border-radius: 0.6vw;
   background-color: var(--beat-cell);
-  transition: background-color 1.8s ease-out, box-shadow 1.8s ease-out, filter 0.4s ease-out;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--row-color) 12%, transparent);
+  transition: box-shadow 1.8s ease-out, filter 0.4s ease-out;
 }
 
-/* A pad being "played" */
+/* The lit colour: a gradient layer that fades in and out */
+.beat-cell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--row-top), var(--row-bottom));
+  opacity: 0;
+  transition: opacity 1.8s ease-out;
+}
+
+/* A pad being "played": gradient + glow around it */
 .beat-cell.is-on {
-  background-color: var(--row-color);
-  box-shadow: 0 0 2.2vw color-mix(in srgb, var(--row-color) 55%, transparent);
+  box-shadow:
+    0 0 1.4vw color-mix(in srgb, var(--row-color) 70%, transparent),
+    0 0 3.6vw color-mix(in srgb, var(--row-color) 40%, transparent);
+  transition-duration: 0.05s;
+}
+
+.beat-cell.is-on::after {
+  opacity: 1;
   transition-duration: 0.05s;
 }
 
 /* A softer glow somewhere on the grid */
 .beat-cell.is-ghost {
-  background-color: color-mix(in srgb, var(--row-color) 55%, var(--beat-cell));
-  box-shadow: 0 0 1.6vw color-mix(in srgb, var(--row-color) 30%, transparent);
+  box-shadow: 0 0 1.8vw color-mix(in srgb, var(--row-color) 35%, transparent);
+  transition-duration: 0.2s;
+}
+
+.beat-cell.is-ghost::after {
+  opacity: 0.5;
   transition-duration: 0.2s;
 }
 
@@ -788,12 +823,7 @@ header {
   transition: opacity 0.2s linear, transform 0.5s var(--ease);
 }
 
-.about-text .line.is-front {
-  background: var(--grad-red);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
+/* (the red gradient for .line.is-front is in section 11b) */
 
 
 /* ==============================================================
@@ -819,8 +849,8 @@ header {
   margin-top: 3vh;
   padding: 5vh 0 8vh;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 20%, #000 80%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 20%, #000 80%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.15) 12%, rgba(0, 0, 0, 0.6) 24%, #000 36%, #000 64%, rgba(0, 0, 0, 0.6) 76%, rgba(0, 0, 0, 0.15) 88%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.15) 12%, rgba(0, 0, 0, 0.6) 24%, #000 36%, #000 64%, rgba(0, 0, 0, 0.6) 76%, rgba(0, 0, 0, 0.15) 88%, transparent 100%);
 }
 
 .tools-track {
@@ -839,12 +869,43 @@ header {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* The tile holds the icon and its rotating coloured border */
+.tool-tile {
+  position: relative;
+  display: block;
+  border-radius: 22.5%;
+}
+
 .tool-icon {
+  display: block;
   width: 100%;
   aspect-ratio: 1;
   border-radius: 22.5%;
   box-shadow: 0 1.4vh 3.4vh rgba(0, 0, 0, 0.45);
   transition: filter 0.5s ease;
+}
+
+/* Border whose colours rotate around the icon: the app's own colour,
+   blue and red chase each other round the edge */
+.tool-tile::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2.5%;
+  background: conic-gradient(from var(--ring-angle),
+              var(--brand), transparent 22%, var(--blue-1) 40%, transparent 58%,
+              var(--red-1) 76%, transparent 90%, var(--brand));
+  /* show only the thin edge (the padding), not the middle */
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: ring-spin var(--ring-speed) linear infinite;
+  pointer-events: none;
+}
+
+@keyframes ring-spin {
+  to { --ring-angle: 360deg; }
 }
 
 /* Name under the icon: only visible for the one in the middle */
@@ -878,7 +939,7 @@ header {
 }
 
 /* …and pops up and settles, like a Mac Dock icon */
-.tool.is-popping .tool-icon {
+.tool.is-popping .tool-tile {
   animation: dock-pop 0.75s var(--ease);
 }
 
@@ -1426,11 +1487,32 @@ header {
   color: transparent;
 }
 
-.popup-tag {
+.popup-tag,
+.about-text .line.is-front {
   background: var(--grad-red);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+}
+
+/* Every gradient text slowly slides its colours sideways, forever */
+.label,
+.nav-links a.is-current,
+.filter.is-active,
+.card-tag,
+.service-number,
+.card:hover .card-title,
+.card:focus-visible .card-title,
+.service:hover .service-name,
+.popup-tag,
+.about-text .line.is-front {
+  background-size: 200% 100%;
+  animation: gradient-slide var(--grad-speed) linear infinite;
+}
+
+@keyframes gradient-slide {
+  from { background-position: 0% 0; }
+  to   { background-position: -200% 0; }
 }
 
 .nav-links a.is-current,
@@ -1531,13 +1613,17 @@ header {
   }
 
   .tools-stage {
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.35) 14%, #000 30%, #000 70%, rgba(0, 0, 0, 0.35) 86%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.35) 14%, #000 30%, #000 70%, rgba(0, 0, 0, 0.35) 86%, transparent 100%);
   }
 
   .beat-grid,
   .beat-row {
-    gap: 1.6vw;
+    gap: 2.6vw;
+  }
+
+  .beat-row {
+    padding: 0 1.3vw;
   }
 
   .beat-cell {

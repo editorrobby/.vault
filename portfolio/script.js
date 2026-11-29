@@ -34,11 +34,12 @@ const SETTINGS = {
   cardStagger: 0.1,              // seconds between cards in the same row fading in
   cardTilt: 5,                   // how much thumbnails tilt toward the mouse, in degrees (0 = off)
   nameDelay: 500,                // ms before the banner name starts
-  nameLetterGap: 170,            // ms between each letter of the banner name starting
-  nameFlickers: [9, 14],         // how many symbols each letter flickers through (min, max)
-  nameFlickerSpeed: 65,          // ms each symbol stays on screen
+  nameShuffleTime: 700,          // ms all letters shuffle before the first one locks in
+  nameLetterGap: 160,            // ms between each letter locking in (left to right)
+  nameFlickerSpeed: 60,          // ms each shuffled character / symbol stays on screen
   beatBpm: 118,                  // speed of the beat grid, in beats per minute
-  toolsSpeed: 2.2,               // how fast the tool icons glide (% of screen width per second)
+  toolsMoveTime: 1400,           // ms each tool icon takes to glide one step (slow → faster → slow)
+  toolsPauseTime: 900,           // ms it rests with an icon in the middle before the next step
   magneticPull: 0.25,            // how strongly contact links follow the mouse (0 = off)
   footerLift: 10,                // how high footer letters lift near the mouse, in % (0 = off)
   footerWobble: 1,               // how much the footer light warps its shape (0 = round)
@@ -236,10 +237,14 @@ function setupBanner() {
       `<span class="letter-box" aria-hidden="true"><span class="letter">${letter === " " ? "&nbsp;" : letter}</span><span class="flicker"></span></span>`)
     .join("");
 
-  // Each letter flickers through random editing symbols, then becomes the real letter
+  // SHUFFLE: all letters scramble at the same time through random coloured
+  // characters and editing symbols, then lock into the real letters one by
+  // one, left to right
   const boxesForIntro = $$(".letter-box", name);
   const subtitle = $(".hero-subtitle");
   const random = (min, max) => min + Math.random() * (max - min);
+  const pick = (list) => list[Math.floor(Math.random() * list.length)];
+  const SHUFFLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#&@%";
 
   boxesForIntro.forEach((box, i) => {
     const letter = $(".letter", box);
@@ -252,23 +257,24 @@ function setupBanner() {
       return;
     }
 
-    const flips = Math.round(random(SETTINGS.nameFlickers[0], SETTINGS.nameFlickers[1]));
-    let count = 0;
+    const lockAt = performance.now() + SETTINGS.nameDelay + SETTINGS.nameShuffleTime + i * SETTINGS.nameLetterGap;
 
-    setTimeout(function flip() {
-      if (count < flips) {
-        const symbol = EDIT_SYMBOLS[Math.floor(Math.random() * EDIT_SYMBOLS.length)];
-        flicker.innerHTML = symbol;
-        flicker.style.color = EDIT_COLORS[Math.floor(Math.random() * EDIT_COLORS.length)];
-        flicker.style.transform = `rotate(${random(-25, 25)}deg) scale(${random(0.75, 1.15)})`;
-        count++;
-        setTimeout(flip, SETTINGS.nameFlickerSpeed);
+    function shuffle() {
+      if (performance.now() < lockAt) {
+        // Half the time a random character, half the time an editing symbol
+        flicker.innerHTML = Math.random() < 0.5
+          ? `<span class="char">${pick(SHUFFLE_CHARS)}</span>`
+          : pick(EDIT_SYMBOLS);
+        flicker.style.color = pick(EDIT_COLORS);
+        flicker.style.transform = `rotate(${random(-18, 18)}deg) scale(${random(0.8, 1.1)})`;
+        setTimeout(shuffle, SETTINGS.nameFlickerSpeed);
       } else {
         flicker.innerHTML = "";
         letter.classList.add("is-set");
         if (isLast) subtitle.classList.add("is-in");
       }
-    }, SETTINGS.nameDelay + i * SETTINGS.nameLetterGap);
+    }
+    setTimeout(shuffle, SETTINGS.nameDelay + i * 40); // tiny offset so letters don't change in sync
   });
 
   // Fade the showreel in once it starts playing
@@ -630,16 +636,17 @@ function setupToolsCarousel() {
   if (!stage || !track) return;
   const originals = $$(".tool", track);
 
-  function setWidth() {
+  // Distance from one icon to the next
+  function pitch() {
     const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    return originals.reduce((total, tool) => total + tool.offsetWidth + gap, 0);
+    return originals[0].offsetWidth + gap;
   }
 
   // Add copies until there's always enough icons to fill the row
-  let oneSet = setWidth();
+  let oneSet = pitch() * originals.length;
   function fill() {
-    oneSet = setWidth();
-    const setsNeeded = Math.ceil(stage.clientWidth / oneSet) + 2;
+    oneSet = pitch() * originals.length;
+    const setsNeeded = Math.ceil(stage.clientWidth / oneSet) + 3;
     const setsNow = $$(".tool", track).length / originals.length;
     for (let s = setsNow; s < setsNeeded; s++) {
       originals.forEach((tool) => {
@@ -654,9 +661,13 @@ function setupToolsCarousel() {
   window.addEventListener("resize", fill);
 
   const tools = () => $$(".tool", track);
-  let x = -oneSet;           // start one set in, so there are icons on the left too
+  const count = originals.length;
+  let index = count;          // which icon is in the middle (starts in the 2nd set, so there are icons on the left)
+  let elapsed = 0;            // time spent in the current rest + glide
   let paused = false;
   let last = performance.now();
+  // slow → faster → slow
+  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
   stage.addEventListener("mouseenter", () => { paused = true; });
   stage.addEventListener("mouseleave", () => { paused = false; });
@@ -683,10 +694,19 @@ function setupToolsCarousel() {
     const onScreen = box.bottom > 0 && box.top < innerHeight;
 
     if (onScreen) {
-      if (!paused && !reduceMotion) {
-        x -= innerWidth * (SETTINGS.toolsSpeed / 100) * dt;
-        if (x <= -2 * oneSet) x += oneSet;   // a full set passed: jump back invisibly
+      // Rest with an icon in the middle, then glide one step to the next
+      if (!paused && !reduceMotion) elapsed += dt * 1000;
+      const rest = SETTINGS.toolsPauseTime;
+      const move = SETTINGS.toolsMoveTime;
+      if (elapsed >= rest + move) {
+        elapsed -= rest + move;
+        index++;
+        if (index >= 2 * count) index -= count;   // a full set passed: jump back invisibly
       }
+      const glide = elapsed > rest ? easeInOut((elapsed - rest) / move) : 0;
+      const step = pitch();
+      const iconWidth = originals[0].offsetWidth;
+      const x = box.width / 2 - ((index + glide) * step + iconWidth / 2);
       track.style.transform = `translateX(${x}px)`;
 
       // Grow the icons near the middle and label the closest one
