@@ -3,14 +3,18 @@
    --------------------------------------------------------------
    What's in here (each part is its own small function):
      0. SETTINGS              ← easy things to change
-     1. Theme switch (light / dark)
-     2. Navbar (glass on scroll, current section, colour over banner)
-     3. Banner (letters animation, showreel fade-in, parallax)
-     4. Logo video
-     5. Work filters
-     6. Video popup
-     7. Scroll animations (fade-ups)
-     8. Footer (name touches both edges, year)
+     1. Theme switch (light / dark, circle animation)
+     2. Scroll progress line
+     3. Navbar (glass on scroll, current section, colour over banner)
+     4. Banner (name animation, showreel, scroll effects)
+     5. Logo video
+     6. Headings (word-by-word animation)
+     7. Work filters + card tilt
+     8. Video popup
+     9. About text (lights up letter by letter as you scroll)
+    10. Contact links (magnetic pull)
+    11. Scroll animations (replay every time you scroll past)
+    12. Footer (fits the screen edges, rise-in, light that follows the mouse)
    ============================================================== */
 
 
@@ -18,12 +22,18 @@
    0. SETTINGS
    ============================================================== */
 const SETTINGS = {
-  scrollStopDelay: 200,         // ms after scrolling stops before the navbar goes back to normal
-  parallaxVideo: 0.25,          // how much slower the showreel moves on scroll (0 = off)
-  parallaxName: 0.15,           // how much the banner name drifts up on scroll (0 = off)
-  closePopupWhenVideoEnds: true,// close the popup automatically when the video finishes
-  rememberTheme: true,          // remember the visitor's light/dark choice
-  cardStagger: 0.08             // seconds between each card fading in
+  scrollStopDelay: 200,          // ms after scrolling stops before the navbar goes back to normal
+  parallaxVideo: 0.3,            // how much slower the showreel moves on scroll (0 = off)
+  parallaxName: 0.2,             // how much the banner name drifts up on scroll (0 = off)
+  nameSpreadOnScroll: 0.25,      // how far the banner letters spread apart as you scroll (0 = off)
+  closePopupWhenVideoEnds: true, // close the popup automatically when the video finishes
+  rememberTheme: true,           // remember the visitor's light/dark choice
+  cardStagger: 0.1,              // seconds between cards in the same row fading in
+  cardTilt: 5,                   // how much thumbnails tilt toward the mouse, in degrees (0 = off)
+  aboutOrangeLetters: 10,        // how many of the newest lit About letters glow orange
+  magneticPull: 0.25,            // how strongly contact links follow the mouse (0 = off)
+  footerLift: 10,                // how high footer letters lift near the mouse, in % (0 = off)
+  replayAnimations: true         // true = animate again every time you scroll back; false = only once
 };
 
 
@@ -31,23 +41,60 @@ const SETTINGS = {
 const $ = (selector, parent = document) => parent.querySelector(selector);
 const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canHover = window.matchMedia("(hover: hover)").matches;
+
+/* Runs a function at most once per frame while scrolling */
+function onScrollFrame(fn) {
+  let ticking = false;
+  const run = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { fn(); ticking = false; });
+  };
+  window.addEventListener("scroll", run, { passive: true });
+  window.addEventListener("resize", run);
+  fn();
+}
 
 
 /* ==============================================================
    1. THEME SWITCH
    The starting theme is set in <head> (saved choice, or the
-   device's setting). This handles the button.
+   device's setting). The button spreads the new theme out in a
+   circle where supported.
    ============================================================== */
 function setupThemeSwitch() {
   const root = document.documentElement;
   const button = $("#themeToggle");
 
+  function apply(theme) {
+    root.setAttribute("data-theme", theme);
+    if (SETTINGS.rememberTheme) {
+      try { localStorage.setItem("theme", theme); } catch (e) {}
+    }
+  }
+
   button.addEventListener("click", () => {
     const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    root.setAttribute("data-theme", next);
-    if (SETTINGS.rememberTheme) {
-      try { localStorage.setItem("theme", next); } catch (e) {}
+
+    if (!document.startViewTransition || reduceMotion) {
+      apply(next);
+      return;
     }
+
+    // Circle grows out from the button
+    const box = button.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+    const transition = document.startViewTransition(() => apply(next));
+    transition.ready.then(() => {
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 800, easing: "cubic-bezier(0.16, 1, 0.3, 1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    });
   });
 
   // If the visitor hasn't picked a theme, follow their device when it changes
@@ -60,7 +107,19 @@ function setupThemeSwitch() {
 
 
 /* ==============================================================
-   2. NAVBAR
+   2. SCROLL PROGRESS LINE
+   ============================================================== */
+function setupScrollProgress() {
+  const bar = $("#scrollProgress");
+  onScrollFrame(() => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  });
+}
+
+
+/* ==============================================================
+   3. NAVBAR
    ============================================================== */
 function setupNavbar() {
   const nav = $("#nav");
@@ -75,30 +134,31 @@ function setupNavbar() {
     stopTimer = setTimeout(() => nav.classList.remove("is-scrolling"), SETTINGS.scrollStopDelay);
 
     // White text over the banner, normal text over the page
-    const pastBanner = window.scrollY > hero.offsetHeight - nav.offsetHeight;
-    nav.classList.toggle("is-on-page", pastBanner);
+    nav.classList.toggle("is-on-page", scrollY > hero.offsetHeight - nav.offsetHeight);
 
     // At the very bottom of the page, underline the last link (Contact)
-    const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4;
+    const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
     if (atBottom) links.forEach((link, i) => link.classList.toggle("is-current", i === links.length - 1));
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
-  nav.classList.toggle("is-on-page", window.scrollY > hero.offsetHeight - nav.offsetHeight);
+  nav.classList.toggle("is-on-page", scrollY > hero.offsetHeight - nav.offsetHeight);
 
   // Underline the link of the section you're currently looking at
-  const sections = links.map((link) => $(link.getAttribute("href")));
-
   const watcher = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
+      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) return; // bottom: Contact stays underlined
       links.forEach((link) => {
         link.classList.toggle("is-current", link.getAttribute("href") === "#" + entry.target.id);
       });
     });
   }, { rootMargin: "-45% 0px -50% 0px" });
 
-  sections.forEach((section) => section && watcher.observe(section));
+  links.forEach((link) => {
+    const section = $(link.getAttribute("href"));
+    if (section) watcher.observe(section);
+  });
 
   // No link is underlined while you're on the banner
   new IntersectionObserver(([entry]) => {
@@ -108,15 +168,17 @@ function setupNavbar() {
 
 
 /* ==============================================================
-   3. BANNER
+   4. BANNER
    ============================================================== */
 function setupBanner() {
-  // Wrap each letter of the name in a <span> so they can animate one by one
+  // Wrap each letter: <span class="letter-box"><span class="letter">R</span></span>
+  // The box hides the letter until it slides up (see style.css → 4. BANNER)
   const name = $("#heroName");
-  const letters = [...name.textContent.trim()];
-  name.setAttribute("aria-label", name.textContent.trim());
-  name.innerHTML = letters
-    .map((letter, i) => `<span class="letter" style="--i:${i}" aria-hidden="true">${letter === " " ? "&nbsp;" : letter}</span>`)
+  const text = name.textContent.trim();
+  name.setAttribute("aria-label", text);
+  name.innerHTML = [...text]
+    .map((letter, i) =>
+      `<span class="letter-box" aria-hidden="true"><span class="letter" style="--i:${i}">${letter === " " ? "&nbsp;" : letter}</span></span>`)
     .join("");
 
   // Fade the showreel in once it starts playing
@@ -124,31 +186,33 @@ function setupBanner() {
   video.addEventListener("playing", () => video.classList.add("is-ready"));
   if (!video.paused) video.classList.add("is-ready");
 
-  // Parallax: video moves slower than the page, name drifts up and fades
   if (reduceMotion) return;
+
+  // On scroll: video moves slower and zooms a little, the letters spread
+  // apart, and the name drifts up and fades out
   const hero = $("#home");
   const content = $(".hero-content");
-  let ticking = false;
+  const boxes = $$(".letter-box", name);
+  const middle = (boxes.length - 1) / 2;
 
-  window.addEventListener("scroll", () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      const y = window.scrollY;
-      const height = hero.offsetHeight;
-      if (y <= height) {
-        video.style.transform = `translateY(${y * SETTINGS.parallaxVideo}px)`;
-        content.style.transform = `translateY(${-y * SETTINGS.parallaxName}px)`;
-        content.style.opacity = Math.max(0, 1 - (y / height) * 1.3);
-      }
-      ticking = false;
+  onScrollFrame(() => {
+    const height = hero.offsetHeight;
+    const progress = Math.min(scrollY / height, 1);
+    if (scrollY > height) return;
+
+    video.style.translate = `0 ${scrollY * SETTINGS.parallaxVideo}px`;
+    video.style.scale = String(1 + progress * 0.12);
+    content.style.transform = `translateY(${-scrollY * SETTINGS.parallaxName}px)`;
+    content.style.opacity = String(Math.max(0, 1 - progress * 1.4));
+    boxes.forEach((box, i) => {
+      box.style.transform = `translateX(${(i - middle) * progress * SETTINGS.nameSpreadOnScroll}em)`;
     });
-  }, { passive: true });
+  });
 }
 
 
 /* ==============================================================
-   4. LOGO VIDEO
+   5. LOGO VIDEO
    Shows the "R" circle until assets/logo/logo.mp4 exists.
    ============================================================== */
 function setupLogo() {
@@ -160,24 +224,53 @@ function setupLogo() {
 
 
 /* ==============================================================
-   5. WORK FILTERS
+   6. HEADINGS: WORD-BY-WORD
+   Any element with data-split gets each word wrapped so the words
+   can slide up one after another.
+   ============================================================== */
+function splitWords() {
+  $$("[data-split]").forEach((element) => {
+    const words = element.textContent.trim().split(/\s+/);
+    element.setAttribute("aria-label", words.join(" "));
+    element.innerHTML = words
+      .map((word, i) => `<span class="word-box" aria-hidden="true"><span class="word" style="--w:${i}">${word}</span></span>`)
+      .join(" ");
+  });
+}
+
+
+/* ==============================================================
+   7. WORK FILTERS + CARD TILT
    Each button's data-filter is matched against each card's
    data-category. "all" shows everything.
    ============================================================== */
 function setupFilters() {
   const buttons = $$(".filter");
   const cards = $$(".card");
+  const indicator = $("#filterIndicator");
+
+  // Slide the orange line under the active button
+  function moveIndicator() {
+    const active = $(".filter.is-active");
+    indicator.style.left = active.offsetLeft + "px";
+    indicator.style.width = active.offsetWidth + "px";
+  }
+
+  moveIndicator();
+  window.addEventListener("resize", moveIndicator);
+  if (document.fonts) document.fonts.ready.then(moveIndicator);
 
   buttons.forEach((button) => {
     button.addEventListener("click", () => {
       const filter = button.dataset.filter;
 
       buttons.forEach((b) => b.classList.toggle("is-active", b === button));
+      moveIndicator();
 
-      // 1) fade every card out
+      // 1) shrink every card away
       cards.forEach((card) => card.classList.add("is-fading"));
 
-      // 2) hide the ones that don't match, then fade the rest back in
+      // 2) hide the ones that don't match, then bring the rest back
       setTimeout(() => {
         cards.forEach((card) => {
           card.hidden = !(filter === "all" || card.dataset.category === filter);
@@ -185,14 +278,32 @@ function setupFilters() {
         requestAnimationFrame(() => {
           cards.forEach((card) => card.classList.remove("is-fading"));
         });
-      }, 300);
+      }, 320);
+    });
+  });
+}
+
+function setupCardTilt() {
+  if (!canHover || reduceMotion || !SETTINGS.cardTilt) return;
+
+  $$(".card-thumb").forEach((thumb) => {
+    thumb.addEventListener("mousemove", (event) => {
+      const box = thumb.getBoundingClientRect();
+      const x = (event.clientX - box.left) / box.width - 0.5;  // -0.5 … 0.5
+      const y = (event.clientY - box.top) / box.height - 0.5;
+      thumb.style.setProperty("--tilt-y", `${x * SETTINGS.cardTilt}deg`);
+      thumb.style.setProperty("--tilt-x", `${-y * SETTINGS.cardTilt}deg`);
+    });
+    thumb.addEventListener("mouseleave", () => {
+      thumb.style.setProperty("--tilt-x", "0deg");
+      thumb.style.setProperty("--tilt-y", "0deg");
     });
   });
 }
 
 
 /* ==============================================================
-   6. VIDEO POPUP
+   8. VIDEO POPUP
    Click a card → popup opens and the video plays with sound.
    It closes with ✕, a click outside, the Esc key, or when the
    video ends.
@@ -236,7 +347,7 @@ function setupPopup() {
         video.removeAttribute("src");
         video.load();
       }
-    }, 400);
+    }, 450);
   }
 
   // Tall video (reel)? Make the popup narrower
@@ -278,22 +389,94 @@ function setupPopup() {
 
 
 /* ==============================================================
-   7. SCROLL ANIMATIONS
-   Elements with data-reveal (and every card) fade up as they
-   scroll into view.
+   9. ABOUT TEXT: LETTER BY LETTER
+   Every letter starts faint. As you scroll through the paragraph
+   the letters light up in reading order (and fade back if you
+   scroll up). The newest few glow orange.
+   ============================================================== */
+function setupAboutLetters() {
+  const paragraph = $("#aboutText");
+  const text = paragraph.textContent.trim().replace(/\s+/g, " ");
+  paragraph.setAttribute("aria-label", text);
+
+  // Words stay together so lines wrap normally; each letter gets its own span
+  paragraph.innerHTML = text
+    .split(" ")
+    .map((word) => `<span class="word" aria-hidden="true">${[...word].map((c) => `<span class="ch">${c}</span>`).join("")}</span>`)
+    .join(" ");
+
+  const letters = $$(".ch", paragraph);
+
+  if (reduceMotion) {
+    letters.forEach((letter) => letter.classList.add("is-lit"));
+    return;
+  }
+
+  let lastCount = -1;
+
+  onScrollFrame(() => {
+    const box = paragraph.getBoundingClientRect();
+    const start = innerHeight * 0.85;   // starts when the paragraph's top reaches 85% down the screen
+    const end = innerHeight * 0.45;     // finishes when its bottom reaches 45% down the screen
+    const progress = Math.min(Math.max((start - box.top) / (box.height + start - end), 0), 1);
+    const count = Math.round(progress * letters.length);
+    if (count === lastCount) return;
+    lastCount = count;
+
+    const front = count < letters.length ? SETTINGS.aboutOrangeLetters : 0;
+    letters.forEach((letter, i) => {
+      letter.classList.toggle("is-lit", i < count);
+      letter.classList.toggle("is-front", i < count && i >= count - front);
+    });
+  });
+}
+
+
+/* ==============================================================
+   10. CONTACT LINKS: MAGNETIC PULL
+   The link drifts a little toward the mouse while you hover it.
+   (The glow itself is in style.css → 8. CONTACT.)
+   ============================================================== */
+function setupMagneticLinks() {
+  const links = $$(".contact-link");
+  links.forEach((link, i) => link.style.setProperty("--delay", `${i * 0.1}s`));
+
+  if (!canHover || reduceMotion || !SETTINGS.magneticPull) return;
+
+  links.forEach((link) => {
+    link.addEventListener("mousemove", (event) => {
+      const box = link.getBoundingClientRect();
+      const x = (event.clientX - (box.left + box.width / 2)) * SETTINGS.magneticPull;
+      const y = (event.clientY - (box.top + box.height / 2)) * SETTINGS.magneticPull;
+      link.style.setProperty("--pull-x", `${x}px`);
+      link.style.setProperty("--pull-y", `${y}px`);
+    });
+    link.addEventListener("mouseleave", () => {
+      link.style.setProperty("--pull-x", "0px");
+      link.style.setProperty("--pull-y", "0px");
+    });
+  });
+}
+
+
+/* ==============================================================
+   11. SCROLL ANIMATIONS
+   Adds "is-visible" when something scrolls into view. With
+   replayAnimations on, it's removed again when it leaves, so the
+   animation plays every time you scroll back to it.
    ============================================================== */
 function setupReveal() {
-  // Cards in the same row fade in one after another
-  $$(".card").forEach((card, i) => {
-    card.style.setProperty("--delay", `${(i % 3) * SETTINGS.cardStagger}s`);
-  });
+  // Cards in the same row come in one after another
+  $$(".card").forEach((card, i) => card.style.setProperty("--delay", `${(i % 3) * SETTINGS.cardStagger}s`));
+  // So do the services
+  $$(".service").forEach((service, i) => service.style.setProperty("--delay", `${0.15 + i * 0.15}s`));
 
-  // Services fade in one after another too
-  $$(".service").forEach((service, i) => {
-    service.style.setProperty("--delay", `${i * 0.12}s`);
-  });
-
-  const items = [...$$("[data-reveal]"), ...$$(".card"), $(".footer")];
+  const items = [
+    ...$$("[data-reveal]"),
+    ...$$(".card"),
+    $(".services-list"),
+    $(".footer")
+  ];
 
   if (reduceMotion || !("IntersectionObserver" in window)) {
     items.forEach((item) => item.classList.add("is-visible"));
@@ -302,45 +485,131 @@ function setupReveal() {
 
   const watcher = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
+      const el = entry.target;
       if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        watcher.unobserve(entry.target); // animate only once
+        el.classList.add("is-visible");
+        if (el.classList.contains("footer")) startFooterSweep();
+        if (!SETTINGS.replayAnimations) watcher.unobserve(el);
+      } else if (SETTINGS.replayAnimations) {
+        el.classList.remove("is-visible");
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
 
   items.forEach((item) => watcher.observe(item));
 }
 
 
 /* ==============================================================
-   8. FOOTER
-   Sizes the big name so its letters touch the left and right
-   edges of the screen exactly, whatever name you type.
+   12. FOOTER
+   - Splits the name into letters (each one rises in on scroll)
+   - Sizes it so the letters touch the left and right screen edges
+   - A round light follows the mouse over the name and the letters
+     near it lift up
    ============================================================== */
-function fitFooterName() {
-  const wrap = $(".footer-name-wrap");
-  const name = $("#footerName");
-  const style = getComputedStyle(name);
+const footerWrap = $(".footer-name-wrap");
+const footerName = $("#footerName");
 
-  // Measure the real ink of the letters at 100px
-  const canvas = document.createElement("canvas").getContext("2d");
-  canvas.font = `${style.fontWeight} 100px ${style.fontFamily}`;
-  const ink = canvas.measureText(name.textContent.trim());
-  const left = ink.actualBoundingBoxLeft;   // empty space before the first letter (negative)
-  const inkWidth = left + ink.actualBoundingBoxRight;
+function splitFooterName() {
+  const text = footerName.textContent.trim();
+  footerName.setAttribute("aria-label", text);
+  footerName.innerHTML = [...text]
+    .map((c, i) => `<span class="footer-letter" style="--i:${i}" aria-hidden="true"><span class="footer-glyph">${c}</span></span>`)
+    .join("");
+}
+
+function fitFooterName() {
+  const style = getComputedStyle(footerName);
+  const text = footerName.getAttribute("aria-label");
+
+  // Width of the whole name at 100px…
+  footerWrap.style.fontSize = "100px";
+  const width = footerName.getBoundingClientRect().width;
+
+  // …minus the small empty space before the first letter and after the last
+  const ctx = document.createElement("canvas").getContext("2d");
+  ctx.font = `${style.fontWeight} 100px ${style.fontFamily}`;
+  const first = ctx.measureText(text[0]);
+  const last = ctx.measureText(text[text.length - 1]);
+  const spaceLeft = -first.actualBoundingBoxLeft;
+  const spaceRight = last.width - last.actualBoundingBoxRight;
+  const inkWidth = width - spaceLeft - spaceRight;
 
   // Font size in vw so it keeps fitting when the window is resized
-  wrap.style.fontSize = `${(100 / inkWidth) * 100}vw`;
-  // Pull the name left so the first letter touches the edge
-  name.style.marginLeft = `${left / 100}em`;
+  footerWrap.style.fontSize = `${(100 / inkWidth) * 100}vw`;
+  footerName.style.marginLeft = `${-spaceLeft / 100}em`;
+}
+
+/* Moves the round light to a point on the screen. Each letter gets the
+   light's position measured from its own corner. */
+let footerGlyphs = [];
+
+function placeFooterLight(x, y) {
+  footerGlyphs.forEach((glyph) => {
+    const box = glyph.getBoundingClientRect();
+    glyph.style.setProperty("--lx", `${x - box.left}px`);
+    glyph.style.setProperty("--ly", `${y - box.top}px`);
+  });
+}
+
+/* A light sweeps once across the name each time the footer appears */
+let sweepFrame;
+
+function startFooterSweep() {
+  if (reduceMotion || footerWrap.matches(":hover")) return;
+  cancelAnimationFrame(sweepFrame);
+
+  setTimeout(() => {
+    const duration = 2200;
+    const startTime = performance.now();
+    footerWrap.classList.add("is-lit");
+
+    function step(now) {
+      const t = Math.min((now - startTime) / duration, 1);
+      const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; // smooth start and finish
+      const box = footerWrap.getBoundingClientRect();
+      placeFooterLight(-0.2 * innerWidth + eased * 1.4 * innerWidth, box.top + box.height * 0.45);
+      if (t > 0.7 && !footerWrap.matches(":hover")) footerWrap.classList.remove("is-lit");
+      if (t < 1) sweepFrame = requestAnimationFrame(step);
+    }
+    sweepFrame = requestAnimationFrame(step);
+  }, 1200); // wait for the letters to land first
+}
+
+function setupFooterLight() {
+  footerGlyphs = $$(".footer-glyph", footerName);
+  if (!canHover || reduceMotion) return;
+
+  footerWrap.addEventListener("mouseenter", () => {
+    cancelAnimationFrame(sweepFrame);
+    footerWrap.classList.add("is-lit");
+  });
+
+  footerWrap.addEventListener("mousemove", (event) => {
+    placeFooterLight(event.clientX, event.clientY);
+
+    // Letters near the mouse lift up
+    const reach = innerWidth * 0.22;
+    footerGlyphs.forEach((glyph) => {
+      const box = glyph.getBoundingClientRect();
+      const distance = Math.abs(event.clientX - (box.left + box.width / 2));
+      const strength = Math.max(0, 1 - distance / reach);
+      glyph.style.setProperty("--lift", `${-strength * SETTINGS.footerLift}%`);
+    });
+  });
+
+  footerWrap.addEventListener("mouseleave", () => {
+    footerWrap.classList.remove("is-lit");
+    footerGlyphs.forEach((glyph) => glyph.style.setProperty("--lift", "0%"));
+  });
 }
 
 function setupFooter() {
   $("#year").textContent = new Date().getFullYear();
+  splitFooterName();
   fitFooterName();
-  // Re-fit once the font has finished loading
-  if (document.fonts) document.fonts.ready.then(fitFooterName);
+  if (document.fonts) document.fonts.ready.then(fitFooterName); // re-fit once the font has loaded
+  setupFooterLight();
 }
 
 
@@ -348,10 +617,15 @@ function setupFooter() {
    START EVERYTHING
    ============================================================== */
 setupThemeSwitch();
+setupScrollProgress();
 setupNavbar();
 setupBanner();
 setupLogo();
+splitWords();
 setupFilters();
+setupCardTilt();
 setupPopup();
-setupReveal();
+setupAboutLetters();
+setupMagneticLinks();
 setupFooter();
+setupReveal();

@@ -4,17 +4,18 @@
    How this file is organised:
      0. SETTINGS        ← change colours, fonts, sizes, timings here
      1. Basics
-     2. Navbar
-     3. Banner
-     4. Work (board + cards + filters)
-     5. About
-     6. Services
-     7. Contact
-     8. Footer
-     9. Video popup
-    10. Scroll animations
-    11. Phone & tablet layout
-    12. Reduced motion
+     2. Scroll progress line + theme button
+     3. Navbar
+     4. Banner
+     5. Work (board + cards + filters)
+     6. About
+     7. Services
+     8. Contact
+     9. Footer
+    10. Video popup
+    11. Scroll animations
+    12. Phone & tablet layout
+    13. Reduced motion
 
    About sizes: everything uses % / vw / vh / em so it scales with
    the screen.  1vw = 1% of the screen width, 1vh = 1% of the screen
@@ -36,12 +37,14 @@
   --accent-2: #2450ff;           /* blue: category tags */
   --thumb-bg: #d6d6d6;           /* shown while a thumbnail loads */
   --hero-bg: #1c1c1e;            /* banner colour if no showreel yet */
+  --about-dim: rgba(20, 20, 20, 0.16); /* About letters before they light up */
   --footer-name-color: #c9c9c9;  /* big footer name */
+  --footer-light: #141414;       /* colour the round light reveals on the footer name */
   --twitter-color: #141414;
 
-  /* Navbar glass */
-  --nav-glass: rgba(255, 255, 255, 0.16);        /* resting, over banner */
-  --nav-glass-page: rgba(236, 236, 236, 0.6);    /* resting, over page */
+  /* Navbar + theme button glass */
+  --nav-glass: rgba(255, 255, 255, 0.16);           /* resting, over banner */
+  --nav-glass-page: rgba(236, 236, 236, 0.6);       /* resting, over page */
   --nav-glass-scrolling: rgba(255, 255, 255, 0.85); /* while scrolling */
   --nav-border: rgba(20, 20, 20, 0.08);
 
@@ -55,15 +58,17 @@
   --corner: 0.4vw;               /* roundness of thumbnails */
 
   /* ---- Animation timings ---- */
-  --name-delay: 0.8s;            /* wait before the banner name appears */
-  --letter-stagger: 0.07s;       /* gap between each letter of the name */
-  --reveal-time: 0.9s;           /* how long scroll fade-ins take */
+  --name-delay: 0.5s;            /* wait before the banner name appears */
+  --letter-stagger: 0.08s;       /* gap between each letter of the banner name */
+  --reveal-time: 1s;             /* how long scroll animations take */
   --hover-time: 0.35s;           /* how fast hover effects happen */
-  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);        /* smooth, fast-then-slow */
+  --ease-heavy: cubic-bezier(0.7, 0, 0.12, 1);  /* slow start, heavy landing (footer) */
 
   /* ---- Footer name ---- */
   --footer-name-visible: 0.6em;  /* how much of the name shows before it is cut (0.73em = full letters) */
   --footer-name-weight: 400;     /* 300 = thin, 400 = regular, 600 = bold */
+  --footer-light-size: 22vw;     /* size of the round light that follows the mouse */
 }
 
 /* ---- Dark theme colours (only what changes) ---- */
@@ -76,13 +81,18 @@
   --accent-2: #6f8cff;
   --thumb-bg: #232325;
   --hero-bg: #161618;
+  --about-dim: rgba(237, 237, 237, 0.14);
   --footer-name-color: #3a3a3c;
+  --footer-light: #f5f5f5;
   --twitter-color: #ffffff;
 
   --nav-glass-page: rgba(20, 20, 22, 0.6);
   --nav-glass-scrolling: rgba(44, 44, 46, 0.88);
   --nav-border: rgba(255, 255, 255, 0.1);
 }
+
+/* Lets the footer light grow and shrink smoothly */
+@property --light-r { syntax: "<length>"; inherits: true; initial-value: 0px; }
 
 
 /* ==============================================================
@@ -106,7 +116,7 @@ body {
   font-family: var(--font);
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
-  transition: background-color 0.4s, color 0.4s;
+  transition: background-color 0.5s, color 0.5s;
 }
 
 body.no-scroll {
@@ -149,7 +159,77 @@ header {
 
 
 /* ==============================================================
-   2. NAVBAR
+   2. SCROLL PROGRESS LINE + THEME BUTTON
+   ============================================================== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 60;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* Floating round button, bottom-right */
+.theme-toggle {
+  position: fixed;
+  right: 2.5%;
+  bottom: 4vh;
+  z-index: 55;
+  width: clamp(40px, 3.2vw, 52px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--text);
+  background: var(--nav-glass-page);
+  border: 1px solid var(--nav-border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 0.6vh 2.4vh rgba(0, 0, 0, 0.12);
+  opacity: 0;
+  transform: scale(0.6);
+  animation: pop-in 0.8s var(--ease) 1.6s forwards;
+  transition: background-color 0.4s, color 0.4s;
+}
+
+.theme-toggle svg {
+  width: 44%;
+  height: 44%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  transition: transform 0.6s var(--ease);
+}
+
+.theme-toggle:hover svg {
+  transform: rotate(40deg) scale(1.1);
+}
+
+.theme-toggle .icon-moon { fill: currentColor; stroke: none; }
+.theme-toggle .icon-sun  { display: none; }
+[data-theme="dark"] .theme-toggle .icon-sun  { display: block; }
+[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+
+@keyframes pop-in {
+  to { opacity: 1; transform: none; }
+}
+
+/* Theme change: the new theme spreads out in a circle from the button
+   (browsers that support it; others just switch instantly) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+
+/* ==============================================================
+   3. NAVBAR
    ============================================================== */
 .nav {
   position: fixed;
@@ -160,14 +240,20 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.9vh 0.7% 0.9vh 2.2%;
+  padding: 0.9vh 2.2% 0.9vh 0.7%;
   border-radius: 999px;
   background: var(--nav-glass);
   border: 1px solid rgba(255, 255, 255, 0.3);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   color: #fff; /* white while over the banner */
+  transform: translateY(-160%);
+  animation: nav-drop 1s var(--ease) 0.2s forwards;
   transition: background-color 0.4s var(--ease), border-color 0.4s, color 0.4s;
+}
+
+@keyframes nav-drop {
+  to { transform: none; }
 }
 
 /* After you scroll past the banner */
@@ -192,8 +278,14 @@ header {
 
 .nav-links a {
   position: relative;
+  display: inline-block;
   font-size: clamp(12px, 0.95vw, 15px);
   font-weight: 500;
+  transition: transform var(--hover-time) var(--ease);
+}
+
+.nav-links a:hover {
+  transform: translateY(-8%);
 }
 
 /* Orange underline: grows on hover, stays on the current section */
@@ -206,50 +298,17 @@ header {
   height: 1.5px;
   background: var(--accent);
   transform: scaleX(0);
-  transform-origin: left;
+  transform-origin: right;
   transition: transform var(--hover-time) var(--ease);
 }
 
 .nav-links a:hover::after,
 .nav-links a.is-current::after {
   transform: scaleX(1);
+  transform-origin: left;
 }
 
-.nav-right {
-  display: flex;
-  align-items: center;
-  gap: 0.8vw;
-}
-
-/* Light / dark switch */
-.theme-toggle {
-  width: clamp(30px, 2.5vw, 38px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  transition: background-color var(--hover-time);
-}
-
-.theme-toggle:hover {
-  background: rgba(128, 128, 128, 0.18);
-}
-
-.theme-toggle svg {
-  width: 50%;
-  height: 50%;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.8;
-  stroke-linecap: round;
-}
-
-.theme-toggle .icon-moon { fill: currentColor; stroke: none; }
-.theme-toggle .icon-sun  { display: none; }
-[data-theme="dark"] .theme-toggle .icon-sun  { display: block; }
-[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
-
-/* Round logo video */
+/* Round logo video (left side) */
 .logo {
   position: relative;
   width: clamp(32px, 2.8vw, 44px);
@@ -257,11 +316,11 @@ header {
   border-radius: 50%;
   overflow: hidden;
   background: #1d1d1f;
-  transition: transform var(--hover-time) var(--ease);
+  transition: transform 0.5s var(--ease);
 }
 
 .logo:hover {
-  transform: scale(1.08);
+  transform: scale(1.1) rotate(-8deg);
 }
 
 .logo-video {
@@ -289,7 +348,7 @@ header {
 
 
 /* ==============================================================
-   3. BANNER
+   4. BANNER
    ============================================================== */
 .hero {
   position: relative;
@@ -304,15 +363,18 @@ header {
   position: absolute;
   inset: 0;
   width: 100%;
-  height: 112%; /* a little taller than the banner, room for the parallax */
+  height: 100%;
   object-fit: cover;
   opacity: 0;
-  transition: opacity 1.2s ease;
+  transform: scale(1.12);
+  transition: opacity 1.4s ease, transform 2.4s var(--ease);
   will-change: transform;
 }
 
+/* Fades in and settles from a slight zoom once it starts playing */
 .hero-video.is-ready {
   opacity: 1;
+  transform: scale(1);
 }
 
 .hero-content {
@@ -327,58 +389,121 @@ header {
   will-change: transform, opacity;
 }
 
+/* The name: letters slide up from behind an invisible line while
+   the spacing between them tightens */
 .hero-name {
   font-size: clamp(56px, 11vw, 200px);
   font-weight: 600;
-  line-height: 0.9;
-  letter-spacing: -0.045em;
+  line-height: 1;
+  letter-spacing: 0.25em;
+  animation: name-tighten 2s var(--ease) var(--name-delay) forwards;
 }
 
-/* Each letter (script.js wraps them) rises in one after another */
+@keyframes name-tighten {
+  to { letter-spacing: -0.045em; }
+}
+
+/* Each letter sits in a box that hides it until it slides up */
+.hero-name .letter-box {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0 0.02em 0.06em;
+  vertical-align: top;
+  will-change: transform;
+}
+
 .hero-name .letter {
   display: inline-block;
-  opacity: 0;
-  transform: translateY(35%);
-  filter: blur(8px);
-  animation: letter-in 1s var(--ease) forwards;
+  transform: translateY(105%) rotate(8deg);
+  transform-origin: left bottom;
+  animation: letter-rise 1.3s var(--ease) forwards;
   animation-delay: calc(var(--name-delay) + var(--i) * var(--letter-stagger));
 }
 
+@keyframes letter-rise {
+  to { transform: none; }
+}
+
+/* "PORTFOLIO": spreads apart and fades in after the name */
 .hero-subtitle {
   margin-top: 2.2vh;
-  padding-left: 0.55em; /* balances the letter-spacing so it looks centred */
   font-size: clamp(10px, 0.85vw, 13px);
-  letter-spacing: 0.55em;
+  letter-spacing: 0;
   text-transform: uppercase;
   opacity: 0;
-  animation: fade-in 1s ease forwards;
+  animation: subtitle-in 1.6s var(--ease) forwards;
   animation-delay: calc(var(--name-delay) + 0.9s);
 }
 
-@keyframes letter-in {
-  to { opacity: 1; transform: none; filter: blur(0); }
+@keyframes subtitle-in {
+  to { opacity: 0.8; letter-spacing: 0.55em; padding-left: 0.55em; }
+}
+
+/* Small "scroll" cue at the bottom of the banner */
+.hero-scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 6%;
+  width: 1px;
+  height: 7vh;
+  background: rgba(255, 255, 255, 0.25);
+  overflow: hidden;
+  opacity: 0;
+  animation: fade-in 1s ease 2.2s forwards;
+}
+
+.hero-scroll::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  animation: scroll-cue 2s var(--ease) infinite;
+}
+
+@keyframes scroll-cue {
+  0%   { transform: translateY(-100%); }
+  60%  { transform: translateY(100%); }
+  100% { transform: translateY(100%); }
 }
 
 @keyframes fade-in {
-  to { opacity: 0.8; }
+  to { opacity: 1; }
 }
 
 
 /* ==============================================================
-   4. WORK
+   5. WORK
    ============================================================== */
 .work {
   padding: 14vh var(--side-space) 8vh;
 }
 
 .work-head {
+  position: relative;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   flex-wrap: wrap;
   gap: 3vh 4%;
   padding-bottom: 3vh;
-  border-bottom: 1px solid var(--line);
+}
+
+/* Divider line that draws itself from left to right */
+.work-head::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--line);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1.4s var(--ease) 0.2s;
+}
+
+.work-head.is-visible::after {
+  transform: scaleX(1);
 }
 
 .work-title {
@@ -386,7 +511,7 @@ header {
   font-size: clamp(28px, 3.4vw, 54px);
   font-weight: 600;
   letter-spacing: -0.03em;
-  line-height: 1;
+  line-height: 1.05;
 }
 
 .work-lede {
@@ -395,8 +520,9 @@ header {
   color: var(--muted);
 }
 
-/* Filter buttons */
+/* Filter buttons + the orange line that slides to the active one */
 .filters {
+  position: relative;
   display: flex;
   gap: 2.4vw;
 }
@@ -415,20 +541,14 @@ header {
   color: var(--text);
 }
 
-.filter::after {
-  content: "";
+.filter-indicator {
   position: absolute;
   left: 0;
-  right: 0;
   bottom: -3.1vh; /* sits on the divider line */
+  width: 0;
   height: 1.5px;
   background: var(--accent);
-  transform: scaleX(0);
-  transition: transform var(--hover-time) var(--ease);
-}
-
-.filter.is-active::after {
-  transform: scaleX(1);
+  transition: left 0.5s var(--ease), width 0.5s var(--ease);
 }
 
 /* Pinterest-style board: cards flow down in columns */
@@ -443,12 +563,6 @@ header {
   margin-bottom: 5%;
   cursor: pointer;
   outline: none;
-  transition: opacity 0.3s ease, transform 0.3s ease;
-}
-
-.card.is-fading {
-  opacity: 0;
-  transform: scale(0.97);
 }
 
 .card-thumb {
@@ -456,12 +570,14 @@ header {
   overflow: hidden;
   border-radius: var(--corner);
   background: var(--thumb-bg);
+  transform: perspective(1200px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg));
+  transition: transform 0.5s var(--ease);
 }
 
 .card-thumb img {
   width: 100%;
   height: auto;
-  transition: transform 0.6s var(--ease);
+  transition: transform 0.8s var(--ease);
 }
 
 /* Dark layer that appears on hover */
@@ -502,8 +618,8 @@ header {
   font-size: clamp(11px, 0.85vw, 13px);
   font-weight: 500;
   opacity: 0;
-  transform: translate(-50%, -40%) scale(0.9);
-  transition: opacity var(--hover-time), transform var(--hover-time) var(--ease);
+  transform: translate(-50%, -30%) scale(0.8);
+  transition: opacity var(--hover-time), transform 0.5s var(--ease);
 }
 
 .card-play::before {
@@ -524,7 +640,7 @@ header {
 .card-title {
   font-size: clamp(13px, 1vw, 16px);
   font-weight: 500;
-  transition: color var(--hover-time);
+  transition: color var(--hover-time), transform var(--hover-time) var(--ease);
 }
 
 .card-tag {
@@ -535,17 +651,17 @@ header {
 
 /* Hover (and keyboard focus) */
 .card:hover .card-thumb img,
-.card:focus-visible .card-thumb img { transform: scale(1.03); }
+.card:focus-visible .card-thumb img { transform: scale(1.06); }
 .card:hover .card-thumb::after,
 .card:focus-visible .card-thumb::after { opacity: 1; }
 .card:hover .card-play,
 .card:focus-visible .card-play { opacity: 1; transform: translate(-50%, -50%) scale(1); }
 .card:hover .card-title,
-.card:focus-visible .card-title { color: var(--accent); }
+.card:focus-visible .card-title { color: var(--accent); transform: translateX(3%); }
 
 
 /* ==============================================================
-   5. ABOUT
+   6. ABOUT
    ============================================================== */
 .about {
   padding: 12vh var(--side-space) 0;
@@ -557,20 +673,42 @@ header {
   font-size: clamp(36px, 4.6vw, 76px);
   font-weight: 600;
   letter-spacing: -0.035em;
-  line-height: 1;
+  line-height: 1.05;
 }
 
 .about-text {
   max-width: 56ch;
   margin: 3.4vh auto 0;
-  font-size: clamp(14px, 1.15vw, 19px);
+  font-size: clamp(15px, 1.25vw, 21px);
   line-height: 1.75;
-  opacity: 0.82;
+}
+
+/* Letter-by-letter: script.js wraps every letter. Letters start faint
+   and light up as you scroll; the newest ones flash orange. */
+.about-text .word {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.about-text .ch {
+  display: inline-block;
+  color: var(--about-dim);
+  transform: translateY(18%);
+  transition: color 0.4s ease, transform 0.6s var(--ease);
+}
+
+.about-text .ch.is-lit {
+  color: var(--text);
+  transform: none;
+}
+
+.about-text .ch.is-front {
+  color: var(--accent);
 }
 
 
 /* ==============================================================
-   6. SERVICES
+   7. SERVICES
    ============================================================== */
 .services {
   padding: 14vh var(--side-space) 0;
@@ -585,14 +723,32 @@ header {
 }
 
 .services-list {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   max-width: 72%;
   margin: 5vh auto 0;
-  border-top: 1px solid var(--line);
+}
+
+/* Top line draws in from the centre */
+.services-list::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: var(--line);
+  transform: scaleX(0);
+  transition: transform 1.4s var(--ease);
+}
+
+.services-list.is-visible::before {
+  transform: scaleX(1);
 }
 
 .service {
+  position: relative;
   padding: 3.4vh 6% 0;
   border-left: 1px solid var(--line);
 }
@@ -602,9 +758,11 @@ header {
 }
 
 .service-number {
+  display: inline-block;
   font-size: clamp(10px, 0.75vw, 12px);
   font-weight: 500;
   color: var(--accent);
+  transition: transform 0.5s var(--ease);
 }
 
 .service-name {
@@ -612,7 +770,7 @@ header {
   font-size: clamp(16px, 1.35vw, 22px);
   font-weight: 600;
   letter-spacing: -0.01em;
-  transition: color var(--hover-time);
+  transition: color var(--hover-time), transform 0.5s var(--ease);
 }
 
 .service-text {
@@ -624,11 +782,16 @@ header {
 
 .service:hover .service-name {
   color: var(--accent);
+  transform: translateY(-6%);
+}
+
+.service:hover .service-number {
+  transform: translateY(-40%) scale(1.2);
 }
 
 
 /* ==============================================================
-   7. CONTACT
+   8. CONTACT
    ============================================================== */
 .contact {
   padding: 18vh var(--side-space) 0;
@@ -644,36 +807,69 @@ header {
   display: flex;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 2.4vh 4.5vw;
-  margin-top: 3.4vh;
+  gap: 1.6vh 2.4vw;
+  margin-top: 3vh;
 }
 
 .contact-link {
+  --brand: var(--text);
   display: flex;
   align-items: center;
   gap: 0.55em;
+  padding: 0.55em 1em;
+  border-radius: 999px;
   font-size: clamp(15px, 1.45vw, 23px);
   font-weight: 600;
   letter-spacing: -0.01em;
-  transition: transform var(--hover-time) var(--ease), filter var(--hover-time);
+  /* pop-in on scroll (see section 11) + magnetic pull from script.js */
+  opacity: 0;
+  transform: translate(var(--pull-x, 0px), calc(var(--pull-y, 0px) + 60%)) scale(0.85);
+  transition:
+    opacity 0.8s var(--ease) var(--delay, 0s),
+    transform 0.8s var(--ease) var(--delay, 0s),
+    background-color var(--hover-time),
+    box-shadow var(--hover-time),
+    filter var(--hover-time);
+}
+
+.contact-links.is-visible .contact-link {
+  opacity: 1;
+  transform: translate(var(--pull-x, 0px), var(--pull-y, 0px));
+}
+
+/* Once visible, hover follows the mouse quickly (no stagger delay) */
+.contact-links.is-visible .contact-link:hover {
+  transition-delay: 0s;
+  transition-duration: 0.25s, 0.25s, var(--hover-time), var(--hover-time), var(--hover-time);
 }
 
 .contact-link svg {
   width: 1.15em;
   height: 1.15em;
   flex: none;
+  transition: transform 0.5s var(--ease);
 }
 
+/* GLOW on hover, in each brand's own colour */
 .contact-link:hover {
-  transform: translateY(-12%);
-  filter: brightness(1.12);
+  background: color-mix(in srgb, var(--brand) 12%, transparent);
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--brand) 35%, transparent),
+    0 0 1.6em color-mix(in srgb, var(--brand) 45%, transparent),
+    0 0 4em color-mix(in srgb, var(--brand) 25%, transparent);
+  filter: drop-shadow(0 0 0.45em color-mix(in srgb, var(--brand) 55%, transparent));
 }
 
-/* ✏️ Brand colours */
-.link-email     { color: #ea4335; }   /* Gmail red */
-.link-discord   { color: #5865f2; }   /* Discord blurple */
-.link-twitter   { color: var(--twitter-color); } /* black on light, white on dark */
-.link-instagram span {                 /* Instagram gradient */
+.contact-link:hover svg {
+  transform: rotate(-10deg) scale(1.15);
+}
+
+/* ✏️ Brand colours (--brand also sets the glow colour) */
+.link-email     { --brand: #ea4335; color: #ea4335; }  /* Gmail red */
+.link-instagram { --brand: #dd2a7b; }                  /* Instagram pink */
+.link-discord   { --brand: #5865f2; color: #5865f2; }  /* Discord blurple */
+.link-twitter   { --brand: var(--twitter-color); color: var(--twitter-color); }
+.link-instagram span {                                 /* Instagram gradient text */
   background: linear-gradient(45deg, #f58529, #dd2a7b 45%, #8134af 75%, #515bd4);
   -webkit-background-clip: text;
   background-clip: text;
@@ -695,7 +891,7 @@ header {
 
 
 /* ==============================================================
-   8. FOOTER
+   9. FOOTER
    ============================================================== */
 .footer {
   padding-top: 9vh;
@@ -724,6 +920,8 @@ header {
   font-size: 30vw; /* rough size until script.js fits it exactly */
   height: var(--footer-name-visible);
   overflow: hidden;
+  cursor: default;
+  transition: --light-r 0.7s var(--ease);
   -webkit-mask-image: linear-gradient(to bottom, #000 15%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000 15%, transparent 100%);
 }
@@ -735,18 +933,43 @@ header {
   line-height: 0.77; /* ≈ height of a capital letter, so the letters start right at the top */
   font-weight: var(--footer-name-weight);
   letter-spacing: 0;
-  color: var(--footer-name-color);
-  transform: translateY(18%);
-  transition: transform 1.4s var(--ease), color 0.4s;
 }
 
-.footer.is-visible .footer-name {
+/* Heavy entrance: each letter climbs up from below, leaning, then lands */
+.footer-letter {
+  display: inline-block;
+  transform: translateY(105%) skewY(14deg) scaleY(1.25);
+  transform-origin: left bottom;
+  transition: transform 1.8s var(--ease-heavy);
+  transition-delay: calc(var(--i) * 0.11s);
+}
+
+.footer.is-visible .footer-letter {
   transform: none;
+}
+
+/* The letter itself, coloured through a round light. script.js moves
+   the light (--lx / --ly) to follow the mouse, and sweeps it across
+   once each time the footer scrolls into view. */
+.footer-glyph {
+  display: inline-block;
+  background: radial-gradient(circle var(--light-r) at var(--lx, 50%) var(--ly, 50%),
+              var(--accent) 0%, var(--footer-light) 35%, var(--footer-name-color) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transform: translateY(var(--lift, 0%));
+  transition: transform 0.6s var(--ease);
+}
+
+/* Light switched on (mouse over the name, or during the sweep) */
+.footer-name-wrap.is-lit {
+  --light-r: var(--footer-light-size);
 }
 
 
 /* ==============================================================
-   9. VIDEO POPUP
+   10. VIDEO POPUP
    ============================================================== */
 .popup {
   position: fixed;
@@ -760,7 +983,7 @@ header {
   -webkit-backdrop-filter: blur(8px);
   opacity: 0;
   visibility: hidden;
-  transition: opacity 0.35s ease, visibility 0.35s;
+  transition: opacity 0.4s ease, visibility 0.4s;
 }
 
 .popup.is-open {
@@ -776,12 +999,14 @@ header {
   background: #151516;
   border: 1px solid rgba(255, 255, 255, 0.07);
   color: #fff;
-  transform: scale(0.94) translateY(2%);
-  transition: transform 0.45s var(--ease);
+  transform: scale(0.9) translateY(4%);
+  opacity: 0;
+  transition: transform 0.6s var(--ease), opacity 0.4s ease;
 }
 
 .popup.is-open .popup-box {
   transform: none;
+  opacity: 1;
 }
 
 /* Vertical videos (reels) get a narrower popup */
@@ -874,35 +1099,123 @@ header {
 
 
 /* ==============================================================
-   10. SCROLL ANIMATIONS
-   Anything with data-reveal in the HTML fades up when it scrolls
-   into view (script.js adds the "is-visible" class).
+   11. SCROLL ANIMATIONS
+   script.js adds "is-visible" when something scrolls into view and
+   removes it when it leaves, so everything animates again every
+   time you scroll back to it.
    ============================================================== */
-[data-reveal],
-.card {
+
+/* General fade-up */
+[data-reveal] {
   opacity: 0;
-  transform: translateY(3vh);
+  transform: translateY(4vh);
   transition: opacity var(--reveal-time) var(--ease), transform var(--reveal-time) var(--ease);
   transition-delay: var(--delay, 0s);
 }
 
-[data-reveal].is-visible,
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* Labels: letters spread out as they fade in */
+.label[data-reveal] {
+  letter-spacing: 0.6em;
+  transition-property: opacity, transform, letter-spacing;
+}
+
+.label[data-reveal].is-visible {
+  letter-spacing: 0.18em;
+}
+
+/* Headings: each word slides up from behind a line
+   (script.js wraps words when the element has data-split) */
+[data-split][data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+[data-split] .word-box {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.08em;
+}
+
+[data-split] .word {
+  display: inline-block;
+  transform: translateY(110%) rotate(4deg);
+  transform-origin: left bottom;
+  transition: transform 1.1s var(--ease);
+  transition-delay: calc(var(--delay, 0s) + var(--w) * 0.07s);
+}
+
+[data-split].is-visible .word,
+.is-visible [data-split] .word {
+  transform: none;
+}
+
+/* Contact row: the row itself stays put, each link pops in (section 8) */
+.contact-links[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Cards: rise up, and the thumbnail is uncovered from the bottom */
+.card {
+  opacity: 0;
+  transform: translateY(6vh) scale(0.96);
+  transition: opacity 0.9s var(--ease), transform 1.1s var(--ease);
+  transition-delay: var(--delay, 0s);
+}
+
+.card .card-thumb {
+  clip-path: inset(100% 0 0 0 round var(--corner));
+  transition: clip-path 1.2s var(--ease), transform 0.5s var(--ease);
+  transition-delay: var(--delay, 0s), 0s;
+}
+
+.card .card-thumb img {
+  transform: scale(1.25);
+}
+
 .card.is-visible {
   opacity: 1;
   transform: none;
 }
 
-/* Filter fade must win over the reveal */
+.card.is-visible .card-thumb {
+  clip-path: inset(0 0 0 0 round var(--corner));
+}
+
+.card.is-visible .card-thumb img {
+  transform: scale(1);
+  transition: transform 1.4s var(--ease) var(--delay, 0s);
+}
+
+.card.is-visible:hover .card-thumb img,
+.card.is-visible:focus-visible .card-thumb img {
+  transform: scale(1.06);
+  transition: transform 0.8s var(--ease);
+}
+
+/* Filter switch: cards shrink away, then come back */
+.card.is-fading,
 .card.is-visible.is-fading {
   opacity: 0;
-  transform: scale(0.97);
+  transform: scale(0.9);
   transition-delay: 0s;
   transition-duration: 0.3s;
 }
 
+/* Services: one after another */
+.service[data-reveal] {
+  transform: translateY(6vh);
+}
+
 
 /* ==============================================================
-   11. PHONE & TABLET LAYOUT
+   12. PHONE & TABLET LAYOUT
    ============================================================== */
 
 /* Tablet */
@@ -927,23 +1240,24 @@ header {
   :root {
     --side-space: 5%;
     --corner: 1.6vw;
+    --footer-light-size: 40vw;
   }
 
   .nav {
     top: 1.6vh;
-    padding: 0.8vh 1.4% 0.8vh 5%;
+    padding: 0.8vh 5% 0.8vh 1.4%;
   }
 
-  .nav-links { gap: 4.5vw; }
+  .nav-links { gap: 5vw; }
   .nav-links a { font-size: 12.5px; }
-  .nav-right { gap: 1.5vw; }
+
+  .theme-toggle {
+    right: 4%;
+    bottom: 2.5vh;
+  }
 
   .hero {
     aspect-ratio: 1 / 1; /* square banner on phones */
-  }
-
-  .hero-subtitle {
-    letter-spacing: 0.45em;
   }
 
   .work {
@@ -959,7 +1273,7 @@ header {
     gap: 6vw;
   }
 
-  .filter::after {
+  .filter-indicator {
     bottom: -0.4vh;
   }
 
@@ -993,7 +1307,7 @@ header {
   }
 
   .contact-links {
-    gap: 2.4vh 7vw;
+    gap: 1vh 2vw;
   }
 
   .popup-box {
@@ -1015,7 +1329,7 @@ header {
 
 
 /* ==============================================================
-   12. REDUCED MOTION
+   13. REDUCED MOTION
    If a visitor's device asks for less motion, switch it all off.
    ============================================================== */
 @media (prefers-reduced-motion: reduce) {

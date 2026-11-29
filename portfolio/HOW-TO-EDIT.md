@@ -140,8 +140,25 @@ Open `style.css`. Everything is in **SETTINGS** at the very top:
 Open `script.js` for behaviour settings in **SETTINGS** at the top:
 
 - `scrollStopDelay`: how quickly the navbar goes back to normal after scrolling
-- `parallaxVideo` / `parallaxName`: parallax strength (0 turns it off)
+- `parallaxVideo` / `parallaxName` / `nameSpreadOnScroll`: banner scroll effects (0 turns each off)
 - `closePopupWhenVideoEnds`: `true` or `false`
+- `replayAnimations`: `true` = animations play again every time you scroll back; `false` = only once
+- `cardTilt`: how much thumbnails tilt toward the mouse (0 = off)
+- `aboutOrangeLetters`: how many of the newest About letters glow orange while you scroll
+- `magneticPull`: how much the contact links follow the mouse (0 = off)
+- `footerLift`: how high the footer letters lift near the mouse (0 = off)
+
+### The animations, and where they live
+
+| Animation | Where to tweak it |
+|---|---|
+| Banner name slides up and the letter spacing tightens | `style.css` → 4. BANNER (`--name-delay`, `--letter-stagger` in SETTINGS) |
+| Headings slide up word by word | add `data-split` to any heading in `index.html` |
+| Anything fades up on scroll | add `data-reveal` to it in `index.html` |
+| About paragraph lights up letter by letter as you scroll | `script.js` → 9. ABOUT TEXT |
+| Contact links glow in their brand colour | `style.css` → 8. CONTACT (`--brand` on each link) |
+| Footer letters climb in, a light sweeps across, and a round light follows the mouse | `style.css` → 9. FOOTER, `script.js` → 12. FOOTER, `--footer-light-size` in SETTINGS |
+| Theme button (bottom-right corner) | `style.css` → 2. SCROLL PROGRESS LINE + THEME BUTTON |
 
 ### A note on sizes
 Sizes use `%`, `vw` (1% of screen width) and `vh` (1% of screen height), so the
@@ -154,8 +171,9 @@ big monitors.
 
 ## 7. Light & dark theme
 
-The site starts in the visitor's device theme (light or dark). The sun/moon
-button in the navbar lets them switch, and the site remembers their choice.
+The site starts in the visitor's device theme (light or dark). The round
+sun/moon button in the bottom-right corner lets them switch (the new theme
+spreads out in a circle), and the site remembers their choice.
 
 ---
 
