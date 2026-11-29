@@ -46,7 +46,7 @@
   --grad-blue: linear-gradient(90deg, var(--blue-1), var(--blue-2), var(--blue-1));
   --grad-red: linear-gradient(90deg, var(--red-1), var(--red-2), var(--red-1));
   --grad-speed: 3s;              /* how fast the text gradients slide */
-  --ring-speed: 4s;              /* how fast the tool icon borders rotate */
+  --ring-speed: 6s;              /* how slowly the shimmer moves along the tool icon borders */
 
   /* Beat grid (section after Work) */
   --beat-cell: #dfe3ec;          /* resting pad colour */
@@ -75,7 +75,8 @@
   --corner: 0.4vw;               /* roundness of thumbnails */
 
   /* ---- Animation timings ---- */
-  --name-delay: 0.5s;            /* wait before the banner name starts (also in script.js SETTINGS) */
+  --name-delay: 0.5s;            /* wait before the banner name appears */
+  --letter-stagger: 0.08s;       /* gap between each letter of the banner name */
   --reveal-time: 1s;             /* how long scroll animations take */
   --hover-time: 0.35s;           /* how fast hover effects happen */
   --ease: cubic-bezier(0.16, 1, 0.3, 1);        /* smooth, fast-then-slow */
@@ -116,8 +117,6 @@
 
 /* Lets the footer light grow and shrink smoothly */
 @property --light-r { syntax: "<length>"; inherits: true; initial-value: 0px; }
-/* Lets the tool icon borders rotate */
-@property --ring-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 
 
 /* ==============================================================
@@ -408,20 +407,24 @@ header {
   will-change: transform, opacity;
 }
 
-/* The name: each letter first flickers through little editing symbols
-   (cut, play, keyframe, playhead, film frame, waveform, timecode…) in
-   blue and red, then settles into the real white letter.
-   script.js runs the flicker (see 4. BANNER there). */
+/* The name: letters slide up from behind an invisible line while
+   the spacing between them tightens */
 .hero-name {
   font-size: clamp(56px, 11vw, 200px);
   font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.045em;
+  letter-spacing: 0.25em;
+  animation: name-tighten 2s var(--ease) var(--name-delay) forwards;
 }
 
+@keyframes name-tighten {
+  to { letter-spacing: -0.045em; }
+}
+
+/* Each letter sits in a box that hides it until it slides up */
 .hero-name .letter-box {
-  position: relative;
   display: inline-block;
+  overflow: hidden;
   padding: 0 0.02em 0.06em;
   vertical-align: top;
   will-change: transform;
@@ -429,37 +432,14 @@ header {
 
 .hero-name .letter {
   display: inline-block;
-  opacity: 0;
-  transform: scale(0.85);
-  filter: blur(6px);
-  transition: opacity 0.25s ease, transform 0.6s var(--ease), filter 0.5s ease;
+  transform: translateY(105%) rotate(8deg);
+  transform-origin: left bottom;
+  animation: letter-rise 1.3s var(--ease) forwards;
+  animation-delay: calc(var(--name-delay) + var(--i) * var(--letter-stagger));
 }
 
-.hero-name .letter.is-set {
-  opacity: 1;
-  transform: none;
-  filter: none;
-}
-
-/* The flickering symbol sits on top of its letter */
-.hero-name .flicker {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  pointer-events: none;
-}
-
-.hero-name .flicker svg {
-  width: 0.5em;
-  height: 0.5em;
-  overflow: visible;
-}
-
-/* Random characters shown while the name shuffles */
-.hero-name .flicker .char {
-  font-weight: 600;
-  line-height: 1;
+@keyframes letter-rise {
+  to { transform: none; }
 }
 
 /* "PORTFOLIO": spreads apart and fades in after the name */
@@ -469,11 +449,8 @@ header {
   letter-spacing: 0;
   text-transform: uppercase;
   opacity: 0;
-}
-
-/* Starts once the last letter of the name has settled (script.js) */
-.hero-subtitle.is-in {
   animation: subtitle-in 1.6s var(--ease) forwards;
+  animation-delay: calc(var(--name-delay) + 0.9s);
 }
 
 @keyframes subtitle-in {
@@ -885,27 +862,32 @@ header {
   transition: filter 0.5s ease;
 }
 
-/* Border whose colours rotate around the icon: the app's own colour,
-   blue and red chase each other round the edge */
+/* Thin border: soft white highlight fading into the app's own colour,
+   with a slow shimmer sliding along it (like the gradient text) */
 .tool-tile::after {
   content: "";
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  padding: 2.5%;
-  background: conic-gradient(from var(--ring-angle),
-              var(--brand), transparent 22%, var(--blue-1) 40%, transparent 58%,
-              var(--red-1) 76%, transparent 90%, var(--brand));
+  padding: 1.4%;
+  background: linear-gradient(135deg,
+              rgba(255, 255, 255, 0.32) 0%,
+              rgba(255, 255, 255, 0.05) 30%,
+              color-mix(in srgb, var(--brand) 80%, transparent) 50%,
+              rgba(255, 255, 255, 0.05) 70%,
+              rgba(255, 255, 255, 0.32) 100%);
+  background-size: 300% 300%;
   /* show only the thin edge (the padding), not the middle */
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  animation: ring-spin var(--ring-speed) linear infinite;
+  animation: rim-shimmer var(--ring-speed) ease-in-out infinite alternate;
   pointer-events: none;
 }
 
-@keyframes ring-spin {
-  to { --ring-angle: 360deg; }
+@keyframes rim-shimmer {
+  from { background-position: 0% 0%; }
+  to   { background-position: 100% 100%; }
 }
 
 /* Name under the icon: only visible for the one in the middle */

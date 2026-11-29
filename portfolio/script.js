@@ -7,7 +7,7 @@
      1b. Smooth scrolling
      2. Scroll progress line
      3. Navbar (glass on scroll, current section, colour over banner)
-     4. Banner (editing-symbol name animation, showreel, scroll effects)
+     4. Banner (name slides up, showreel, scroll effects)
      5. Logo video
      6. Headings (word-by-word animation)
      7. Work filters + card tilt
@@ -33,10 +33,6 @@ const SETTINGS = {
   smoothness: 0.08,              // smooth scrolling: lower = smoother and floatier, 1 = off
   cardStagger: 0.1,              // seconds between cards in the same row fading in
   cardTilt: 5,                   // how much thumbnails tilt toward the mouse, in degrees (0 = off)
-  nameDelay: 500,                // ms before the banner name starts
-  nameShuffleTime: 700,          // ms all letters shuffle before the first one locks in
-  nameLetterGap: 160,            // ms between each letter locking in (left to right)
-  nameFlickerSpeed: 60,          // ms each shuffled character / symbol stays on screen
   beatBpm: 118,                  // speed of the beat grid, in beats per minute
   toolsMoveTime: 1400,           // ms each tool icon takes to glide one step (slow → faster → slow)
   toolsPauseTime: 900,           // ms it rests with an icon in the middle before the next step
@@ -196,86 +192,16 @@ function setupNavbar() {
 /* ==============================================================
    4. BANNER
    ============================================================== */
-/* Little editing symbols the banner letters flicker through.
-   Each is a tiny SVG drawn in "currentColor". */
-const EDIT_SYMBOLS = [
-  // play
-  '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>',
-  // scissors (cut)
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg>',
-  // keyframe
-  '<svg viewBox="0 0 24 24"><path d="M12 2l10 10-10 10L2 12z" fill="currentColor"/></svg>',
-  // playhead
-  '<svg viewBox="0 0 24 24"><path d="M6 2h12v5l-6 5-6-5z" fill="currentColor"/><path d="M12 11v12" stroke="currentColor" stroke-width="2.4"/></svg>',
-  // film frame
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4M3 16h4M17 8h4M17 16h4"/></svg>',
-  // waveform
-  '<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 10v4M7 6v12M11 3v18M15 8v8M19 5v14"/></svg>',
-  // in / out marks
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H5v16h4M15 4h4v16h-4"/></svg>',
-  // crop corners
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 2v16h16M2 6h16v16"/></svg>',
-  // record dot
-  '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="currentColor"/></svg>',
-  // pen scribble
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M3 15c3-6 5-6 6-2s3 4 5-1 4-5 7 0"/></svg>',
-  // timecode
-  '<svg viewBox="0 0 48 24"><text x="24" y="17" text-anchor="middle" font-size="15" font-weight="700" font-family="Inter, sans-serif" fill="currentColor">00:24</text></svg>',
-  // speaker
-  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 8a5 5 0 0 1 0 8M20 5a9 9 0 0 1 0 14" stroke-linecap="round"/></svg>'
-];
-// Blue and red shades the symbols are drawn in
-const EDIT_COLORS = ["#a8c8ff", "#5b9bff", "#4f7dff", "#ff9b9b", "#ff4545", "#ffffff"];
-
 function setupBanner() {
-  // Wrap each letter: <span class="letter-box"><span class="letter">R</span><span class="flicker"></span></span>
+  // Wrap each letter: <span class="letter-box"><span class="letter">R</span></span>
+  // The box hides the letter until it slides up (see style.css → 4. BANNER)
   const name = $("#heroName");
   const text = name.textContent.trim();
   name.setAttribute("aria-label", text);
   name.innerHTML = [...text]
-    .map((letter) =>
-      `<span class="letter-box" aria-hidden="true"><span class="letter">${letter === " " ? "&nbsp;" : letter}</span><span class="flicker"></span></span>`)
+    .map((letter, i) =>
+      `<span class="letter-box" aria-hidden="true"><span class="letter" style="--i:${i}">${letter === " " ? "&nbsp;" : letter}</span></span>`)
     .join("");
-
-  // SHUFFLE: all letters scramble at the same time through random coloured
-  // characters and editing symbols, then lock into the real letters one by
-  // one, left to right
-  const boxesForIntro = $$(".letter-box", name);
-  const subtitle = $(".hero-subtitle");
-  const random = (min, max) => min + Math.random() * (max - min);
-  const pick = (list) => list[Math.floor(Math.random() * list.length)];
-  const SHUFFLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#&@%";
-
-  boxesForIntro.forEach((box, i) => {
-    const letter = $(".letter", box);
-    const flicker = $(".flicker", box);
-    const isLast = i === boxesForIntro.length - 1;
-
-    if (reduceMotion) {
-      letter.classList.add("is-set");
-      if (isLast) subtitle.classList.add("is-in");
-      return;
-    }
-
-    const lockAt = performance.now() + SETTINGS.nameDelay + SETTINGS.nameShuffleTime + i * SETTINGS.nameLetterGap;
-
-    function shuffle() {
-      if (performance.now() < lockAt) {
-        // Half the time a random character, half the time an editing symbol
-        flicker.innerHTML = Math.random() < 0.5
-          ? `<span class="char">${pick(SHUFFLE_CHARS)}</span>`
-          : pick(EDIT_SYMBOLS);
-        flicker.style.color = pick(EDIT_COLORS);
-        flicker.style.transform = `rotate(${random(-18, 18)}deg) scale(${random(0.8, 1.1)})`;
-        setTimeout(shuffle, SETTINGS.nameFlickerSpeed);
-      } else {
-        flicker.innerHTML = "";
-        letter.classList.add("is-set");
-        if (isLast) subtitle.classList.add("is-in");
-      }
-    }
-    setTimeout(shuffle, SETTINGS.nameDelay + i * 40); // tiny offset so letters don't change in sync
-  });
 
   // Fade the showreel in once it starts playing
   const video = $(".hero-video");

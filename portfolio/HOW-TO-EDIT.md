@@ -156,11 +156,11 @@ Open `script.js` for behaviour settings in **SETTINGS** at the top:
 
 | Animation | Where to tweak it |
 |---|---|
-| Banner name: all letters shuffle through coloured characters and editing symbols, then lock in left to right | symbols + colours: `EDIT_SYMBOLS` / `EDIT_COLORS` in `script.js`; timing: `nameDelay`, `nameShuffleTime`, `nameLetterGap`, `nameFlickerSpeed` in SETTINGS |
+| Banner name slides up and the letter spacing tightens | `style.css` → 4. BANNER (`--name-delay`, `--letter-stagger` in SETTINGS) |
 | Headings slide up word by word | add `data-split` to any heading in `index.html` |
 | Anything fades up on scroll | add `data-reveal` to it in `index.html` |
 | About paragraph lights up line by line as you scroll | `script.js` → 9. ABOUT TEXT |
-| Tools glide one step at a time (slow → faster → slow, then rest); click = Dock-style pop + glow; borders with rotating colours | `script.js` → 9b. TOOLS CAROUSEL (`toolsMoveTime`, `toolsPauseTime` in SETTINGS); border speed: `--ring-speed` in `style.css` |
+| Tools glide one step at a time (slow → faster → slow, then rest); click = Dock-style pop + glow; thin borders with a slow shimmer | `script.js` → 9b. TOOLS CAROUSEL (`toolsMoveTime`, `toolsPauseTime` in SETTINGS); shimmer speed: `--ring-speed` in `style.css` |
 | Gradient text slowly slides its colours | `--grad-speed` in `style.css` SETTINGS |
 | Contact links glow in their brand colour | `style.css` → 8. CONTACT (`--brand` on each link) |
 | Footer letters climb in, a soft warping light sweeps across and follows the mouse | `style.css` → 9. FOOTER, `script.js` → 12. FOOTER (`footerWobble` in SETTINGS, 0 = round) |
