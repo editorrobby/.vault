@@ -9,6 +9,7 @@
      4. Banner
      5. Work (board + cards + filters)
      6. About
+     6b. Tools I use
      7. Services
      8. Contact
      9. Footer
@@ -301,11 +302,6 @@ header {
 .nav-links a.is-current {
   color: var(--accent-2);
   text-shadow: 0 0 0.5em var(--glow-blue), 0 0 1.4em var(--glow-blue);
-}
-
-/* Over the banner the text is white, so the current link glows white-blue */
-.nav:not(.is-on-page):not(.is-scrolling) .nav-links a.is-current {
-  color: #fff;
 }
 
 
@@ -680,6 +676,72 @@ header {
 
 .about-text .ch.is-front {
   color: var(--accent);
+}
+
+
+/* ==============================================================
+   6b. TOOLS I USE
+   ============================================================== */
+.tools {
+  padding: 14vh var(--side-space) 0;
+  text-align: center;
+}
+
+.tools-title {
+  margin-top: 1.4vh;
+  font-size: clamp(20px, 1.8vw, 30px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.tools-list {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 3vh 2%;
+  max-width: 72%;
+  margin: 5vh auto 0;
+}
+
+.tool {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6vh;
+}
+
+/* Icons pop in one after another (delays set in script.js) */
+.tool[data-reveal] {
+  transform: translateY(5vh) scale(0.7);
+}
+
+.tool[data-reveal].is-visible {
+  transform: none;
+}
+
+.tool-icon {
+  width: clamp(48px, 4.4vw, 76px);
+  aspect-ratio: 1;
+  border-radius: 22%;
+  transition: transform 0.5s var(--ease), filter var(--hover-time);
+}
+
+.tool-name {
+  font-size: clamp(12px, 0.92vw, 15px);
+  font-weight: 500;
+  color: var(--muted);
+  transition: color var(--hover-time);
+}
+
+/* Hover: icon lifts, tilts and glows in the app's own colour */
+.tool:hover .tool-icon {
+  transform: translateY(-12%) rotate(-6deg) scale(1.06);
+  filter:
+    drop-shadow(0 0 0.6em color-mix(in srgb, var(--brand) 70%, transparent))
+    drop-shadow(0 0 1.6em color-mix(in srgb, var(--brand) 40%, transparent));
+}
+
+.tool:hover .tool-name {
+  color: var(--text);
 }
 
 
@@ -1260,6 +1322,30 @@ header {
   .services-list {
     grid-template-columns: 1fr;
     max-width: 100%;
+  }
+
+  .tools {
+    padding: 10vh 6% 0;
+  }
+
+  .tools-list {
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 100%;
+    gap: 3.4vh 4%;
+  }
+
+  /* Footer name: bottom part is cut off and fades out (like on laptop) */
+  :root {
+    --footer-name-visible: 0.64em;
+  }
+
+  .footer {
+    padding-bottom: 0;
+  }
+
+  .footer-name-wrap {
+    -webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 20%, transparent 100%);
   }
 
   .service {

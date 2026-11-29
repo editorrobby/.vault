@@ -157,34 +157,28 @@ function setupNavbar() {
     // White text over the banner, normal text over the page
     nav.classList.toggle("is-on-page", scrollY > hero.offsetHeight - nav.offsetHeight);
 
-    // At the very bottom of the page, underline the last link (Contact)
-    const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
-    if (atBottom) links.forEach((link, i) => link.classList.toggle("is-current", i === links.length - 1));
+    updateCurrentLink();
+  }
+
+  // The link of the section you're looking at glows.
+  // A section counts as "current" once its top passes 60% down the screen.
+  const sections = links.map((link) => $(link.getAttribute("href")));
+
+  function updateCurrentLink() {
+    const line = scrollY + innerHeight * 0.6;
+    let current = -1;
+    sections.forEach((section, i) => {
+      if (section && section.getBoundingClientRect().top + scrollY <= line) current = i;
+    });
+    // At the very bottom of the page, the last link (Contact) glows
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) current = links.length - 1;
+    links.forEach((link, i) => link.classList.toggle("is-current", i === current));
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", updateCurrentLink);
   nav.classList.toggle("is-on-page", scrollY > hero.offsetHeight - nav.offsetHeight);
-
-  // Underline the link of the section you're currently looking at
-  const watcher = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (!entry.isIntersecting) return;
-      if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) return; // bottom: Contact stays underlined
-      links.forEach((link) => {
-        link.classList.toggle("is-current", link.getAttribute("href") === "#" + entry.target.id);
-      });
-    });
-  }, { rootMargin: "-45% 0px -50% 0px" });
-
-  links.forEach((link) => {
-    const section = $(link.getAttribute("href"));
-    if (section) watcher.observe(section);
-  });
-
-  // No link is underlined while you're on the banner
-  new IntersectionObserver(([entry]) => {
-    if (entry.isIntersecting) links.forEach((link) => link.classList.remove("is-current"));
-  }, { rootMargin: "-45% 0px -50% 0px" }).observe(hero);
+  updateCurrentLink();
 }
 
 
@@ -491,8 +485,9 @@ function setupMagneticLinks() {
 function setupReveal() {
   // Cards in the same row come in one after another
   $$(".card").forEach((card, i) => card.style.setProperty("--delay", `${(i % 3) * SETTINGS.cardStagger}s`));
-  // So do the services
+  // So do the services and the tool icons
   $$(".service").forEach((service, i) => service.style.setProperty("--delay", `${0.15 + i * 0.15}s`));
+  $$(".tool").forEach((tool, i) => tool.style.setProperty("--delay", `${0.1 + i * 0.08}s`));
 
   const items = [
     ...$$("[data-reveal]"),

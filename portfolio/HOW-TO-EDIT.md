@@ -123,6 +123,7 @@ The brand colours are in `style.css` → section **7. CONTACT** → "Brand colou
 | Name in the footer | `index.html` → `<span class="footer-name">`. It resizes itself to touch both screen edges. |
 | About text | `index.html` → About section |
 | Services | `index.html` → Services section (copy a `<div class="service">` block to add one) |
+| Tools I use | `index.html` → Tools section. Copy a `<div class="tool">` block, put the icon (SVG or PNG) in `assets/icons/`, and set `--brand` to the colour it glows on hover |
 | Browser tab title | `index.html` → `<title>` at the top |
 
 ---
