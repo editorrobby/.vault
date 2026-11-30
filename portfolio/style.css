@@ -817,8 +817,9 @@ header {
   margin-top: 0;
   padding: 10vh 0 11vh;  /* room for the icon to pop up without being cut off */
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 6%, rgba(0, 0, 0, 0.12) 18%, rgba(0, 0, 0, 0.5) 30%, #000 42%, #000 58%, rgba(0, 0, 0, 0.5) 70%, rgba(0, 0, 0, 0.12) 82%, transparent 94%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, transparent 6%, rgba(0, 0, 0, 0.12) 18%, rgba(0, 0, 0, 0.5) 30%, #000 42%, #000 58%, rgba(0, 0, 0, 0.5) 70%, rgba(0, 0, 0, 0.12) 82%, transparent 94%, transparent 100%);
+  /* ✏️ edge fade on PC: icons are fully bright only in the middle */
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 18%, rgba(0, 0, 0, 0.1) 27%, rgba(0, 0, 0, 0.45) 37%, #000 46%, #000 54%, rgba(0, 0, 0, 0.45) 63%, rgba(0, 0, 0, 0.1) 73%, transparent 82%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, transparent 18%, rgba(0, 0, 0, 0.1) 27%, rgba(0, 0, 0, 0.45) 37%, #000 46%, #000 54%, rgba(0, 0, 0, 0.45) 63%, rgba(0, 0, 0, 0.1) 73%, transparent 82%, transparent 100%);
 }
 
 /* Drag or swipe sideways; up/down still scrolls the page */
@@ -1626,8 +1627,9 @@ header {
 
   .tools-stage {
     padding: 7vh 0 8vh;
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.1) 10%, rgba(0, 0, 0, 0.45) 24%, #000 38%, #000 62%, rgba(0, 0, 0, 0.45) 76%, rgba(0, 0, 0, 0.1) 90%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.1) 10%, rgba(0, 0, 0, 0.45) 24%, #000 38%, #000 62%, rgba(0, 0, 0, 0.45) 76%, rgba(0, 0, 0, 0.1) 90%, transparent 100%);
+    /* ✏️ edge fade on phones */
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 12%, rgba(0, 0, 0, 0.12) 22%, rgba(0, 0, 0, 0.5) 33%, #000 44%, #000 56%, rgba(0, 0, 0, 0.5) 67%, rgba(0, 0, 0, 0.12) 78%, transparent 88%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, transparent 12%, rgba(0, 0, 0, 0.12) 22%, rgba(0, 0, 0, 0.5) 33%, #000 44%, #000 56%, rgba(0, 0, 0, 0.5) 67%, rgba(0, 0, 0, 0.12) 78%, transparent 88%, transparent 100%);
   }
 
   .beat-grid,
