@@ -27,7 +27,9 @@
 
   /* ---------- Active nav link ---------- */
   var navLinks = $$('[data-nav]');
+  function atBottom() { return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4; }
   var navIO = new IntersectionObserver(function (entries) {
+    if (atBottom()) return;
     entries.forEach(function (e) {
       if (e.isIntersecting) {
         navLinks.forEach(function (a) { a.classList.toggle('is-active', a.dataset.nav === e.target.id); });
@@ -222,10 +224,23 @@
     }, 1000);
   }
 
-  /* ---------- Footer: golden name rises with scroll + writes itself in ---------- */
+  /* ---------- Footer: golden name fitted edge-to-edge, rises with scroll ---------- */
   var footerName = $('.footer-name');
   var footerWrap = $('.footer-name-wrap');
   var ticking = false;
+
+  function fitFooter() {
+    footerWrap.style.setProperty('--fs', '100px');
+    var w = footerName.getBoundingClientRect().width;
+    if (!w) return;
+    var fs = 100 * footerWrap.clientWidth / w;
+    footerWrap.style.setProperty('--fs', fs.toFixed(2) + 'px');
+    updateFooter();
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFooter);
+  window.addEventListener('resize', fitFooter);
+  window.addEventListener('load', fitFooter);
+  fitFooter();
 
   function updateFooter() {
     ticking = false;
@@ -235,7 +250,10 @@
     var p = (vh - r.top) / r.height;
     p = Math.max(0, Math.min(1, p));
     footerName.style.setProperty('--p', reduceMotion ? 1 : p.toFixed(3));
-    if (p > 0.25) footerName.classList.add('write');
+    // at the very bottom, Contact is the active section
+    if (atBottom()) {
+      navLinks.forEach(function (a) { a.classList.toggle('is-active', a.dataset.nav === 'contact'); });
+    }
   }
   window.addEventListener('scroll', function () {
     if (!ticking) { ticking = true; requestAnimationFrame(updateFooter); }
