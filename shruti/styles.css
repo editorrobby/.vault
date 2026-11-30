@@ -8,9 +8,8 @@
   --pink: #FF0061;
   --gold: #FFD070;
   --grad: linear-gradient(90deg, #E78AFF 0%, #FF0061 50%, #E78AFF 100%);
-  --neon: #A6FF2E;
-  --blue: #2F7BFF;
-  --yellow: #FFE234;
+  --lime: #D4F35B;
+  --red: #FF3B2F;
 
   --font: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
 
@@ -36,8 +35,8 @@
   --eyebrow: #E78AFF;
   --shadow: 0 20px 60px rgba(0, 0, 0, .45);
   --sticker-shadow: drop-shadow(0 10px 16px rgba(0, 0, 0, .45));
-  --gold-1: #9a6a1e; --gold-2: #d39b35; --gold-3: #FFD070; --gold-4: #fff3cf; --gold-5: #e1a63f;
-  --gold-glow: rgba(255, 208, 112, .18);
+  --metal-1: #6f7783; --metal-2: #aab3bf; --metal-3: #dfe5ec; --metal-4: #ffffff; --metal-5: #b9c8da;
+  --metal-glow: rgba(210, 225, 245, .14);
   color-scheme: dark;
 }
 
@@ -57,8 +56,8 @@
   --eyebrow: #B84BDB;
   --shadow: 0 20px 60px rgba(60, 20, 70, .18);
   --sticker-shadow: drop-shadow(0 8px 12px rgba(60, 20, 70, .22));
-  --gold-1: #7a4c0c; --gold-2: #a8711a; --gold-3: #e3a83a; --gold-4: #ffe7a6; --gold-5: #c78a24;
-  --gold-glow: rgba(200, 140, 40, .18);
+  --metal-1: #353b44; --metal-2: #5f6772; --metal-3: #8f98a4; --metal-4: #d3d9e0; --metal-5: #6c7a8e;
+  --metal-glow: rgba(90, 105, 125, .12);
   color-scheme: light;
 }
 
@@ -200,6 +199,16 @@ a { color: inherit; }
 }
 /* every gradient drifts softly */
 @keyframes gradShift { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+.banner-video {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 1s var(--ease);
+}
+.banner.has-video { height: auto; aspect-ratio: 16 / 9; max-height: 92vh; }
+.banner.has-video .banner-video { opacity: 1; }
+.banner.no-video .banner-video { display: none; }
 .banner-fade {
   position: absolute; inset: 0;
   background: linear-gradient(180deg, rgba(0,0,0,0) 55%, var(--bg-hero) 100%);
@@ -508,7 +517,7 @@ a { color: inherit; }
   border: 6px solid #fff;
   background:
     radial-gradient(circle, transparent 0 16%, rgba(255,255,255,.35) 17% 18%, transparent 19%),
-    conic-gradient(from 0deg, #8FB8FF, #BDEBFF, #FFD070, #FFE234, #8FB8FF, #BDEBFF, #FFD070, #C9FF7A, #8FB8FF);
+    conic-gradient(from 0deg, #F7A1D5, #FFE45C, #D4F35B, #BFE9FF, #C9B6FF, #F7A1D5, #FFE45C, #D4F35B, #F7A1D5);
   animation: spin 4s linear infinite;
 }
 .cd::before {
@@ -530,7 +539,7 @@ a { color: inherit; }
   border-radius: 8px;
   background: #1a1020;
   border: 4px solid #fff;
-  color: var(--gold);
+  color: #D4F35B;
   font-size: 11px;
   font-weight: 800;
   letter-spacing: .04em;
@@ -551,8 +560,8 @@ a { color: inherit; }
   font-weight: 800;
   white-space: nowrap;
 }
-.rec-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--neon); box-shadow: 0 0 10px var(--neon); animation: recBlink 1.2s steps(1) infinite; }
-.rec-time { font-variant-numeric: tabular-nums; color: var(--gold); font-weight: 700; }
+.rec-dot { width: 10px; height: 10px; border-radius: 50%; background: #FF3B2F; box-shadow: 0 0 10px #FF3B2F; animation: recBlink 1.2s steps(1) infinite; }
+.rec-time { font-variant-numeric: tabular-nums; color: #D4F35B; font-weight: 700; }
 @keyframes recBlink { 50% { opacity: .15; } }
 
 /* -- heart: colour cycle + beat -- */
@@ -561,9 +570,9 @@ a { color: inherit; }
 .s-heart .h1 { animation: hueA 3s linear infinite; }
 .s-heart .h2 { animation: hueB 3s linear infinite; }
 .s-heart .h3 { animation: hueC 3s linear infinite; }
-@keyframes hueA { 0%, 100% { fill: #4C8DFF; } 33% { fill: #FFE234; } 66% { fill: #FFD070; } }
-@keyframes hueB { 0%, 100% { fill: #FFE234; } 33% { fill: #FFD070; } 66% { fill: #4C8DFF; } }
-@keyframes hueC { 0%, 100% { fill: #FFD070; } 33% { fill: #4C8DFF; } 66% { fill: #A6FF2E; } }
+@keyframes hueA { 0%, 100% { fill: #FF3B2F; } 50% { fill: #FF5A3C; } }
+@keyframes hueB { 0%, 100% { fill: #FFE45C; } 50% { fill: #FFEE8A; } }
+@keyframes hueC { 0%, 100% { fill: #F7A1D5; } 50% { fill: #F46BC6; } }
 
 /* -- sparkles -- */
 .s-sparkle .tw { transform-box: fill-box; transform-origin: center; animation: twinkle 2.4s ease-in-out infinite; }
@@ -592,7 +601,7 @@ a { color: inherit; }
 }
 .badge::before {
   content: ""; position: absolute; inset: -20%; z-index: -1;
-  background: conic-gradient(from 90deg, #FFD070, #FFE9B5, #8FB8FF, #FFF3A0, #FFD070);
+  background: conic-gradient(from 90deg, #F7A1D5, #FFE45C, #E9FAA8, #D4F35B, #F7A1D5);
   animation: spin 9s linear infinite reverse;
 }
 .badge-ring { position: absolute; inset: 0; animation: spin 12s linear infinite; }
@@ -601,7 +610,7 @@ a { color: inherit; }
   width: 40%; height: 40%;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  background: linear-gradient(90deg, #2F7BFF, #6FA2FF, #2F7BFF);
+  background: linear-gradient(90deg, #FF3B2F, #F46BC6, #FF3B2F);
   background-size: 200% 100%;
   border: 4px solid #fff;
   animation: pulse 1.6s ease-in-out infinite, gradShift 3s ease-in-out infinite alternate;
@@ -619,7 +628,7 @@ a { color: inherit; }
   display: inline-flex; align-items: center; gap: 6px;
   padding: 9px 16px;
   border-radius: 12px;
-  background: linear-gradient(100deg, #FFD070, #FFE9B5, #FFD070);
+  background: linear-gradient(100deg, #D4F35B, #ECFF9E, #D4F35B);
   background-size: 200% 100%;
   border: 5px solid #fff;
   color: #2a0b2f;
@@ -630,7 +639,7 @@ a { color: inherit; }
   white-space: nowrap;
   animation: wiggle 3s ease-in-out infinite, gradShift 3s ease-in-out infinite alternate;
 }
-.tag i { font-style: normal; color: var(--blue); display: inline-block; animation: spin 3s linear infinite; }
+.tag i { font-style: normal; color: #FF3B2F; display: inline-block; animation: spin 3s linear infinite; }
 @keyframes wiggle { 0%, 100% { transform: rotate(0); } 10% { transform: rotate(-5deg); } 20% { transform: rotate(4deg); } 30% { transform: rotate(0); } }
 
 /* =========================================================
@@ -721,7 +730,7 @@ a.c-link:hover { transform: translateY(-2px); }
 }
 
 /* =========================================================
-   FOOTER — golden cursive "Shruti"
+   FOOTER — silver "SHRUTI", edge to edge
    ========================================================= */
 .footer { position: relative; overflow: hidden; padding: 26px 0 0; }
 .footer-row {
@@ -732,7 +741,7 @@ a.c-link:hover { transform: translateY(-2px); }
   font-size: 11px; color: var(--faint);
 }
 .to-top { text-decoration: none; transition: color .25s; }
-.to-top:hover { color: var(--gold); }
+.to-top:hover { color: var(--text); }
 
 .footer-name-wrap {
   --fs: 26vw;                                     /* fitted to screen width by JS */
@@ -759,24 +768,25 @@ a.c-link:hover { transform: translateY(-2px); }
   white-space: nowrap;
   transform: translate(-50%, calc((1 - var(--p)) * 45%));
 
-  /* metallic gold — the bright band sweeps across like the reference */
+  /* chrome silver — a bright band of light sweeps across, with a fine grain (like the reference) */
   background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>"),
     linear-gradient(100deg,
-      var(--gold-1) 0%, var(--gold-2) 14%, var(--gold-3) 26%, var(--gold-4) 33%,
-      var(--gold-3) 40%, var(--gold-5) 52%, var(--gold-2) 62%, var(--gold-4) 72%,
-      var(--gold-3) 80%, var(--gold-1) 100%),
-    linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 45%, rgba(0,0,0,.25));
-  background-size: 260% 100%, 100% 100%;
-  background-blend-mode: soft-light, normal;
+      var(--metal-1) 0%, var(--metal-2) 12%, var(--metal-3) 24%, var(--metal-4) 31%,
+      var(--metal-5) 38%, var(--metal-2) 50%, var(--metal-3) 62%, var(--metal-4) 70%,
+      var(--metal-3) 78%, var(--metal-1) 100%),
+    linear-gradient(180deg, rgba(255,255,255,.4), rgba(255,255,255,0) 40%, rgba(0,0,0,.18));
+  background-size: 160px 160px, 260% 100%, 100% 100%;
+  background-blend-mode: overlay, soft-light, normal;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   -webkit-text-fill-color: transparent;
-  animation: goldSweep 7s linear infinite;
+  animation: metalSweep 7s linear infinite;
 }
-@keyframes goldSweep {
-  from { background-position: 130% 0, 0 0; }
-  to   { background-position: -130% 0, 0 0; }
+@keyframes metalSweep {
+  from { background-position: 0 0, 130% 0, 0 0; }
+  to   { background-position: 0 0, -130% 0, 0 0; }
 }
 
 /* =========================================================

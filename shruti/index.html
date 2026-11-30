@@ -33,17 +33,17 @@
         <feComposite in2="grow" operator="in" result="outline"/>
         <feMerge><feMergeNode in="outline"/><feMergeNode in="SourceGraphic"/></feMerge>
       </filter>
-      <!-- sticker accents (replace the old pinks): neon green #A6FF2E · electric blue #2F7BFF · yellow #FFE234 -->
+      <!-- sticker palette: lime #D4F35B · hot pink #F46BC6 · red #FF3B2F · yellow #FFE45C · soft pink #F7A1D5 -->
       <linearGradient id="g-brand" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#2F7BFF"/><stop offset="1" stop-color="#A6FF2E"/>
+        <stop offset="0" stop-color="#FF3B2F"/><stop offset="1" stop-color="#F46BC6"/>
         <animateTransform attributeName="gradientTransform" type="rotate" values="0 .5 .5;360 .5 .5" dur="8s" repeatCount="indefinite"/>
       </linearGradient>
       <linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#FFF0C4"/><stop offset=".45" stop-color="#FFD070"/><stop offset="1" stop-color="#D99A2B"/>
+        <stop offset="0" stop-color="#F1FFB8"/><stop offset=".45" stop-color="#D4F35B"/><stop offset="1" stop-color="#A8CC2C"/>
         <animateTransform attributeName="gradientTransform" type="rotate" values="-20 .5 .5;20 .5 .5;-20 .5 .5" dur="5s" repeatCount="indefinite"/>
       </linearGradient>
       <radialGradient id="g-face" cx=".38" cy=".32" r=".75">
-        <stop offset="0" stop-color="#BFD6FF"/><stop offset=".5" stop-color="#4C8DFF"/><stop offset="1" stop-color="#1F55D6"/>
+        <stop offset="0" stop-color="#FFC6EE"/><stop offset=".5" stop-color="#F46BC6"/><stop offset="1" stop-color="#D2409E"/>
         <animate attributeName="cx" values=".3;.55;.3" dur="6s" repeatCount="indefinite"/>
         <animate attributeName="cy" values=".28;.4;.28" dur="6s" repeatCount="indefinite"/>
       </radialGradient>
@@ -67,8 +67,13 @@
 
   <!-- ===== BANNER IMAGE (first thing on the site) ===== -->
   <header class="banner" id="top">
-    <!-- Replace assets/images/banner.jpg with your own banner (wide image, ~2400×900) -->
+    <!-- Banner image: replace assets/images/banner.jpg (wide, ~2400×900).
+         Showreel: drop your video at assets/showreel/showreel.mp4 and it plays here
+         (muted, looping). Until that file exists, the image shows. -->
     <img src="assets/images/banner.jpg" alt="" class="banner-img">
+    <video class="banner-video" muted loop autoplay playsinline preload="auto" aria-hidden="true">
+      <source src="assets/showreel/showreel.mp4" type="video/mp4">
+    </video>
     <div class="banner-fade"></div>
   </header>
 
@@ -164,8 +169,8 @@
           <div class="sticker-float"><div class="sticker-body">
             <svg viewBox="0 0 200 200">
               <g filter="url(#diecut)">
-                <path d="M58 78 Q36 52 44 28 Q64 44 84 60 Z" fill="#FFE234"/>
-                <path d="M142 78 Q164 52 156 28 Q136 44 116 60 Z" fill="#FFE234"/>
+                <path d="M58 78 Q36 52 44 28 Q64 44 84 60 Z" fill="#F2559F"/>
+                <path d="M142 78 Q164 52 156 28 Q136 44 116 60 Z" fill="#F2559F"/>
                 <circle cx="100" cy="100" r="56" fill="url(#g-face)"/>
                 <path d="M68 82 L90 90" stroke="#2a0b2f" stroke-width="6" stroke-linecap="round"/>
                 <path d="M132 82 L110 90" stroke="#2a0b2f" stroke-width="6" stroke-linecap="round"/>
@@ -176,8 +181,8 @@
                     values="M76 122 Q100 138 126 120;M74 120 Q100 156 128 120;M74 120 Q100 156 128 120;M76 122 Q100 138 126 120"
                     keyTimes="0;.25;.7;1"/>
                 </path>
-                <rect x="40" y="150" width="120" height="34" rx="11" fill="#A6FF2E"/>
-                <text x="100" y="174" text-anchor="middle" class="stk-text" font-size="19" fill="#14210a">CUT SQUAD</text>
+                <rect x="40" y="150" width="120" height="34" rx="11" fill="#FF3B2F"/>
+                <text x="100" y="174" text-anchor="middle" class="stk-text" font-size="19" fill="#fff">CUT SQUAD</text>
               </g>
             </svg>
           </div></div>
@@ -204,7 +209,7 @@
                   <path d="M78 42 H122 Q122 84 104 100 Q122 116 122 158 H78 Q78 116 96 100 Q78 84 78 42 Z" fill="rgba(255,255,255,.85)" stroke="#2a0b2f" stroke-width="3"/>
                   <path d="M84 60 H116 Q112 82 100 94 Q88 82 84 60 Z" fill="url(#g-brand)"/>
                   <path d="M82 155 Q100 120 118 155 Z" fill="url(#g-brand)"/>
-                  <line class="sand" x1="100" y1="96" x2="100" y2="146" stroke="#2F7BFF" stroke-width="3" stroke-dasharray="4 6"/>
+                  <line class="sand" x1="100" y1="96" x2="100" y2="146" stroke="#FF3B2F" stroke-width="3" stroke-dasharray="4 6"/>
                 </g>
               </g>
             </svg>
@@ -225,7 +230,7 @@
                     <circle cx="100" cy="100" r="11" fill="#1a0b1f"/>
                     <circle cx="93" cy="93" r="5" fill="#fff"/>
                   </g>
-                  <path class="lid" d="M36 40 H164 V100 Q100 148 36 100 Z" fill="#2F7BFF"/>
+                  <path class="lid" d="M36 40 H164 V100 Q100 148 36 100 Z" fill="#D4F35B"/>
                 </g>
               </g>
             </svg>
@@ -298,16 +303,16 @@
                 <rect x="34" y="82" width="132" height="92" rx="10" fill="#1a1020"/>
                 <g clip-path="url(#clap-bar)">
                   <rect x="34" y="82" width="132" height="20" fill="#fff"/>
-                  <path d="M44 82h18l-10 20H34zM80 82h18l-10 20H70zM116 82h18l-10 20h-18zM152 82h18l-10 20h-18z" fill="#2F7BFF"/>
+                  <path d="M44 82h18l-10 20H34zM80 82h18l-10 20H70zM116 82h18l-10 20h-18zM152 82h18l-10 20h-18z" fill="#FF3B2F"/>
                 </g>
-                <text x="48" y="128" class="stk-text" font-size="13" fill="#8FB8FF">SCENE</text>
-                <text x="118" y="128" class="stk-text" font-size="13" fill="#8FB8FF">TAKE</text>
-                <text x="48" y="158" class="stk-text" font-size="24" fill="#FFD070">01</text>
-                <text x="118" y="158" class="stk-text" font-size="24" fill="#FFD070">07</text>
+                <text x="48" y="128" class="stk-text" font-size="13" fill="#F46BC6">SCENE</text>
+                <text x="118" y="128" class="stk-text" font-size="13" fill="#F46BC6">TAKE</text>
+                <text x="48" y="158" class="stk-text" font-size="24" fill="#D4F35B">01</text>
+                <text x="118" y="158" class="stk-text" font-size="24" fill="#D4F35B">07</text>
                 <g class="clap-arm">
                   <g clip-path="url(#clap-top)">
                     <rect x="34" y="58" width="132" height="22" fill="#fff"/>
-                    <path d="M34 58h14l12 22H46zM70 58h18l12 22H82zM106 58h18l12 22h-18zM142 58h18l12 22h-18z" fill="#FFE234"/>
+                    <path d="M34 58h14l12 22H46zM70 58h18l12 22H82zM106 58h18l12 22h-18zM142 58h18l12 22h-18z" fill="#F7A1D5"/>
                   </g>
                 </g>
               </g>

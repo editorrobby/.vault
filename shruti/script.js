@@ -17,6 +17,20 @@
   /* ---------- Year ---------- */
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 
+  /* ---------- Banner showreel (falls back to the image if the file is missing) ---------- */
+  var banner = $('.banner');
+  var reel = $('.banner-video');
+  if (reel) {
+    var noReel = function () { banner.classList.add('no-video'); };
+    var src = $('source', reel);
+    if (src) src.addEventListener('error', noReel);
+    reel.addEventListener('error', noReel);
+    reel.addEventListener('loadeddata', function () {
+      banner.classList.add('has-video');
+      var p = reel.play(); if (p && p.catch) p.catch(function () {});
+    });
+  }
+
   /* ---------- Reveal on scroll ---------- */
   var revealIO = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
