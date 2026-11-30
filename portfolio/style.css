@@ -84,7 +84,7 @@
   --ease-heavy: cubic-bezier(0.7, 0, 0.12, 1);  /* slow start, heavy landing (footer) */
 
   /* ---- Footer name ---- */
-  --footer-name-visible: 0.88em; /* height of the footer name area (0.88em = full letters + room to lift) */
+  --footer-name-visible: 0.64em; /* how much of the footer name shows before it's cut off (0.88em = full letters) */
   --footer-name-weight: 400;     /* 300 = thin, 400 = regular, 600 = bold */
 }
 
@@ -251,8 +251,8 @@ header {
 .nav {
   position: fixed;
   top: 2.4vh;
-  left: 20%;            /* ✏️ navbar length: left + width should add up to 100 - left */
-  width: 60%;
+  left: 3%;             /* ✏️ navbar length: width = 100% - 2 × left */
+  width: 94%;
   z-index: 50;
   display: flex;
   align-items: center;
@@ -532,6 +532,8 @@ header {
 .card-thumb img {
   width: 100%;
   height: auto;
+  max-height: 70vh;      /* tall reel thumbnails are trimmed so they fit on screen */
+  object-fit: cover;
   transition: transform 0.8s var(--ease);
 }
 
@@ -715,27 +717,6 @@ header {
   from { opacity: 0; transform: scaleY(0.4); }
 }
 
-.beat-text {
-  padding: 7vh var(--side-space) 0;
-  max-width: 60rem;
-}
-
-.beat-title {
-  margin-top: 1.6vh;
-  font-size: clamp(28px, 3.4vw, 54px);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-}
-
-.beat-lede {
-  margin-top: 2vh;
-  max-width: 46ch;
-  font-size: clamp(14px, 1.1vw, 18px);
-  line-height: 1.6;
-  color: var(--muted);
-}
-
 
 /* ==============================================================
    6. ABOUT
@@ -792,11 +773,11 @@ header {
 
 /* The window the icons move through; edges fade out */
 .tools-stage {
-  margin-top: 3vh;
-  padding: 5vh 0 8vh;
+  margin-top: 0;
+  padding: 10vh 0 11vh;  /* room for the icon to pop up without being cut off */
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.15) 12%, rgba(0, 0, 0, 0.6) 24%, #000 36%, #000 64%, rgba(0, 0, 0, 0.6) 76%, rgba(0, 0, 0, 0.15) 88%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.15) 12%, rgba(0, 0, 0, 0.6) 24%, #000 36%, #000 64%, rgba(0, 0, 0, 0.6) 76%, rgba(0, 0, 0, 0.15) 88%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 6%, rgba(0, 0, 0, 0.12) 18%, rgba(0, 0, 0, 0.5) 30%, #000 42%, #000 58%, rgba(0, 0, 0, 0.5) 70%, rgba(0, 0, 0, 0.12) 82%, transparent 94%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, transparent 6%, rgba(0, 0, 0, 0.12) 18%, rgba(0, 0, 0, 0.5) 30%, #000 42%, #000 58%, rgba(0, 0, 0, 0.5) 70%, rgba(0, 0, 0, 0.12) 82%, transparent 94%, transparent 100%);
 }
 
 /* Drag or swipe sideways; up/down still scrolls the page */
@@ -912,7 +893,7 @@ header {
 
 @keyframes dock-pop {
   0%   { transform: none; }
-  28%  { transform: translateY(-16%) scale(1.3); }
+  28%  { transform: translateY(-12%) scale(1.22); }
   55%  { transform: translateY(-3%) scale(0.95); }
   75%  { transform: translateY(-7%) scale(1.06); }
   100% { transform: none; }
@@ -1099,7 +1080,7 @@ header {
    9. FOOTER
    ============================================================== */
 .footer {
-  padding: 9vh 0 3vh;
+  padding: 9vh 0 0;
   overflow: hidden;
 }
 
@@ -1128,8 +1109,8 @@ header {
   position: relative;
   overflow: hidden;
   cursor: default;
-  -webkit-mask-image: linear-gradient(to bottom, #000 35%, rgba(0, 0, 0, 0.35) 100%);
-  mask-image: linear-gradient(to bottom, #000 35%, rgba(0, 0, 0, 0.35) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 20%, transparent 100%);
 }
 
 .footer-name {
@@ -1238,8 +1219,12 @@ header {
 
 /* Vertical videos (reels) get a narrower popup */
 .popup-box.is-vertical {
-  width: 42.5vh; /* 9:16 video at 68vh tall + padding */
+  width: 38vh; /* 9:16 video at 60vh tall + padding */
   padding: 2vh;
+}
+
+.popup-box.is-vertical .popup-video {
+  max-height: 60vh;
 }
 
 .popup-head {
@@ -1599,8 +1584,9 @@ header {
   }
 
   .tools-stage {
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.35) 14%, #000 30%, #000 70%, rgba(0, 0, 0, 0.35) 86%, transparent 100%);
-    mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.35) 14%, #000 30%, #000 70%, rgba(0, 0, 0, 0.35) 86%, transparent 100%);
+    padding: 7vh 0 8vh;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.1) 10%, rgba(0, 0, 0, 0.45) 24%, #000 38%, #000 62%, rgba(0, 0, 0, 0.45) 76%, rgba(0, 0, 0, 0.1) 90%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.1) 10%, rgba(0, 0, 0, 0.45) 24%, #000 38%, #000 62%, rgba(0, 0, 0, 0.45) 76%, rgba(0, 0, 0, 0.1) 90%, transparent 100%);
   }
 
   .beat-grid,
@@ -1614,20 +1600,6 @@ header {
 
   .beat-cell {
     border-radius: 1.2vw;
-  }
-
-  /* Footer name: bottom part is cut off and fades out (like on laptop) */
-  :root {
-    --footer-name-visible: 0.64em;
-  }
-
-  .footer {
-    padding-bottom: 0;
-  }
-
-  .footer-name-wrap {
-    -webkit-mask-image: linear-gradient(to bottom, #000 20%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 20%, transparent 100%);
   }
 
   .service {

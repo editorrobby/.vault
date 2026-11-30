@@ -522,9 +522,9 @@ function setupAboutLines() {
       return;
     }
     const box = paragraph.getBoundingClientRect();
-    const start = innerHeight * 0.85;   // starts when the paragraph's top reaches 85% down the screen
-    const end = innerHeight * 0.45;     // finishes when its bottom reaches 45% down the screen
-    const progress = Math.min(Math.max((start - box.top) / (box.height + start - end), 0), 1);
+    const start = innerHeight * 0.85;                    // starts when the paragraph's top reaches 85% down the screen
+    const end = innerHeight * 0.58 - box.height / 2;     // fully lit by the time the paragraph reaches the middle of the screen
+    const progress = Math.min(Math.max((start - box.top) / Math.max(start - end, 1), 0), 1);
     const lit = progress * lines.length;
 
     lines.forEach((line, i) => {
