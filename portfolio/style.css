@@ -1315,6 +1315,34 @@ header {
   background: #000;
 }
 
+/* YouTube player area: 16:9, or 9:16 for shorts / reels */
+.popup-youtube {
+  display: none;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 68vh;
+  border-radius: 0.4vw;
+  overflow: hidden;
+  background: #000;
+}
+
+.popup-youtube iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.popup-box.is-youtube .popup-youtube { display: block; }
+.popup-box.is-youtube .popup-video   { display: none; }
+
+.popup-box.is-vertical .popup-youtube {
+  aspect-ratio: 9 / 16;
+  max-height: 60vh;
+}
+
 .popup-error {
   display: none;
   padding: 18% 6%;
@@ -1325,7 +1353,8 @@ header {
   font-size: clamp(12px, 0.95vw, 15px);
 }
 
-.popup-box.has-error .popup-video { display: none; }
+.popup-box.has-error .popup-video,
+.popup-box.has-error .popup-youtube { display: none; }
 .popup-box.has-error .popup-error { display: block; }
 
 .popup-info {

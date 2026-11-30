@@ -409,16 +409,85 @@ function setupBeatGrid() {
 
 /* ==============================================================
    8. VIDEO POPUP
-   Click a card → popup opens and the video plays with sound.
+   Click a card → popup opens and its YouTube video (data-youtube) or
+   video file (data-video) plays with sound.
    It closes with ✕, a click outside, the Esc key, or when the
    video ends.
    ============================================================== */
+/* Finds the 11-character YouTube video ID in any kind of YouTube link:
+   youtube.com/watch?v=…, youtu.be/…, youtube.com/shorts/…, /embed/…, /live/… */
+function youTubeId(link) {
+  if (!link) return null;
+  const match = link.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/);
+  if (match) return match[1];
+  return /^[\w-]{11}$/.test(link.trim()) ? link.trim() : null; // just the ID on its own
+}
+
+/* Loads YouTube's player code once (in the background, when the page opens),
+   so a click can start the video straight away */
+let youTubeReady = null;
+function loadYouTube() {
+  if (window.YT && window.YT.Player) return Promise.resolve();
+  if (!youTubeReady) {
+    youTubeReady = new Promise((resolve) => {
+      const previous = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => { if (previous) previous(); resolve(); };
+      const script = document.createElement("script");
+      script.src = "https://www.youtube.com/iframe_api";
+      script.async = true;
+      document.head.appendChild(script);
+    });
+  }
+  return youTubeReady;
+}
+
 function setupPopup() {
   const popup = $("#popup");
   const box = $(".popup-box", popup);
   const video = $("#popupVideo");
+  const youTubeBox = $("#popupYouTube");
+  const errorText = $("#popupError");
 
   let openCard = null;
+  let player = null;       // the YouTube player while one is open
+
+  loadYouTube();           // get YouTube ready in the background
+
+  function showError(message) {
+    errorText.textContent = message;
+    box.classList.add("has-error");
+  }
+
+  // Plays a YouTube video in the popup, with sound, and closes when it ends
+  function playYouTube(id) {
+    box.classList.add("is-youtube");
+    youTubeBox.innerHTML = '<div id="popupYouTubePlayer"></div>';
+
+    const start = () => {
+      if (!popup.classList.contains("is-open")) return;
+      player = new YT.Player("popupYouTubePlayer", {
+        videoId: id,
+        playerVars: { autoplay: 1, rel: 0, playsinline: 1, modestbranding: 1 },
+        events: {
+          onReady: (event) => { event.target.unMute(); event.target.playVideo(); },
+          onStateChange: (event) => {
+            if (event.data === YT.PlayerState.ENDED && SETTINGS.closePopupWhenVideoEnds) close();
+          }
+        }
+      });
+    };
+
+    if (window.YT && window.YT.Player) {
+      start();
+    } else {
+      // YouTube's player code couldn't load (e.g. blocked): use a simple embed instead
+      const fallback = setTimeout(() => {
+        if (player || !popup.classList.contains("is-open")) return;
+        youTubeBox.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+      }, 2500);
+      loadYouTube().then(() => { clearTimeout(fallback); start(); });
+    }
+  }
 
   function open(card) {
     // The clicked card's title turns blue while its video is open
@@ -433,18 +502,29 @@ function setupPopup() {
     $("#popupClient").textContent = card.dataset.client || "";
     $("#popupYear").textContent = card.dataset.year || "";
 
-    box.classList.remove("has-error", "is-vertical");
-    video.src = card.dataset.video;
+    box.classList.remove("has-error", "is-vertical", "is-youtube");
 
     popup.classList.add("is-open");
     popup.setAttribute("aria-hidden", "false");
     document.body.classList.add("no-scroll");
     if (smoothScroll) smoothScroll.stop();
 
-    // Start playing with sound (allowed because the visitor clicked)
-    video.muted = false;
-    const playing = video.play();
-    if (playing) playing.catch(() => {});
+    const link = card.dataset.youtube;
+    if (link !== undefined) {
+      // ---- YouTube video
+      const id = youTubeId(link);
+      // Shorts and reels get the tall, narrow popup
+      const tall = /\/shorts\//.test(link) || card.dataset.vertical === "true" || card.dataset.category === "reels";
+      box.classList.toggle("is-vertical", tall);
+      if (id) playYouTube(id);
+      else showError("Add this video's YouTube link in index.html (data-youtube on the card).");
+    } else {
+      // ---- Video file from the assets folder
+      video.src = card.dataset.video;
+      video.muted = false;
+      const playing = video.play(); // with sound (allowed because the visitor clicked)
+      if (playing) playing.catch(() => {});
+    }
 
     $("#popupClose").focus({ preventScroll: true });
   }
@@ -457,26 +537,31 @@ function setupPopup() {
     document.body.classList.remove("no-scroll");
     if (smoothScroll) smoothScroll.start();
     video.pause();
-    // Clear the video after the fade-out so it stops loading
+    if (player) { try { player.destroy(); } catch (e) {} player = null; }
+
+    // Clear everything after the fade-out so nothing keeps playing or loading
     setTimeout(() => {
       if (!popup.classList.contains("is-open")) {
+        youTubeBox.innerHTML = "";
         video.removeAttribute("src");
         video.load();
       }
     }, 450);
   }
 
-  // Tall video (reel)? Make the popup narrower
+  // Video files: tall video (reel)? Make the popup narrower
   video.addEventListener("loadedmetadata", () => {
     box.classList.toggle("is-vertical", video.videoHeight > video.videoWidth);
   });
 
-  // Wrong path or missing file → show a friendly message instead
+  // Video files: wrong path or missing file → friendly message
   video.addEventListener("error", () => {
-    if (popup.classList.contains("is-open") && video.getAttribute("src")) box.classList.add("has-error");
+    if (popup.classList.contains("is-open") && video.getAttribute("src")) {
+      showError("Can't find this video. Check the data-video path on the card.");
+    }
   });
 
-  // Close when the video ends
+  // Video files: close when the video ends
   video.addEventListener("ended", () => {
     if (SETTINGS.closePopupWhenVideoEnds) close();
   });

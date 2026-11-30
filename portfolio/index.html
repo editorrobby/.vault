@@ -92,17 +92,21 @@
         <!-- ✏️ ─────────────── HOW TO ADD A VIDEO ───────────────
              Copy one whole <article> ... </article> block and change:
                data-category → long-form, reels or saas (for the filters)
-               data-video    → path to your video file
+               data-youtube  → the video's YouTube link (just copy it from
+                               YouTube: watch?v=…, youtu.be/… or shorts/… all work)
                data-info     → text shown under the video in the popup
                data-client / data-year → small details in the popup (optional)
-               img src       → your custom thumbnail
+               img src       → your custom thumbnail (in assets/thumbnails/)
                card-duration → the length shown on the thumbnail
-               card-title / card-tag → the title and category label
+               card-title / card-tag → the title and category
+             Shorts / reels open in a tall popup automatically.
+             (You can still use a video file instead: replace data-youtube
+              with data-video="assets/videos/your-file.mp4".)
              Cards appear on the board in the order you write them.
-             ────────────────────────────────────────────────── -->
+             ─────────────────────────────────────────────────── -->
 
         <article class="card" data-category="long-form"
-                 data-video="assets/videos/sample-landscape.mp4"
+                 data-youtube="PASTE YOUR YOUTUBE LINK HERE"
                  data-info="A YouTube documentary edit. Pacing, sound design and colour so viewers stay till the end."
                  data-client="Client name" data-year="2026">
           <div class="card-thumb">
@@ -117,7 +121,7 @@
         </article>
 
         <article class="card" data-category="reels"
-                 data-video="assets/videos/sample-vertical.mp4"
+                 data-youtube="PASTE YOUR YOUTUBE SHORTS LINK HERE"
                  data-info="A 30-second teaser built for Instagram Reels. Quick cuts and punchy sound."
                  data-client="Client name" data-year="2026">
           <div class="card-thumb">
@@ -132,7 +136,7 @@
         </article>
 
         <article class="card" data-category="saas"
-                 data-video="assets/videos/sample-landscape.mp4"
+                 data-youtube="PASTE YOUR YOUTUBE LINK HERE"
                  data-info="A launch explainer for a SaaS dashboard: screen recordings, motion graphics and voice-over."
                  data-client="Client name" data-year="2026">
           <div class="card-thumb">
@@ -147,7 +151,7 @@
         </article>
 
         <article class="card" data-category="reels"
-                 data-video="assets/videos/sample-vertical.mp4"
+                 data-youtube="PASTE YOUR YOUTUBE SHORTS LINK HERE"
                  data-info="A travel reel cut to the beat."
                  data-client="Personal" data-year="2026">
           <div class="card-thumb">
@@ -162,7 +166,7 @@
         </article>
 
         <article class="card" data-category="long-form"
-                 data-video="assets/videos/sample-landscape.mp4"
+                 data-youtube="PASTE YOUR YOUTUBE LINK HERE"
                  data-info="A video essay with motion-graphic chapters and archival footage."
                  data-client="Client name" data-year="2025">
           <div class="card-thumb">
@@ -177,7 +181,7 @@
         </article>
 
         <article class="card" data-category="saas"
-                 data-video="assets/videos/sample-landscape.mp4"
+                 data-youtube="PASTE YOUR YOUTUBE LINK HERE"
                  data-info="An onboarding walkthrough with clean UI animations."
                  data-client="Client name" data-year="2025">
           <div class="card-thumb">
@@ -192,7 +196,7 @@
         </article>
 
         <article class="card" data-category="long-form"
-                 data-video="assets/videos/sample-landscape.mp4"
+                 data-youtube="PASTE YOUR YOUTUBE LINK HERE"
                  data-info="Podcast highlights cut into a tight, watchable episode."
                  data-client="Client name" data-year="2025">
           <div class="card-thumb">
@@ -207,7 +211,7 @@
         </article>
 
         <article class="card" data-category="reels"
-                 data-video="assets/videos/sample-vertical.mp4"
+                 data-youtube="PASTE YOUR YOUTUBE SHORTS LINK HERE"
                  data-info="A high-energy promo reel for a gym brand."
                  data-client="Client name" data-year="2025">
           <div class="card-thumb">
@@ -222,7 +226,7 @@
         </article>
 
         <article class="card" data-category="saas"
-                 data-video="assets/videos/sample-landscape.mp4"
+                 data-youtube="PASTE YOUR YOUTUBE LINK HERE"
                  data-info="A short motion promo for a new feature."
                  data-client="Client name" data-year="2025">
           <div class="card-thumb">
@@ -414,8 +418,11 @@
         <button class="popup-close" id="popupClose" aria-label="Close video">✕</button>
       </div>
 
+      <!-- YouTube videos play here -->
+      <div class="popup-youtube" id="popupYouTube"></div>
+      <!-- Video files (data-video) play here -->
       <video class="popup-video" id="popupVideo" controls playsinline></video>
-      <p class="popup-error" id="popupError">Can't find this video. Check the data-video path on the card.</p>
+      <p class="popup-error" id="popupError"></p>
 
       <div class="popup-info">
         <p id="popupInfo"></p>

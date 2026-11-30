@@ -39,22 +39,24 @@ Until the files exist, the site shows a plain dark banner and an "R" circle.
 
 ---
 
-## 2. Add a work video (with your own thumbnail)
+## 2. Add a work video (YouTube link + your own thumbnail)
 
-### Step 1: export the video
-- **Format:** MP4 with the **H.264** codec (plays in every browser).
-  In Premiere: *Export → Format: H.264 → Preset: Match Source – High bitrate*.
-- **Size:** 1080p is plenty. Keep each file **under 100 MB**, because GitHub won't
-  accept bigger files. For long videos, lower the bitrate (≈ 5–8 Mbps) or run the
-  file through [HandBrake](https://handbrake.fr) with the "Fast 1080p30" preset.
-- **Name:** lowercase, no spaces, e.g. `gym-reel.mp4`, `youtube-essay.mp4`.
-- Put it in `assets/videos/`.
+Your videos play from **YouTube** inside the site's popup, but the board shows
+**your own thumbnail**, not YouTube's.
+
+### Step 1: upload the video to YouTube
+- Upload it as normal. It can be **Public** or **Unlisted** (unlisted = only people
+  with the link can find it, but it still plays on your site).
+- Don't set it to Private: private videos won't play on the site.
+- In YouTube Studio → the video → *Show more*, make sure **Allow embedding** is ticked.
+- Copy the video's link: click **Share** → **Copy**. Any of these work:
+  `https://www.youtube.com/watch?v=…`, `https://youtu.be/…`, `https://www.youtube.com/shorts/…`
 
 ### Step 2: make the thumbnail
-- Same **shape** as the video: 1280×720 for 16:9, 1080×1920 for reels, 1200×900 for 4:3.
+- Same **shape** as the video: 1280×720 for 16:9, 1080×1920 for reels / Shorts, 1200×900 for 4:3.
   The board shows each thumbnail at its real shape, which is what gives it the
   Pinterest look.
-- Save as **JPG**, under ~300 KB. Use the same name as the video, e.g. `gym-reel.jpg`.
+- Save as **JPG**, under ~300 KB, lowercase name with no spaces, e.g. `gym-reel.jpg`.
 - Put it in `assets/thumbnails/`.
 
 ### Step 3: add the card in `index.html`
@@ -62,32 +64,38 @@ Find the **Work** section, copy one whole `<article class="card"> … </article>
 block, paste it where you want it on the board, and change the marked parts:
 
 ```html
-<article class="card" data-category="reels"                 ← long-form, reels or saas
-         data-video="assets/videos/gym-reel.mp4"            ← your video file
-         data-info="A high-energy promo for a gym brand."   ← text under the video in the popup
-         data-client="FitClub" data-year="2026">            ← small details in the popup
+<article class="card" data-category="reels"                       ← long-form, reels or saas
+         data-youtube="https://www.youtube.com/shorts/AbCdEfGhIjK" ← paste the YouTube link
+         data-info="A high-energy promo for a gym brand."         ← text under the video in the popup
+         data-client="FitClub" data-year="2026">                  ← small details in the popup
   <div class="card-thumb">
     <img src="assets/thumbnails/gym-reel.jpg" alt="Gym brand reel" loading="lazy">  ← your thumbnail
-    <span class="card-duration">0:18</span>                 ← length shown on the thumbnail
+    <span class="card-duration">0:18</span>                       ← length shown on the thumbnail
     <span class="card-play">Play</span>
   </div>
   <div class="card-meta">
-    <h3 class="card-title">Gym brand reel</h3>              ← title (also used in the popup)
-    <span class="card-tag">Reel</span>                      ← label under the thumbnail
+    <h3 class="card-title">Gym brand reel</h3>                    ← title (also used in the popup)
+    <span class="card-tag">Reel</span>                            ← category (shown in the popup)
   </div>
 </article>
 ```
 
-That's it. The popup reads everything from the card: it plays with sound when
-clicked and closes itself when the video ends. Tall videos automatically get a
-narrower popup.
+That's it. Clicking the card opens the popup and the YouTube video starts with
+sound; when it ends, the popup closes by itself. Shorts and anything in the
+**reels** category open in a tall popup.
 
 > **Delete the samples:** once your own videos are in, remove the sample cards
-> and delete `assets/videos/sample-*.mp4` and `assets/thumbnails/sample-*.svg`.
+> and delete `assets/thumbnails/sample-*.svg`.
 
-**Video won't play?** The popup says "Can't find this video". Check the
-`data-video` path: spelling, capital letters and the `.mp4` ending must match the
-file exactly.
+**Popup says "Add this video's YouTube link"?** The card still has the placeholder,
+or the link is mistyped. Paste the full link from YouTube's **Share** button.
+
+**Video shows an error inside the YouTube player?** The video is Private, or
+embedding is turned off for it in YouTube Studio.
+
+**Want a video file instead of YouTube for one card?** Put the .mp4 in
+`assets/videos/` (under 25 MB if uploading on the GitHub website) and replace
+`data-youtube="…"` with `data-video="assets/videos/your-file.mp4"`.
 
 ---
 
