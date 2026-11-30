@@ -38,6 +38,17 @@ const SETTINGS = {
   rainCount: 40                  // stickers in the rain
 };
 
+/* ==============================================================
+   CONTACT — fill these in and every link on the page uses them.
+   Leave one empty and that link waits (Twitter shows "soon").
+   ============================================================== */
+const CONTACT = {
+  email: "",       // e.g. "shruti@gmail.com"      → opens a new Gmail message to this address
+  instagram: "",   // username only, e.g. "shruti.edits" → instagram.com/shruti.edits
+  discord: "",     // full invite or profile link, e.g. "https://discord.gg/abc123"
+  twitter: ""      // username only, e.g. "shrutiedits"  → x.com/shrutiedits
+};
+
 const $ = (s, p = document) => p.querySelector(s);
 const $$ = (s, p = document) => [...p.querySelectorAll(s)];
 const canHover = window.matchMedia("(hover: hover)").matches;
@@ -51,17 +62,21 @@ function afterFonts(fn) {
   window.addEventListener("load", fn);
 }
 
-function onScrollFrame(fn) {
-  let ticking = false;
-  const run = () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => { fn(); ticking = false; });
-  };
-  window.addEventListener("scroll", run, { passive: true });
-  window.addEventListener("resize", run);
-  fn();
+/* Page position ignoring transforms (so parallax never feeds back into itself) */
+function absTop(el) { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; }
+
+/* Every scroll effect runs in ONE place, in the same frame the smooth
+   scroll moves the page (no one-frame lag = no jitter). */
+const scrollFns = [];
+let scrollTicking = false;
+function runScrollFns() { for (let i = 0; i < scrollFns.length; i++) scrollFns[i](); }
+function onScrollFrame(fn) { scrollFns.push(fn); fn(); }
+function requestScrollFrame() {
+  if (scrollTicking) return;
+  scrollTicking = true;
+  requestAnimationFrame(() => { scrollTicking = false; runScrollFns(); });
 }
+window.addEventListener("resize", requestScrollFrame);
 
 /* ==============================================================
    1. THEME SWITCH — the new theme spreads out in a circle
@@ -95,30 +110,45 @@ function setupThemeSwitch() {
    ============================================================== */
 let smoothScroll = null;
 
+/* target: 0, a page position in px, or an element (lands 10% below the top) */
 function scrollToTarget(target, opts = {}) {
-  const offset = target === 0 ? 0 : -innerHeight * 0.1;
+  const isNum = typeof target === "number";
+  const offset = isNum ? 0 : -innerHeight * 0.1;
+  const o = Object.assign({ offset, duration: 1.4 }, opts);
   if (smoothScroll) {
-    smoothScroll.scrollTo(target, Object.assign({ offset, duration: 1.4 }, opts));
+    smoothScroll.scrollTo(isNum ? target : absTop(target), o);
   } else {
-    const top = target === 0 ? 0 : target.getBoundingClientRect().top + scrollY + offset;
-    window.scrollTo({ top, behavior: "smooth" });
+    window.scrollTo({ top: (isNum ? target : absTop(target)) + o.offset, behavior: "smooth" });
   }
 }
 
 function setupSmoothScroll() {
   if (window.Lenis && SETTINGS.smoothness < 1) {
     smoothScroll = new Lenis({ lerp: SETTINGS.smoothness, wheelMultiplier: 0.9, smoothWheel: true });
+    smoothScroll.on("scroll", runScrollFns);          // effects move in the same frame as the page
     const frame = (time) => { smoothScroll.raf(time); requestAnimationFrame(frame); };
     requestAnimationFrame(frame);
   }
+  // native scrolling (phones, or no Lenis): one update per frame
+  window.addEventListener("scroll", () => { if (!smoothScroll || !smoothScroll.isScrolling) requestScrollFrame(); }, { passive: true });
+
   $$('a[href^="#"]').forEach((link) => {
     if (link.id === "toTop") return; // has its own rewind
+    const id = link.getAttribute("href");
+    if (id.length < 2) return;
     link.addEventListener("click", (event) => {
-      const id = link.getAttribute("href");
-      const target = id === "#top" ? 0 : $(id);
-      if (target === null) return;
       event.preventDefault();
-      scrollToTarget(target);
+      if (id === "#top") { scrollToTarget(0); return; }
+      if (id === "#about") {
+        // About: put the About text right in the middle of the screen
+        const text = $(".about-text");
+        const h = text.offsetHeight;
+        const top = absTop(text) - Math.max(innerHeight * 0.1, (innerHeight - h) / 2);
+        scrollToTarget(Math.max(0, top), { offset: 0 });
+        return;
+      }
+      const target = $(id);
+      if (target) scrollToTarget(target);
     });
   });
 }
@@ -134,6 +164,14 @@ function setupNavbar() {
   const sections = links.map((l) => $(l.getAttribute("href")));
   let stopTimer;
   let current = -2;
+  // measured once (and on resize), not every frame
+  let tops = [], heroH = 0, navH = 0;
+  function measure() {
+    tops = sections.map((s) => (s ? absTop(s) : Infinity));
+    heroH = hero.offsetHeight;
+    navH = nav.offsetHeight;
+  }
+  measure();
 
   function placePill() {
     const link = links[current];
@@ -147,8 +185,8 @@ function setupNavbar() {
     // A section is "current" once its top passes 60% down the screen
     const line = scrollY + innerHeight * 0.6;
     let now = -1;
-    sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top + scrollY <= line) now = i; });
-    if (now === -1 && scrollY > hero.offsetHeight * 0.2) now = 0;
+    tops.forEach((t, i) => { if (t <= line) now = i; });
+    if (now === -1 && scrollY > heroH * 0.2) now = 0;
     if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) now = links.length - 1;
     if (now === current) return;
     current = now;
@@ -166,15 +204,13 @@ function setupNavbar() {
       clearTimeout(stopTimer);
       stopTimer = setTimeout(() => nav.classList.remove("is-scrolling"), SETTINGS.scrollStopDelay);
     }
-    nav.classList.toggle("is-on-page", scrollY > hero.offsetHeight - nav.offsetHeight);
+    nav.classList.toggle("is-on-page", scrollY > heroH - navH);
     updateCurrent();
   }
 
-  window.addEventListener("scroll", onScroll, { passive: true });
-  window.addEventListener("resize", () => { updateCurrent(); placePill(); });
-  afterFonts(placePill);
-  nav.classList.toggle("is-on-page", scrollY > hero.offsetHeight - nav.offsetHeight);
-  updateCurrent();
+  onScrollFrame(onScroll);
+  window.addEventListener("resize", () => { measure(); updateCurrent(); placePill(); });
+  afterFonts(() => { measure(); placePill(); });
 }
 
 /* ==============================================================
@@ -210,8 +246,9 @@ function setupBanner() {
   const boxes = $$(".letter-box", name);
   const middle = (boxes.length - 1) / 2;
 
+  let h = hero.offsetHeight;
+  window.addEventListener("resize", () => { h = hero.offsetHeight; });
   onScrollFrame(() => {
-    const h = hero.offsetHeight;
     if (scrollY > h) return;
     const p = Math.min(scrollY / h, 1);
     [img, video].forEach((el) => {
@@ -485,16 +522,22 @@ function setupAboutLines() {
     });
     paragraph.innerHTML = groups.map((g) => `<span class="line" aria-hidden="true">${g.join(" ")}</span>`).join("");
     lines = $$(".line", paragraph);
-    update();
+    states = lines.map(() => -1);
+    measure();
   }
+  // position measured once (and on resize), so scrolling never forces a re-measure
+  let paraTop = 0, paraH = 0, states = [];
+  function measure() { paraTop = absTop(paragraph); paraH = paragraph.offsetHeight; update(); }
   function update() {
-    const box = paragraph.getBoundingClientRect();
+    const top = paraTop - scrollY;
     const start = innerHeight * 0.85;
-    const end = innerHeight * 0.58 - box.height / 2;
-    const progress = Math.min(Math.max((start - box.top) / Math.max(start - end, 1), 0), 1);
+    const end = innerHeight * 0.58 - paraH / 2;
+    const progress = Math.min(Math.max((start - top) / Math.max(start - end, 1), 0), 1);
     const lit = progress * lines.length;
     lines.forEach((line, i) => {
-      const a = Math.min(Math.max(lit - i, 0), 1);
+      const a = Math.round(Math.min(Math.max(lit - i, 0), 1) * 100) / 100;
+      if (a === states[i]) return;              // nothing changed: don't touch the page
+      states[i] = a;
       line.style.opacity = String(0.16 + 0.84 * a);
       line.style.transform = `translateY(${(1 - a) * 0.25}em)`;
       line.classList.toggle("is-front", a > 0 && a < 1);
@@ -503,7 +546,7 @@ function setupAboutLines() {
   build();
   afterFonts(build);
   let t;
-  window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { if (paragraph.clientWidth !== builtWidth) build(); }, 200); });
+  window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { if (paragraph.clientWidth !== builtWidth) build(); else measure(); }, 200); });
   onScrollFrame(update);
 }
 
@@ -576,7 +619,16 @@ function setupToolsCarousel() {
   const originals = $$(".tool", track);
   const count = originals.length;
 
-  const pitch = () => originals[0].offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0);
+  // sizes measured once (and on resize) — the frame loop only does maths, never measures
+  let pitchV = 1, toolW = 1, stageW = 1, onScreen = false;
+  const pitch = () => pitchV;
+  function measure() {
+    toolW = originals[0].offsetWidth;
+    pitchV = toolW + (parseFloat(getComputedStyle(track).columnGap) || 0);
+    stageW = stage.clientWidth;
+  }
+  measure();
+  new IntersectionObserver((entries) => { onScreen = entries[0].isIntersecting; }).observe(stage);
   function fill() {
     const setsNeeded = Math.ceil(stage.clientWidth / (pitch() * count)) + 3;
     const setsNow = $$(".tool", track).length / count;
@@ -590,7 +642,7 @@ function setupToolsCarousel() {
     }
   }
   fill();
-  window.addEventListener("resize", fill);
+  window.addEventListener("resize", () => { measure(); fill(); });
 
   const tools = () => $$(".tool", track);
   const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -669,11 +721,11 @@ function setupToolsCarousel() {
     if (tool) tool.classList.remove("is-popping");
   });
 
+  let lastSizes = [], lastCenter = null;
   function frame(now) {
     const dt = Math.min(now - last, 100);
     last = now;
-    const box = stage.getBoundingClientRect();
-    if (box.bottom > 0 && box.top < innerHeight) {
+    if (onScreen) {
       if (drag) {
         // follows the pointer
       } else if (snap) {
@@ -689,24 +741,21 @@ function setupToolsCarousel() {
         pos = base + (elapsed > rest ? easeInOut((elapsed - rest) / move) : 0);
       }
       wrap();
-      const step = pitch();
-      track.style.transform = `translateX(${box.width / 2 - (pos * step + originals[0].offsetWidth / 2)}px)`;
+      track.style.transform = `translate3d(${(stageW / 2 - (pos * pitchV + toolW / 2)).toFixed(2)}px, 0, 0)`;
 
-      const middle = box.left + box.width / 2;
-      const reach = box.width * 0.2;
-      let closest = null, best = Infinity;
+      // icons are evenly spaced, so the distance from the middle is just (i - pos) × pitch
+      const reach = stageW * 0.2;
       const all = tools();
-      const sizes = all.map((tool) => {
-        const r = tool.getBoundingClientRect();
-        const d = Math.abs(r.left + r.width / 2 - middle);
-        if (d < best) { best = d; closest = tool; }
-        return (1 + 0.2 * Math.max(0, 1 - d / reach)).toFixed(3);
-      });
       all.forEach((tool, i) => {
-        tool.style.setProperty("--s", sizes[i]);
-        if (tool !== closest && tool.classList.contains("is-center")) tool.classList.remove("is-center");
+        const s = (1 + 0.2 * Math.max(0, 1 - Math.abs(i - pos) * pitchV / reach)).toFixed(3);
+        if (s !== lastSizes[i]) { lastSizes[i] = s; tool.style.setProperty("--s", s); }
       });
-      if (closest && !closest.classList.contains("is-center")) closest.classList.add("is-center");
+      const center = all[Math.round(pos)];
+      if (center !== lastCenter) {
+        if (lastCenter) lastCenter.classList.remove("is-center");
+        if (center) center.classList.add("is-center");
+        lastCenter = center;
+      }
     }
     requestAnimationFrame(frame);
   }
@@ -727,6 +776,30 @@ function setupMagneticLinks() {
       l.style.setProperty("--pull-y", `${(e.clientY - (b.top + b.height / 2)) * SETTINGS.magneticPull}px`);
     });
     l.addEventListener("mouseleave", () => { l.style.setProperty("--pull-x", "0px"); l.style.setProperty("--pull-y", "0px"); });
+  });
+}
+
+/* Builds each contact link from CONTACT (top of this file) */
+function setupContactLinks() {
+  const clean = (v) => String(v || "").trim().replace(/^@/, "");
+  const urls = {
+    email: (v) => `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(v)}`,
+    instagram: (v) => (/^https?:/.test(v) ? v : `https://www.instagram.com/${encodeURIComponent(v)}/`),
+    discord: (v) => (/^https?:/.test(v) ? v : `https://discord.com/users/${encodeURIComponent(v)}`),
+    twitter: (v) => (/^https?:/.test(v) ? v : `https://x.com/${encodeURIComponent(v)}`)
+  };
+  $$("[data-contact]").forEach((link) => {
+    const key = link.dataset.contact;
+    const value = clean(CONTACT[key]);
+    const soon = $("em", link);
+    if (value) {
+      link.href = urls[key](value);
+      link.classList.remove("is-waiting");
+      if (soon) soon.remove();
+    } else {
+      link.removeAttribute("href");
+      link.classList.add("is-waiting");
+    }
   });
 }
 
@@ -779,9 +852,16 @@ function splitFooterName() {
     footerWrap.appendChild(el);
     return { el, inner: el.firstElementChild, cfg };
   });
-  const layers = [footerName, ...footerLights.map((l) => l.inner)];
+  // the gliding shine (its own layer, so the big silver letters never repaint)
+  footerShine = document.createElement("div");
+  footerShine.className = "footer-shine";
+  footerShine.setAttribute("aria-hidden", "true");
+  footerShine.innerHTML = `<span class="footer-name">${lettersHTML(text)}</span>`;
+  footerWrap.appendChild(footerShine);
+  const layers = [footerName, ...footerLights.map((l) => l.inner), footerShine.firstElementChild];
   footerLetters = [...text].map((_, i) => layers.map((layer) => $$(".footer-glyph", layer)[i]));
 }
+let footerShine = null;
 
 function fitFooterName() {
   const style = getComputedStyle(footerName);
@@ -807,6 +887,11 @@ function measureFooter() {
   footerLights.forEach(({ el, cfg }) => { el.style.width = `${lightSize * cfg.w}px`; el.style.height = `${lightSize * cfg.h}px`; });
   // silver: one gradient across the whole word, so each letter knows where it sits
   footerWrap.style.setProperty("--ww", `${footerWrap.clientWidth}px`);
+  if (footerShine) {
+    footerShine.style.setProperty("--bw", `${Math.round(footerWrap.clientWidth * 0.3)}px`);
+    footerShine.style.setProperty("--nx", `${footerNamePos.x}px`);
+    footerShine.style.setProperty("--ny", `${footerNamePos.y}px`);
+  }
   $$(".footer-letter", footerName).forEach((letter) => {
     $(".footer-glyph", letter).style.setProperty("--gx", `${letter.offsetLeft}px`);
   });
@@ -959,11 +1044,15 @@ function setupDepth() {
   }
   function update() {
     const view = scrollY + innerHeight / 2;
-    items.forEach(({ el, depth, mid }) => {
-      const p = Math.max(-1.6, Math.min(1.6, (mid - view) / innerHeight));
+    items.forEach((it) => {
+      const p = Math.max(-1.6, Math.min(1.6, (it.mid - view) / innerHeight));
       if (Math.abs(p) > 1.55) return; // far off screen: leave it
-      el.style.setProperty("--py", `${(p * depth * SETTINGS.depthShift).toFixed(1)}px`);
-      el.style.setProperty("--pz", `${(-Math.abs(p) * depth * SETTINGS.depthPush).toFixed(1)}px`);
+      const py = (p * it.depth * SETTINGS.depthShift).toFixed(1);
+      const pz = (-Math.abs(p) * it.depth * SETTINGS.depthPush).toFixed(1);
+      if (py === it.py && pz === it.pz) return; // unchanged: don't touch the page
+      it.py = py; it.pz = pz;
+      it.el.style.setProperty("--py", `${py}px`);
+      it.el.style.setProperty("--pz", `${pz}px`);
     });
   }
   measure();
@@ -971,6 +1060,29 @@ function setupDepth() {
   window.addEventListener("resize", measure);
   $$(".filter").forEach((b) => b.addEventListener("click", () => setTimeout(measure, 450)));
   onScrollFrame(update);
+}
+
+/* ==============================================================
+   17. PAUSE WHAT YOU CAN'T SEE
+   Sections that are off screen pause their looping animations
+   (gradients, stickers, footer shine), so scrolling stays smooth.
+   ============================================================== */
+function setupOffscreenPause() {
+  const defs = $(".svg-defs");
+  const stickerSvgs = $$(".about svg");
+  const visible = new Set();
+  const sections = [$(".hero"), $(".work"), $(".about"), $(".tools"), $(".services"), $(".contact"), $(".footer")].filter(Boolean);
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      e.target.classList.toggle("is-off", !e.isIntersecting);
+      if (e.isIntersecting) visible.add(e.target); else visible.delete(e.target);
+    });
+    const aboutOn = visible.has($(".about"));
+    const svgOn = aboutOn || visible.has($(".contact"));
+    if (defs && defs.pauseAnimations) svgOn ? defs.unpauseAnimations() : defs.pauseAnimations();
+    stickerSvgs.forEach((s) => { if (s.pauseAnimations) aboutOn ? s.unpauseAnimations() : s.pauseAnimations(); });
+  }, { rootMargin: "200px 0px" });
+  sections.forEach((s) => io.observe(s));
 }
 
 /* ==============================================================
@@ -988,8 +1100,10 @@ setupPopup();
 setupAboutLines();
 setupStickers();
 setupToolsCarousel();
+setupContactLinks();
 setupMagneticLinks();
 setupFooter();
 setupReveal();
 setupRewind();
 setupDepth();
+setupOffscreenPause();

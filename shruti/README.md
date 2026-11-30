@@ -10,7 +10,7 @@ Open `index.html` in a browser. No build step.
 | Logo video (round navbar logo) | `assets/logo/logo.mp4` (square, 2–5 s, under ~1 MB) — the "S" shows until then |
 | Videos | each `<button class="card">` in `index.html` (see below) |
 | Bio | the About paragraph in `index.html` |
-| Contact links | replace `mailto:hello@example.com` and the `#` links |
+| Contact links | fill in `CONTACT` at the top of `script.js` (email, Instagram username, Discord link, Twitter/X username). Empty ones stay inactive; Twitter shows "soon" until filled |
 | Tools | `<button class="tool">` blocks; icons live in `assets/icons/`, `--brand` is the glow colour |
 
 ### A video card
