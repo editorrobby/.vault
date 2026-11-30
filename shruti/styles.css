@@ -708,17 +708,30 @@ a { color: inherit; }
   display: inline-flex; align-items: center; gap: 8px;
   font-size: 15px; font-weight: 600;
   text-decoration: none;
-  transition: transform .3s var(--ease), opacity .3s;
+  transition: transform .3s var(--ease), filter .3s var(--ease);
 }
-a.c-link:hover { transform: translateY(-2px); }
-.c-link svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
-.c-link svg .fill { fill: currentColor; stroke: none; }
-.c-email { color: var(--pink); }
-.c-insta { color: var(--orchid); }
-.c-insta span { background-size: 200% 100%; animation: gradShift 5s ease-in-out infinite alternate; background-image: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.c-discord { color: var(--orchid); }
-:root[data-theme="light"] .c-discord, :root[data-theme="light"] .c-insta { color: #B84BDB; }
-.c-x { color: var(--text); }
+a.c-link:hover { transform: translateY(-2px); filter: drop-shadow(0 0 10px var(--glow)); }
+.c-link svg { width: 18px; height: 18px; fill: none; stroke: var(--ico); stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
+.c-link svg .fill { fill: var(--ico); stroke: none; }
+
+/* each link in its real brand colours, gently flowing */
+.c-link span {
+  background-image: var(--brand);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  animation: gradShift 4s ease-in-out infinite alternate;
+}
+.c-email   { --ico: url(#g-mail);    --glow: rgba(251, 188, 5, .45);
+             --brand: linear-gradient(90deg, #EA4335, #FBBC05, #34A853, #4285F4, #EA4335); }
+.c-insta   { --ico: url(#g-insta);   --glow: rgba(214, 41, 118, .5);
+             --brand: linear-gradient(90deg, #FEDA75, #FA7E1E, #D62976, #962FBF, #4F5BD5, #D62976); }
+.c-discord { --ico: url(#g-discord); --glow: rgba(88, 101, 242, .55);
+             --brand: linear-gradient(90deg, #5865F2, #9EA6FF, #404EED, #7983F5, #5865F2); }
+.c-x       { --ico: url(#g-twitter); --glow: rgba(29, 161, 242, .5);
+             --brand: linear-gradient(90deg, #1DA1F2, #7FD1FF, #0A78C2, #1DA1F2); }
 .c-x em {
   font-style: normal;
   font-size: 9px; font-weight: 600;
