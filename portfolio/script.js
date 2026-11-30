@@ -33,6 +33,9 @@ const SETTINGS = {
   cardStagger: 0.1,              // seconds between cards in the same row fading in
   cardTilt: 5,                   // how much thumbnails tilt toward the mouse, in degrees (0 = off)
   beatBpm: 118,                  // speed of the beat grid, in beats per minute
+  beatColumns: 22,               // pads per row on PC (more = smaller pads)
+  beatColumnsPhone: 11,          // pads per row on phones
+  beatPickTime: 3000,            // ms a clicked pad keeps glowing before it goes back to normal
   toolsMoveTime: 1400,           // ms each tool icon takes to glide one step (slow → faster → slow)
   toolsPauseTime: 900,           // ms it rests with an icon in the middle before the next step
   toolsResumeDelay: 3000,        // ms the tools row waits after you touch/drag/click it before moving again
@@ -333,7 +336,7 @@ function setupBeatGrid() {
   let columns = 0;
 
   function build() {
-    const wanted = innerWidth <= 700 ? 8 : 16;
+    const wanted = innerWidth <= 700 ? SETTINGS.beatColumnsPhone : SETTINGS.beatColumns;
     if (wanted === columns) return;
     columns = wanted;
     grid.style.setProperty("--beat-cols", columns);
@@ -351,11 +354,13 @@ function setupBeatGrid() {
   build();
   window.addEventListener("resize", build);
 
-  // Click a pad: it bounces and stays lit + glowing. Click again to switch it off.
+  // Click a pad: it bounces and glows for a few seconds, then goes back to normal
   grid.addEventListener("click", (event) => {
     const cell = event.target.closest(".beat-cell");
     if (!cell) return;
-    cell.classList.toggle("is-picked");
+    cell.classList.add("is-picked");
+    clearTimeout(cell._pickTimer);
+    cell._pickTimer = setTimeout(() => cell.classList.remove("is-picked"), SETTINGS.beatPickTime);
     cell.classList.remove("is-pressed");
     void cell.offsetWidth; // restart the bounce
     cell.classList.add("is-pressed");

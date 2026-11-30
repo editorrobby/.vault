@@ -657,7 +657,7 @@ header {
 
 .beat-cell {
   position: relative;
-  aspect-ratio: 0.85;          /* ✏️ pad shape: lower = taller pads */
+  aspect-ratio: 0.58;          /* ✏️ pad shape: tall rectangles (lower = taller) */
   border-radius: 0.6vw;
   background-color: var(--beat-cell);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--row-color) 12%, transparent);
@@ -705,7 +705,8 @@ header {
   transition-duration: 0.2s;
 }
 
-/* A pad you clicked: lit with its row's gradient and glowing (click again to switch it off) */
+/* A pad you clicked: lit with its row's gradient and glowing for a few
+   seconds (beatPickTime in script.js), then it goes back to normal */
 .beat-cell.is-picked {
   box-shadow:
     0 0 1.4vw color-mix(in srgb, var(--row-color) 75%, transparent),
