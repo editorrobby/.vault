@@ -124,7 +124,7 @@ The brand colours are in `style.css` → section **7. CONTACT** → "Brand colou
 | About text | `index.html` → About section |
 | Services | `index.html` → Services section (copy a `<div class="service">` block to add one) |
 | Tools I use | `index.html` → Tools section. Copy a `<button class="tool">` block, put the icon (SVG or PNG, square) in `assets/icons/`, and set `--brand` to the colour it glows when clicked. The script copies the icons to fill the endless row automatically |
-| Beat grid (after Work) | Words: `index.html` → BEAT GRID section. Rhythm: `BEAT_PATTERN` in `script.js` (1 = pad lights up). Speed: `beatBpm` in SETTINGS |
+| Beat grid (after Work) | Rhythm: `BEAT_PATTERN` in `script.js` (1 = pad lights up). Speed: `beatBpm` in SETTINGS. Pad shape: `aspect-ratio` on `.beat-cell` in `style.css`. Clicking a pad makes it glow |
 | Browser tab title | `index.html` → `<title>` at the top |
 
 ---

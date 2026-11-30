@@ -71,7 +71,7 @@
 
   /* ---- Layout ---- */
   --side-space: 4%;              /* empty space on the left/right of sections */
-  --board-columns: 3;            /* columns in the video board on desktop */
+  --board-columns: 4;            /* columns in the video board on desktop */
   --board-gap: 1.6%;             /* space between board columns */
   --corner: 0.4vw;               /* roundness of thumbnails */
 
@@ -532,8 +532,6 @@ header {
 .card-thumb img {
   width: 100%;
   height: auto;
-  max-height: 70vh;      /* tall reel thumbnails are trimmed so they fit on screen */
-  object-fit: cover;
   transition: transform 0.8s var(--ease);
 }
 
@@ -636,7 +634,7 @@ header {
 .beat-grid {
   display: flex;
   flex-direction: column;
-  gap: 1.2vw;
+  gap: 0.9vw;
 }
 
 .beat-rail {
@@ -648,8 +646,8 @@ header {
 .beat-row {
   display: grid;
   grid-template-columns: repeat(var(--beat-cols, 16), 1fr);
-  gap: 1.3vw;
-  padding: 0 0.65vw;
+  gap: 1.1vw;
+  padding: 0 0.55vw;
 }
 
 /* Each row lights up in its own gradient (top colour → bottom colour) */
@@ -659,11 +657,17 @@ header {
 
 .beat-cell {
   position: relative;
-  aspect-ratio: 0.58;
+  aspect-ratio: 0.85;          /* ✏️ pad shape: lower = taller pads */
   border-radius: 0.6vw;
   background-color: var(--beat-cell);
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--row-color) 12%, transparent);
-  transition: box-shadow 1.8s ease-out, filter 0.4s ease-out;
+  cursor: pointer;
+  transition: box-shadow 1.8s ease-out, filter 0.4s ease-out, transform 0.3s var(--ease);
+}
+
+.beat-cell:hover {
+  filter: brightness(1.35);
+  transition-duration: 1.8s, 0.2s, 0.3s;
 }
 
 /* The lit colour: a gradient layer that fades in and out */
@@ -699,6 +703,42 @@ header {
 .beat-cell.is-ghost::after {
   opacity: 0.5;
   transition-duration: 0.2s;
+}
+
+/* A pad you clicked: lit with its row's gradient and glowing (click again to switch it off) */
+.beat-cell.is-picked {
+  box-shadow:
+    0 0 1.4vw color-mix(in srgb, var(--row-color) 75%, transparent),
+    0 0 3.6vw color-mix(in srgb, var(--row-color) 45%, transparent);
+  animation: pad-glow 2.4s ease-in-out infinite;
+  transition-duration: 0.15s;
+}
+
+.beat-cell.is-picked::after {
+  opacity: 1;
+  transition-duration: 0.15s;
+}
+
+/* Little press bounce when you click a pad */
+.beat-cell.is-pressed {
+  animation: pad-press 0.45s var(--ease);
+}
+
+.beat-cell.is-picked.is-pressed {
+  animation: pad-press 0.45s var(--ease), pad-glow 2.4s ease-in-out 0.45s infinite;
+}
+
+@keyframes pad-press {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(0.88); }
+  70%  { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+/* A picked pad gently breathes */
+@keyframes pad-glow {
+  0%, 100% { filter: brightness(1); }
+  50%      { filter: brightness(1.25); }
 }
 
 /* The column the playhead is on is slightly brighter */

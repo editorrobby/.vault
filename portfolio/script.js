@@ -351,6 +351,17 @@ function setupBeatGrid() {
   build();
   window.addEventListener("resize", build);
 
+  // Click a pad: it bounces and stays lit + glowing. Click again to switch it off.
+  grid.addEventListener("click", (event) => {
+    const cell = event.target.closest(".beat-cell");
+    if (!cell) return;
+    cell.classList.toggle("is-picked");
+    cell.classList.remove("is-pressed");
+    void cell.offsetWidth; // restart the bounce
+    cell.classList.add("is-pressed");
+    setTimeout(() => cell.classList.remove("is-pressed"), 450);
+  });
+
   if (reduceMotion) {
     // Show a still pattern instead of playing it
     rows.forEach((cells, r) => cells.forEach((cell, c) => cell.classList.toggle("is-on", !!BEAT_PATTERN[r][c % 16])));
