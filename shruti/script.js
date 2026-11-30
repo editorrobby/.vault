@@ -1086,10 +1086,30 @@ function setupOffscreenPause() {
 }
 
 /* ==============================================================
+   ALWAYS START AT THE TOP
+   Opening or reloading the site shows the banner, not the place
+   the last visit stopped (browsers and app web views like to restore it).
+   ============================================================== */
+function startAtTop() {
+  const toTop = () => {
+    if (location.hash && location.hash !== "#top") {
+      try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    }
+    if (smoothScroll) smoothScroll.scrollTo(0, { immediate: true, force: true });
+    window.scrollTo(0, 0);
+  };
+  toTop();
+  requestAnimationFrame(toTop);
+  window.addEventListener("load", () => { toTop(); setTimeout(toTop, 60); });
+  window.addEventListener("pageshow", (e) => { if (e.persisted) toTop(); });
+}
+
+/* ==============================================================
    START
    ============================================================== */
 setupThemeSwitch();
 setupSmoothScroll();
+startAtTop();
 setupBanner();
 setupLogo();
 splitWords();

@@ -13,6 +13,8 @@
         var saved = localStorage.getItem('shruti-theme');
         document.documentElement.setAttribute('data-theme', saved || 'dark');
       } catch (e) {}
+      // Always open at the top (don't jump back to where the last visit stopped)
+      try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}
     })();
   </script>
 
