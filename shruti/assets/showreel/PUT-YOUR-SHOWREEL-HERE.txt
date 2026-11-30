@@ -1,0 +1,3 @@
+Put your showreel here as showreel.mp4
+(16:9, e.g. 1920x1080, ideally under ~15 MB).
+It plays muted and looping in the banner. Until it exists, the banner image shows.
