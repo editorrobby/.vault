@@ -1,0 +1,6 @@
+Your videos now play from YouTube (data-youtube on each card in index.html),
+so you usually don't need anything in this folder.
+
+Only if you want a video FILE instead of YouTube for a card:
+- put the .mp4 here (under 25 MB if you upload it on the GitHub website)
+- on that card, use data-video="assets/videos/your-file.mp4" instead of data-youtube
