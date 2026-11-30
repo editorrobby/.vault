@@ -4,15 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Shruti Portfolio</title>
-  <meta name="description" content="Shruti — video editor and motion designer. Selected work, services and contact.">
+  <meta name="description" content="Shruti: video editor and motion designer. Selected work, services and contact.">
 
-  <!-- Set theme before paint (no flash) -->
+  <!-- Theme before paint: the visitor's last choice, otherwise dark -->
   <script>
     (function () {
       try {
         var saved = localStorage.getItem('shruti-theme');
-        var theme = saved || (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-theme', saved || 'dark');
       } catch (e) {}
     })();
   </script>
@@ -24,7 +23,6 @@
 </head>
 <body>
 
-  <!-- Shared SVG defs for stickers (die-cut white border + gradients) -->
   <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
     <defs>
       <filter id="diecut" x="-30%" y="-30%" width="160%" height="160%">
@@ -67,118 +65,160 @@
     </defs>
   </svg>
 
-  <!-- ===== NAV ===== -->
-  <nav class="nav" aria-label="Main">
-    <a href="#top" class="nav-logo" aria-label="Back to top">S</a>
+  <!-- ===== NAVBAR ===== -->
+  <nav class="nav" id="nav" aria-label="Main">
+    <!-- Logo: put your video at assets/logo/logo.mp4 (square, 2–5 s). Click it 5 times quickly for a surprise. -->
+    <a href="#top" class="logo" id="logo" aria-label="Back to top">
+      <span class="logo-fallback">S</span>
+      <video class="logo-video" muted loop autoplay playsinline preload="auto" aria-hidden="true">
+        <source src="assets/logo/logo.mp4" type="video/mp4">
+      </video>
+    </a>
     <div class="nav-links">
-      <a href="#work" data-nav="work">Work</a>
-      <a href="#about" data-nav="about">About</a>
-      <a href="#services" data-nav="services">Services</a>
-      <a href="#contact" data-nav="contact">Contact</a>
-      <button class="theme-toggle" type="button" aria-label="Switch theme">
-        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
-      </button>
+      <span class="nav-pill" aria-hidden="true"></span>
+      <a href="#work">Work</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#contact">Contact</a>
     </div>
   </nav>
 
-  <!-- ===== BANNER IMAGE (first thing on the site) ===== -->
-  <header class="banner" id="top">
-    <!-- Banner image: replace assets/images/banner.jpg (wide, ~2400×900).
-         Showreel: drop your video at assets/showreel/showreel.mp4 and it plays here
-         (muted, looping). Until that file exists, the image shows. -->
-    <img src="assets/images/banner.jpg" alt="" class="banner-img">
-    <video class="banner-video" muted loop autoplay playsinline preload="auto" aria-hidden="true">
+  <!-- Theme button (bottom-right) -->
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch light / dark theme">
+    <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+  </button>
+
+  <!-- ===== BANNER =====
+       Image: assets/images/banner.jpg. Showreel: put assets/showreel/showreel.mp4 and it plays
+       over the image (muted, looping). The name sits on top. -->
+  <header class="hero" id="top">
+    <img class="hero-img" src="assets/images/banner.jpg" alt="">
+    <video class="hero-video" muted loop autoplay playsinline preload="auto" aria-hidden="true">
       <source src="assets/showreel/showreel.mp4" type="video/mp4">
     </video>
-    <div class="banner-fade"></div>
+    <div class="hero-shade"></div>
+    <div class="hero-content">
+      <h1 class="hero-name" id="heroName">Shruti</h1>
+      <p class="hero-subtitle">Portfolio</p>
+    </div>
   </header>
-
-  <!-- ===== HERO ===== -->
-  <section class="hero">
-    <h1 class="hero-name gradient-text">Shruti</h1>
-    <p class="hero-sub">Portfolio</p>
-  </section>
 
   <!-- ===== WORK ===== -->
   <section class="work" id="work">
-    <div class="container">
-      <div class="work-head">
-        <div>
-          <p class="eyebrow">Selected work</p>
-          <h2 class="section-title">A few things I've <span class="gradient-text">made.</span></h2>
-          <p class="section-sub">Pick a category, or just scroll. Click any video to watch it.</p>
-        </div>
-        <div class="filters" role="tablist" aria-label="Filter work">
-          <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-          <button class="filter" data-filter="long" role="tab" aria-selected="false">Long-form</button>
-          <button class="filter" data-filter="reels" role="tab" aria-selected="false">Reels</button>
-          <button class="filter" data-filter="saas" role="tab" aria-selected="false">SaaS</button>
-        </div>
+    <div class="work-head">
+      <div>
+        <p class="label" data-reveal>Selected work</p>
+        <h2 class="section-title" data-split data-reveal>A few things I've <span class="gradient-text">made.</span></h2>
+        <p class="section-sub" data-reveal>Pick a category, or just scroll. Click any video to watch it.</p>
       </div>
-
-      <!--
-        HOW TO ADD A VIDEO
-        data-src   : an .mp4 path (assets/videos/...), a YouTube link/ID, or a Vimeo link
-        data-ratio : 16/9, 4/3 or 9/16  (sets the card shape and the pop-up shape)
-        data-cat   : long | reels | saas
-        Thumbnail  : put <img src="assets/images/your-thumb.jpg" alt=""> inside .thumb
-                     (it replaces the placeholder automatically)
-      -->
-      <div class="work-grid">
-        <button class="work-card" data-cat="long" data-ratio="16/9" data-src="assets/videos/sample-16x9.mp4">
-          <span class="thumb"><span class="ph"><b>Your thumbnail</b><small>16:9 · replace this image</small></span><span class="play" aria-hidden="true"></span><span class="dur">12:21</span></span>
-          <span class="card-title">How one cut changes a story</span>
-        </button>
-
-        <button class="work-card" data-cat="reels" data-ratio="9/16" data-src="assets/videos/sample-9x16.mp4">
-          <span class="thumb"><span class="ph"><b>Your thumbnail</b><small>9:16 · replace this image</small></span><span class="play" aria-hidden="true"></span><span class="dur">0:30</span></span>
-          <span class="card-title">Product teaser</span>
-        </button>
-
-        <button class="work-card" data-cat="saas" data-ratio="4/3" data-src="assets/videos/sample-4x3.mp4">
-          <span class="thumb"><span class="ph"><b>Your thumbnail</b><small>4:3 · replace this image</small></span><span class="play" aria-hidden="true"></span><span class="dur">1:45</span></span>
-          <span class="card-title">Dashboard launch explainer</span>
-        </button>
-
-        <button class="work-card" data-cat="reels" data-ratio="9/16" data-src="assets/videos/sample-9x16.mp4">
-          <span class="thumb"><span class="ph"><b>Your thumbnail</b><small>9:16 · replace this image</small></span><span class="play" aria-hidden="true"></span><span class="dur">0:22</span></span>
-          <span class="card-title">Travel edit</span>
-        </button>
-
-        <button class="work-card" data-cat="long" data-ratio="16/9" data-src="assets/videos/sample-16x9.mp4">
-          <span class="thumb"><span class="ph"><b>Your thumbnail</b><small>16:9 · replace this image</small></span><span class="play" aria-hidden="true"></span><span class="dur">18:04</span></span>
-          <span class="card-title">YouTube video essay</span>
-        </button>
-
-        <button class="work-card" data-cat="saas" data-ratio="16/9" data-src="assets/videos/sample-16x9.mp4">
-          <span class="thumb"><span class="ph"><b>Your thumbnail</b><small>16:9 · replace this image</small></span><span class="play" aria-hidden="true"></span><span class="dur">2:10</span></span>
-          <span class="card-title">Onboarding walkthrough</span>
-        </button>
-
-        <button class="work-card" data-cat="long" data-ratio="16/9" data-src="assets/videos/sample-16x9.mp4">
-          <span class="thumb"><span class="ph"><b>Your thumbnail</b><small>16:9 · replace this image</small></span><span class="play" aria-hidden="true"></span><span class="dur">9:40</span></span>
-          <span class="card-title">Podcast highlights</span>
-        </button>
-
-        <button class="work-card" data-cat="reels" data-ratio="9/16" data-src="assets/videos/sample-9x16.mp4">
-          <span class="thumb"><span class="ph"><b>Your thumbnail</b><small>9:16 · replace this image</small></span><span class="play" aria-hidden="true"></span><span class="dur">0:18</span></span>
-          <span class="card-title">Fitness brand reel</span>
-        </button>
-
-        <button class="work-card" data-cat="saas" data-ratio="4/3" data-src="assets/videos/sample-4x3.mp4">
-          <span class="thumb"><span class="ph"><b>Your thumbnail</b><small>4:3 · replace this image</small></span><span class="play" aria-hidden="true"></span><span class="dur">0:58</span></span>
-          <span class="card-title">Feature promo</span>
-        </button>
+      <div class="filters" data-reveal>
+        <span class="filter-pill" aria-hidden="true"></span>
+        <button class="filter is-active" type="button" data-filter="all">All</button>
+        <button class="filter" type="button" data-filter="long">Long-form</button>
+        <button class="filter" type="button" data-filter="reels">Reels</button>
+        <button class="filter" type="button" data-filter="saas">SaaS</button>
       </div>
+    </div>
+
+    <!--
+      HOW TO ADD A VIDEO — copy one <button class="card"> block and change:
+        data-src    : an .mp4 path (assets/videos/...), a YouTube link, or a Vimeo link
+        data-ratio  : 16/9, 4/3 or 9/16 (card shape; 9/16 and reels open in a tall pop-up)
+        data-cat    : long | reels | saas   (matches the filter buttons)
+        data-tag    : category label shown in the pop-up
+        data-info, data-client, data-year : details shown under the video in the pop-up
+        Thumbnail   : add <img src="assets/images/your-thumb.jpg" alt=""> as the first thing inside .card-thumb
+    -->
+    <div class="board">
+        <button class="card" type="button" data-cat="long" data-ratio="16/9" data-src="assets/videos/sample-16x9.mp4"
+                data-tag="Long-form" data-info="Sample description: write one line about this edit here." data-client="Client name" data-year="2026">
+          <span class="card-thumb">
+            <span class="ph"><b>Your thumbnail</b><small>16:9 · replace this image</small></span>
+            <span class="card-play">Play</span>
+            <span class="card-duration">12:21</span>
+          </span>
+          <span class="card-meta"><span class="card-title">How one cut changes a story</span></span>
+        </button>
+        <button class="card" type="button" data-cat="reels" data-ratio="9/16" data-src="assets/videos/sample-9x16.mp4"
+                data-tag="Reel" data-info="Sample description: write one line about this edit here." data-client="Client name" data-year="2026">
+          <span class="card-thumb">
+            <span class="ph"><b>Your thumbnail</b><small>9:16 · replace this image</small></span>
+            <span class="card-play">Play</span>
+            <span class="card-duration">0:30</span>
+          </span>
+          <span class="card-meta"><span class="card-title">Product teaser</span></span>
+        </button>
+        <button class="card" type="button" data-cat="saas" data-ratio="4/3" data-src="assets/videos/sample-4x3.mp4"
+                data-tag="SaaS" data-info="Sample description: write one line about this edit here." data-client="Client name" data-year="2026">
+          <span class="card-thumb">
+            <span class="ph"><b>Your thumbnail</b><small>4:3 · replace this image</small></span>
+            <span class="card-play">Play</span>
+            <span class="card-duration">1:45</span>
+          </span>
+          <span class="card-meta"><span class="card-title">Dashboard launch explainer</span></span>
+        </button>
+        <button class="card" type="button" data-cat="reels" data-ratio="9/16" data-src="assets/videos/sample-9x16.mp4"
+                data-tag="Reel" data-info="Sample description: write one line about this edit here." data-client="Client name" data-year="2026">
+          <span class="card-thumb">
+            <span class="ph"><b>Your thumbnail</b><small>9:16 · replace this image</small></span>
+            <span class="card-play">Play</span>
+            <span class="card-duration">0:22</span>
+          </span>
+          <span class="card-meta"><span class="card-title">Travel edit</span></span>
+        </button>
+        <button class="card" type="button" data-cat="long" data-ratio="16/9" data-src="assets/videos/sample-16x9.mp4"
+                data-tag="Long-form" data-info="Sample description: write one line about this edit here." data-client="Client name" data-year="2026">
+          <span class="card-thumb">
+            <span class="ph"><b>Your thumbnail</b><small>16:9 · replace this image</small></span>
+            <span class="card-play">Play</span>
+            <span class="card-duration">18:04</span>
+          </span>
+          <span class="card-meta"><span class="card-title">YouTube video essay</span></span>
+        </button>
+        <button class="card" type="button" data-cat="saas" data-ratio="16/9" data-src="assets/videos/sample-16x9.mp4"
+                data-tag="SaaS" data-info="Sample description: write one line about this edit here." data-client="Client name" data-year="2026">
+          <span class="card-thumb">
+            <span class="ph"><b>Your thumbnail</b><small>16:9 · replace this image</small></span>
+            <span class="card-play">Play</span>
+            <span class="card-duration">2:10</span>
+          </span>
+          <span class="card-meta"><span class="card-title">Onboarding walkthrough</span></span>
+        </button>
+        <button class="card" type="button" data-cat="long" data-ratio="16/9" data-src="assets/videos/sample-16x9.mp4"
+                data-tag="Long-form" data-info="Sample description: write one line about this edit here." data-client="Client name" data-year="2026">
+          <span class="card-thumb">
+            <span class="ph"><b>Your thumbnail</b><small>16:9 · replace this image</small></span>
+            <span class="card-play">Play</span>
+            <span class="card-duration">9:40</span>
+          </span>
+          <span class="card-meta"><span class="card-title">Podcast highlights</span></span>
+        </button>
+        <button class="card" type="button" data-cat="reels" data-ratio="9/16" data-src="assets/videos/sample-9x16.mp4"
+                data-tag="Reel" data-info="Sample description: write one line about this edit here." data-client="Client name" data-year="2026">
+          <span class="card-thumb">
+            <span class="ph"><b>Your thumbnail</b><small>9:16 · replace this image</small></span>
+            <span class="card-play">Play</span>
+            <span class="card-duration">0:18</span>
+          </span>
+          <span class="card-meta"><span class="card-title">Fitness brand reel</span></span>
+        </button>
+        <button class="card" type="button" data-cat="saas" data-ratio="4/3" data-src="assets/videos/sample-4x3.mp4"
+                data-tag="SaaS" data-info="Sample description: write one line about this edit here." data-client="Client name" data-year="2026">
+          <span class="card-thumb">
+            <span class="ph"><b>Your thumbnail</b><small>4:3 · replace this image</small></span>
+            <span class="card-play">Play</span>
+            <span class="card-duration">0:58</span>
+          </span>
+          <span class="card-meta"><span class="card-title">Feature promo</span></span>
+        </button>
     </div>
   </section>
 
-  <!-- ===== ABOUT (with animated stickers left & right) ===== -->
+  <!-- ===== ABOUT (stickers can be dragged around; click one to peel it) ===== -->
   <section class="about" id="about">
     <div class="about-stage">
 
-      <!-- LEFT STICKERS -->
       <div class="stickers stickers-left" aria-hidden="true">
 
         <!-- Cheeky face: blinks, winks, grin changes -->
@@ -263,12 +303,11 @@
         </div>
       </div>
 
-      <!-- CENTER TEXT -->
       <div class="about-text">
-        <p class="eyebrow reveal">About</p>
-        <h2 class="about-title reveal">Hey, I'm <span class="gradient-text">Shruti</span></h2>
+        <p class="label" data-reveal>About</p>
+        <h2 class="about-title" data-split data-reveal>Hey, I'm <span class="gradient-text">Shruti</span></h2>
         <!-- Replace this paragraph with your own bio -->
-        <p class="about-copy reveal">
+        <p class="about-copy" id="aboutText">
           a video editor and motion designer who loves turning ideas into visuals through
           editing, motion, and storytelling. I always try to understand what my clients have
           in mind and bring their vision to life as closely as possible. I believe good
@@ -277,7 +316,6 @@
         </p>
       </div>
 
-      <!-- RIGHT STICKERS -->
       <div class="stickers stickers-right" aria-hidden="true">
 
         <!-- Heart cycling colours -->
@@ -362,63 +400,76 @@
   </section>
 
   <!-- ===== TOOLS ===== -->
-  <section class="tools">
-    <p class="eyebrow reveal">Tools</p>
-    <h3 class="small-title reveal">Tools I use</h3>
-    <div class="tools-carousel reveal" aria-label="Tools I use">
-      <div class="tools-track">
-        <button class="tool" data-name="Photoshop" style="--c:#31A8FF;--bg:#001E36">Ps</button>
-        <button class="tool" data-name="Illustrator" style="--c:#FF9A00;--bg:#330000">Ai</button>
-        <button class="tool" data-name="After Effects" style="--c:#D291FF;--bg:#1F0040">Ae</button>
-        <button class="tool" data-name="Premiere Pro" style="--c:#E78AFF;--bg:#2A0533">Pr</button>
-        <button class="tool" data-name="Audition" style="--c:#00E4BB;--bg:#00201A">Au</button>
-        <button class="tool" data-name="Media Encoder" style="--c:#9999FF;--bg:#00005B">Me</button>
+  <section class="tools" id="tools">
+    <p class="label" data-reveal>Tools</p>
+    <h3 class="small-title" data-split data-reveal>Tools I use</h3>
+    <div class="tools-stage" data-reveal>
+      <div class="tools-track" id="toolsTrack">
+          <button class="tool" type="button" style="--brand: #9999ff">
+            <span class="tool-tile"><img class="tool-icon" src="assets/icons/after-effects.svg" alt=""></span>
+            <span class="tool-name">After Effects</span>
+          </button>
+          <button class="tool" type="button" style="--brand: #b77bff">
+            <span class="tool-tile"><img class="tool-icon" src="assets/icons/premiere-pro.svg" alt=""></span>
+            <span class="tool-name">Premiere Pro</span>
+          </button>
+          <button class="tool" type="button" style="--brand: #ff9a00">
+            <span class="tool-tile"><img class="tool-icon" src="assets/icons/illustrator.svg" alt=""></span>
+            <span class="tool-name">Illustrator</span>
+          </button>
+          <button class="tool" type="button" style="--brand: #e8e8e8">
+            <span class="tool-tile"><img class="tool-icon" src="assets/icons/chatgpt.svg" alt=""></span>
+            <span class="tool-name">ChatGPT</span>
+          </button>
+          <button class="tool" type="button" style="--brand: #d97757">
+            <span class="tool-tile"><img class="tool-icon" src="assets/icons/claude.svg" alt=""></span>
+            <span class="tool-name">Claude</span>
+          </button>
       </div>
-      <p class="tool-name" aria-live="polite">Premiere Pro</p>
     </div>
   </section>
 
   <!-- ===== SERVICES ===== -->
   <section class="services" id="services">
-    <p class="eyebrow reveal">Services</p>
-    <h3 class="small-title reveal">What I can do for you</h3>
-    <div class="services-grid">
-      <div class="service reveal">
-        <span class="service-num gradient-text">01</span>
-        <h4>Video Editing</h4>
-        <p>You send me raw footage, I turn it into a story people watch till the end.</p>
+    <p class="label" data-reveal>Services</p>
+    <h3 class="small-title" data-split data-reveal>What I can do for you</h3>
+    <div class="services-list">
+      <div class="service" data-reveal>
+        <span class="service-number">01</span>
+        <h4 class="service-name">Video Editing</h4>
+        <p class="service-text">You send me raw footage, I turn it into a story people watch till the end.</p>
       </div>
-      <div class="service reveal">
-        <span class="service-num gradient-text">02</span>
-        <h4>Motion Design</h4>
-        <p>Titles, explainers and graphics that move with purpose.</p>
+      <div class="service" data-reveal>
+        <span class="service-number">02</span>
+        <h4 class="service-name">Motion Design</h4>
+        <p class="service-text">Titles, explainers and graphics that move with purpose.</p>
       </div>
-      <div class="service reveal">
-        <span class="service-num gradient-text">03</span>
-        <h4>Sound Design</h4>
-        <p>Music, effects and clean audio that make your video feel right.</p>
+      <div class="service" data-reveal>
+        <span class="service-number">03</span>
+        <h4 class="service-name">Sound Design</h4>
+        <p class="service-text">Music, effects and clean audio that make your video feel right.</p>
       </div>
     </div>
   </section>
 
   <!-- ===== CONTACT ===== -->
   <section class="contact" id="contact">
-    <p class="contact-lead reveal">Have a project in mind? I'd love to hear about it.</p>
+    <p class="contact-lead" data-reveal>Have a project in mind? I'd love to hear about it.</p>
     <!-- Replace the # links with your real email / profiles -->
-    <div class="contact-links reveal">
-      <a class="c-link c-email" href="mailto:hello@example.com">
+    <div class="contact-links" data-reveal>
+      <a class="c-link contact-link c-email" href="mailto:hello@example.com">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>
         <span>Email</span>
       </a>
-      <a class="c-link c-insta" href="#" target="_blank" rel="noopener">
+      <a class="c-link contact-link c-insta" href="#" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" class="fill"/></svg>
         <span>Instagram</span>
       </a>
-      <a class="c-link c-discord" href="#" target="_blank" rel="noopener">
+      <a class="c-link contact-link c-discord" href="#" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M19.3 5.4A16.6 16.6 0 0 0 15.2 4l-.5 1a15.3 15.3 0 0 0-5.4 0l-.5-1a16.6 16.6 0 0 0-4.1 1.4C2.1 9.3 1.4 13.1 1.7 16.8a16.7 16.7 0 0 0 5.1 2.6l1.1-1.7a10.8 10.8 0 0 1-1.7-.8l.4-.3a11.9 11.9 0 0 0 10.8 0l.4.3c-.5.3-1.1.6-1.7.8l1.1 1.7a16.6 16.6 0 0 0 5.1-2.6c.4-4.3-.7-8-2.9-11.4zM8.6 14.6c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm6.8 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg>
         <span>Discord</span>
       </a>
-      <span class="c-link c-x">
+      <span class="c-link contact-link c-x">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M17.8 3h3.1l-6.8 7.8 8 10.2h-6.3l-4.9-6.4L5.3 21H2.2l7.3-8.3L1.8 3h6.4l4.4 5.9L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg>
         <span>Twitter</span><em>soon</em>
       </span>
@@ -428,28 +479,46 @@
   <!-- ===== FOOTER ===== -->
   <footer class="footer">
     <div class="footer-row">
-      <span>© <span data-year>2026</span> Shruti</span>
-      <a href="#top" class="to-top">Back to top ↑</a>
+      <span>© <span id="year">2026</span> Shruti</span>
+      <a href="#top" class="to-top" id="toTop">
+        <svg class="rewind-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 6 3 12l8 6V6zm10 0-8 6 8 6V6z"/></svg>
+        <span class="to-top-label">Back to top</span>
+        <span class="to-top-time" aria-hidden="true">00:00:00:00</span>
+      </a>
     </div>
     <div class="footer-name-wrap">
-      <span class="footer-name" aria-label="Shruti">SHRUTI</span>
+      <span class="footer-name" id="footerName">SHRUTI</span>
     </div>
   </footer>
 
-  <!-- ===== VIDEO POP-UP ===== -->
-  <div class="modal" hidden>
-    <div class="modal-backdrop" data-close></div>
-    <div class="modal-dialog" role="dialog" aria-modal="true" aria-label="Video player">
-      <div class="modal-media"></div>
-      <div class="modal-bar">
-        <button class="modal-nav" data-prev aria-label="Previous video">←</button>
-        <p class="modal-title"></p>
-        <button class="modal-nav" data-next aria-label="Next video">→</button>
+  <!-- ===== VIDEO POP-UP (no need to edit) ===== -->
+  <div class="popup" id="popup" aria-hidden="true">
+    <div class="letterbox letterbox-top" aria-hidden="true"></div>
+    <div class="letterbox letterbox-bottom" aria-hidden="true"></div>
+    <div class="popup-box" role="dialog" aria-modal="true" aria-labelledby="popupTitle">
+      <div class="popup-head">
+        <div>
+          <p class="popup-tag" id="popupTag"></p>
+          <h3 class="popup-title" id="popupTitle"></h3>
+        </div>
+        <button class="popup-close" id="popupClose" type="button" aria-label="Close video">✕</button>
       </div>
-      <button class="modal-close" data-close aria-label="Close video">✕</button>
+      <div class="popup-frame" id="popupFrame"></div>
+      <video class="popup-video" id="popupVideo" controls playsinline></video>
+      <p class="popup-error" id="popupError"></p>
+      <div class="popup-info">
+        <p id="popupInfo"></p>
+        <div class="popup-details"><span id="popupClient"></span><span id="popupYear"></span></div>
+      </div>
     </div>
   </div>
 
+  <!-- Rewind overlay (Back to top) and sticker rain layer -->
+  <div class="rewind-fx" aria-hidden="true"><span>⏪ REWIND</span></div>
+  <div class="sticker-rain" aria-hidden="true"></div>
+
+  <!-- Lenis: smooth scrolling (free MIT library, in libs/) -->
+  <script src="libs/lenis.min.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

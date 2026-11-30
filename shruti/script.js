@@ -1,277 +1,944 @@
-/* Shruti — Portfolio interactions */
-(function () {
-  'use strict';
+/* ==============================================================
+   SHRUTI · PORTFOLIO · SCRIPT
+   --------------------------------------------------------------
+     0. Settings
+     1. Theme switch (circle animation)      9. About text (line by line)
+     2. Smooth scrolling                     10. Stickers (drag, peel, REC)
+     3. Navbar (current link + sliding pill) 11. Tools carousel
+     4. Banner (letters, showreel, scroll)   12. Contact links (magnetic)
+     5. Logo video + sticker rain            13. Scroll animations
+     6. Headings (word by word)              14. Footer (fit, rise, light)
+     7. Work filters + card tilt             15. Back to top (rewind)
+     8. Video pop-up
+   ============================================================== */
 
-  var $ = function (s, el) { return (el || document).querySelector(s); };
-  var $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ==============================================================
+   0. SETTINGS
+   ============================================================== */
+const SETTINGS = {
+  scrollStopDelay: 200,          // ms after scrolling stops before the navbar settles
+  parallaxVideo: 0.3,            // banner image/video moves slower on scroll
+  parallaxName: 0.2,             // banner name drifts up on scroll
+  nameSpreadOnScroll: 0.25,      // banner letters spread apart on scroll
+  closePopupWhenVideoEnds: true,
+  smoothness: 0.08,              // smooth scrolling: lower = floatier, 1 = off
+  cardStagger: 0.1,              // seconds between cards in a row
+  cardTilt: 6,                   // degrees thumbnails tilt toward the mouse
+  toolsMoveTime: 1400,           // ms per tools step (slow → fast → slow)
+  toolsPauseTime: 900,           // ms the tools row rests between steps
+  toolsResumeDelay: 3000,        // ms before the tools row moves again after you touch it
+  magneticPull: 0.25,            // how much contact links follow the mouse
+  footerLift: 10,                // % footer letters lift near the mouse
+  footerWobble: 1,               // how much the footer light warps
+  footerLightSize: 1,            // footer light size
+  rainClicks: 5,                 // logo clicks that start the sticker rain
+  rainCount: 40                  // stickers in the rain
+};
 
-  /* ---------- Theme toggle ---------- */
-  var root = document.documentElement;
-  $('.theme-toggle').addEventListener('click', function () {
-    var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
-    root.setAttribute('data-theme', next);
-    try { localStorage.setItem('shruti-theme', next); } catch (e) {}
+const $ = (s, p = document) => p.querySelector(s);
+const $$ = (s, p = document) => [...p.querySelectorAll(s)];
+const canHover = window.matchMedia("(hover: hover)").matches;
+
+/* Re-run fn once the web font has really loaded (fonts.ready can resolve too early) */
+function afterFonts(fn) {
+  if (document.fonts) {
+    document.fonts.ready.then(fn);
+    document.fonts.addEventListener("loadingdone", fn);
+  }
+  window.addEventListener("load", fn);
+}
+
+function onScrollFrame(fn) {
+  let ticking = false;
+  const run = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => { fn(); ticking = false; });
+  };
+  window.addEventListener("scroll", run, { passive: true });
+  window.addEventListener("resize", run);
+  fn();
+}
+
+/* ==============================================================
+   1. THEME SWITCH — the new theme spreads out in a circle
+   ============================================================== */
+function setupThemeSwitch() {
+  const root = document.documentElement;
+  const button = $("#themeToggle");
+  const apply = (theme) => {
+    root.setAttribute("data-theme", theme);
+    try { localStorage.setItem("shruti-theme", theme); } catch (e) {}
+  };
+  button.addEventListener("click", () => {
+    const next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+    if (!document.startViewTransition) { apply(next); return; }
+    const box = button.getBoundingClientRect();
+    const x = box.left + box.width / 2;
+    const y = box.top + box.height / 2;
+    const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const t = document.startViewTransition(() => apply(next));
+    t.ready.then(() => {
+      root.animate(
+        { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+        { duration: 900, easing: "cubic-bezier(0.16, 1, 0.3, 1)", pseudoElement: "::view-transition-new(root)" }
+      );
+    }).catch(() => {});
   });
+}
 
-  /* ---------- Year ---------- */
-  $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
+/* ==============================================================
+   2. SMOOTH SCROLLING (Lenis)
+   ============================================================== */
+let smoothScroll = null;
 
-  /* ---------- Banner showreel (falls back to the image if the file is missing) ---------- */
-  var banner = $('.banner');
-  var reel = $('.banner-video');
-  if (reel) {
-    var noReel = function () { banner.classList.add('no-video'); };
-    var src = $('source', reel);
-    if (src) src.addEventListener('error', noReel);
-    reel.addEventListener('error', noReel);
-    reel.addEventListener('loadeddata', function () {
-      banner.classList.add('has-video');
-      var p = reel.play(); if (p && p.catch) p.catch(function () {});
-    });
+function scrollToTarget(target, opts = {}) {
+  const offset = target === 0 ? 0 : -innerHeight * 0.1;
+  if (smoothScroll) {
+    smoothScroll.scrollTo(target, Object.assign({ offset, duration: 1.4 }, opts));
+  } else {
+    const top = target === 0 ? 0 : target.getBoundingClientRect().top + scrollY + offset;
+    window.scrollTo({ top, behavior: "smooth" });
   }
+}
 
-  /* ---------- Reveal on scroll ---------- */
-  var revealIO = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add('in'); revealIO.unobserve(e.target); }
-    });
-  }, { threshold: 0.15 });
-  $$('.reveal, .stickers').forEach(function (el) { revealIO.observe(el); });
-
-  /* ---------- Active nav link ---------- */
-  var navLinks = $$('[data-nav]');
-  function atBottom() { return window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4; }
-  var navIO = new IntersectionObserver(function (entries) {
-    if (atBottom()) return;
-    entries.forEach(function (e) {
-      if (e.isIntersecting) {
-        navLinks.forEach(function (a) { a.classList.toggle('is-active', a.dataset.nav === e.target.id); });
-      }
-    });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  ['work', 'about', 'services', 'contact'].forEach(function (id) {
-    var s = document.getElementById(id); if (s) navIO.observe(s);
-  });
-
-  /* ---------- Work filters ---------- */
-  var cards = $$('.work-card');
-  $$('.filter').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      $$('.filter').forEach(function (b) {
-        var on = b === btn;
-        b.classList.toggle('is-active', on);
-        b.setAttribute('aria-selected', on ? 'true' : 'false');
-      });
-      var f = btn.dataset.filter;
-      cards.forEach(function (c) {
-        var show = f === 'all' || c.dataset.cat === f;
-        c.classList.toggle('is-hidden', !show);
-        if (show) { c.style.animation = 'none'; void c.offsetWidth; c.style.animation = ''; }
-      });
+function setupSmoothScroll() {
+  if (window.Lenis && SETTINGS.smoothness < 1) {
+    smoothScroll = new Lenis({ lerp: SETTINGS.smoothness });
+    const frame = (time) => { smoothScroll.raf(time); requestAnimationFrame(frame); };
+    requestAnimationFrame(frame);
+  }
+  $$('a[href^="#"]').forEach((link) => {
+    if (link.id === "toTop") return; // has its own rewind
+    link.addEventListener("click", (event) => {
+      const id = link.getAttribute("href");
+      const target = id === "#top" ? 0 : $(id);
+      if (target === null) return;
+      event.preventDefault();
+      scrollToTarget(target);
     });
   });
+}
 
-  /* ---------- Video pop-up ---------- */
-  var modal = $('.modal');
-  var media = $('.modal-media', modal);
-  var dialog = $('.modal-dialog', modal);
-  var titleEl = $('.modal-title', modal);
-  var current = -1;
-  var lastFocus = null;
+/* ==============================================================
+   3. NAVBAR — glass on scroll, current section glows, pill slides
+   ============================================================== */
+function setupNavbar() {
+  const nav = $("#nav");
+  const hero = $("#top");
+  const links = $$(".nav-links a");
+  const pill = $(".nav-pill");
+  const sections = links.map((l) => $(l.getAttribute("href")));
+  let stopTimer;
+  let current = -2;
 
-  function visibleCards() { return cards.filter(function (c) { return !c.classList.contains('is-hidden'); }); }
-
-  function ratioNum(r) {
-    var p = String(r || '16/9').split('/');
-    return (parseFloat(p[0]) || 16) / (parseFloat(p[1]) || 9);
+  function placePill() {
+    const link = links[current];
+    pill.classList.toggle("is-on", !!link);
+    if (!link) return;
+    pill.style.setProperty("--pill-x", `${link.offsetLeft}px`);
+    pill.style.setProperty("--pill-w", `${link.offsetWidth}px`);
   }
 
-  function youTubeId(src) {
-    if (/^[\w-]{11}$/.test(src)) return src;
-    var m = src.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/);
-    return m ? m[1] : null;
-  }
-  function vimeoId(src) {
-    var m = src.match(/vimeo\.com\/(?:video\/)?(\d+)/);
-    return m ? m[1] : null;
+  function updateCurrent() {
+    // A section is "current" once its top passes 60% down the screen
+    const line = scrollY + innerHeight * 0.6;
+    let now = -1;
+    sections.forEach((s, i) => { if (s && s.getBoundingClientRect().top + scrollY <= line) now = i; });
+    if (now === -1 && scrollY > hero.offsetHeight * 0.2) now = 0;
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) now = links.length - 1;
+    if (now === current) return;
+    current = now;
+    links.forEach((l, i) => l.classList.toggle("is-current", i === current));
+    placePill();
   }
 
-  function renderMedia(card) {
-    var src = (card.dataset.src || '').trim();
-    var ratio = card.dataset.ratio || '16/9';
-    dialog.style.setProperty('--r', ratioNum(ratio));
-    media.style.setProperty('--ratio', ratio);
-    titleEl.textContent = $('.card-title', card).textContent;
-    media.innerHTML = '';
+  function onScroll() {
+    nav.classList.add("is-scrolling");
+    clearTimeout(stopTimer);
+    stopTimer = setTimeout(() => nav.classList.remove("is-scrolling"), SETTINGS.scrollStopDelay);
+    nav.classList.toggle("is-on-page", scrollY > hero.offsetHeight - nav.offsetHeight);
+    updateCurrent();
+  }
 
-    if (!src) {
-      media.innerHTML = '<div class="modal-empty">Add a video link to this card (data-src) to play it here.</div>';
-      return;
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", () => { updateCurrent(); placePill(); });
+  afterFonts(placePill);
+  nav.classList.toggle("is-on-page", scrollY > hero.offsetHeight - nav.offsetHeight);
+  updateCurrent();
+}
+
+/* ==============================================================
+   4. BANNER — letters rise, showreel fades in, scroll parallax
+   ============================================================== */
+function setupBanner() {
+  const name = $("#heroName");
+  const text = name.textContent.trim();
+  name.setAttribute("aria-label", text);
+  name.innerHTML = [...text]
+    .map((c, i) => `<span class="letter-box" aria-hidden="true"><span class="letter" style="--i:${i}">${c === " " ? "&nbsp;" : c}</span></span>`)
+    .join("");
+
+  const hero = $("#top");
+  const img = $(".hero-img");
+  const video = $(".hero-video");
+  const source = $("source", video);
+
+  // Showreel: fade in once playing; if the file isn't there, the image stays
+  const noVideo = () => video.remove();
+  if (source) source.addEventListener("error", noVideo);
+  video.addEventListener("error", noVideo);
+  video.addEventListener("playing", () => video.classList.add("is-ready"));
+  const keepPlaying = () => {
+    if (video.isConnected && video.paused && video.readyState > 0 && !video.error) {
+      const p = video.play(); if (p) p.catch(() => {});
     }
-    var yt = youTubeId(src), vm = vimeoId(src), el;
-    if (yt) {
-      el = document.createElement('iframe');
-      el.src = 'https://www.youtube.com/embed/' + yt + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
-      el.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-      el.allowFullscreen = true;
-    } else if (vm) {
-      el = document.createElement('iframe');
-      el.src = 'https://player.vimeo.com/video/' + vm + '?autoplay=1';
-      el.allow = 'autoplay; fullscreen; picture-in-picture';
-      el.allowFullscreen = true;
+  };
+  video.addEventListener("pause", keepPlaying);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) keepPlaying(); });
+
+  const content = $(".hero-content");
+  const boxes = $$(".letter-box", name);
+  const middle = (boxes.length - 1) / 2;
+
+  onScrollFrame(() => {
+    const h = hero.offsetHeight;
+    if (scrollY > h) return;
+    const p = Math.min(scrollY / h, 1);
+    [img, video].forEach((el) => {
+      if (!el.isConnected) return;
+      el.style.translate = `0 ${scrollY * SETTINGS.parallaxVideo}px`;
+      el.style.scale = String(1 + p * 0.12);
+    });
+    content.style.transform = `translateY(${-scrollY * SETTINGS.parallaxName}px)`;
+    content.style.opacity = String(Math.max(0, 1 - p * 1.4));
+    boxes.forEach((b, i) => { b.style.transform = `translateX(${(i - middle) * p * SETTINGS.nameSpreadOnScroll}em)`; });
+  });
+}
+
+/* ==============================================================
+   5. LOGO VIDEO + STICKER RAIN (click the logo 5 times)
+   ============================================================== */
+function setupLogo() {
+  const logo = $("#logo");
+  const video = $(".logo-video", logo);
+  const source = $("source", video);
+  const remove = () => video.remove();
+  if (source) source.addEventListener("error", remove);
+  video.addEventListener("error", remove);
+  video.addEventListener("playing", () => logo.classList.add("has-video"));
+
+  let clicks = 0, timer;
+  logo.addEventListener("click", () => {
+    clicks++;
+    clearTimeout(timer);
+    timer = setTimeout(() => { clicks = 0; }, 1600);
+    logo.animate([{ transform: "scale(1)" }, { transform: `scale(${1 + clicks * 0.08}) rotate(${clicks * 12}deg)` }, { transform: "scale(1)" }],
+      { duration: 380, easing: "cubic-bezier(.16,1,.3,1)" });
+    if (clicks >= SETTINGS.rainClicks) { clicks = 0; stickerRain(); }
+  });
+}
+
+function stickerRain() {
+  const layer = $(".sticker-rain");
+  const stickers = $$(".about .sticker");
+  if (!stickers.length) return;
+  for (let n = 0; n < SETTINGS.rainCount; n++) {
+    const drop = document.createElement("div");
+    const pick = stickers[Math.floor(Math.random() * stickers.length)];
+    const kind = [...pick.classList].find((c) => c.startsWith("s-")) || "";
+    drop.className = `rain-drop ${kind}`;          // keeps each sticker's own colours + animation
+    drop.innerHTML = $(".sticker-body", pick).innerHTML;
+    const size = 60 + Math.random() * 80;
+    drop.style.width = `${size}px`;
+    layer.appendChild(drop);
+    const x = Math.random() * (innerWidth - size * 0.5);
+    const sway = (Math.random() - 0.5) * 220;
+    const r0 = (Math.random() - 0.5) * 120, r1 = r0 + (Math.random() - 0.5) * 540;
+    const anim = drop.animate([
+      { transform: `translate(${x}px, ${-size - 40}px) rotate(${r0}deg)` },
+      { transform: `translate(${x + sway * 0.6}px, ${innerHeight * 0.55}px) rotate(${(r0 + r1) / 2}deg)`, offset: 0.55 },
+      { transform: `translate(${x + sway}px, ${innerHeight + size + 40}px) rotate(${r1}deg)` }
+    ], { duration: 2200 + Math.random() * 2200, delay: Math.random() * 1400, easing: "cubic-bezier(.35,0,.75,1)", fill: "backwards" });
+    anim.onfinish = () => drop.remove();
+  }
+}
+
+/* ==============================================================
+   6. HEADINGS — word by word (keeps gradient words gradient)
+   ============================================================== */
+function splitWords() {
+  $$("[data-split]").forEach((el) => {
+    let w = 0;
+    const wrap = (word, cls) => `<span class="word-box" aria-hidden="true"><span class="word${cls ? " " + cls : ""}" style="--w:${w++}">${word}</span></span>`;
+    el.setAttribute("aria-label", el.textContent.trim().replace(/\s+/g, " "));
+    const parts = [];
+    el.childNodes.forEach((node) => {
+      const cls = node.nodeType === 1 ? node.className : "";
+      node.textContent.split(/\s+/).filter(Boolean).forEach((word) => parts.push(wrap(word, cls)));
+    });
+    el.innerHTML = parts.join(" ");
+  });
+}
+
+/* ==============================================================
+   7. WORK FILTERS (sliding pill) + CARD TILT
+   ============================================================== */
+function setupFilters() {
+  const buttons = $$(".filter");
+  const pill = $(".filter-pill");
+  const cards = $$(".card");
+  const place = () => {
+    const b = $(".filter.is-active");
+    pill.style.setProperty("--pill-x", `${b.offsetLeft}px`);
+    pill.style.setProperty("--pill-w", `${b.offsetWidth}px`);
+  };
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const f = button.dataset.filter;
+      buttons.forEach((b) => b.classList.toggle("is-active", b === button));
+      place();
+      cards.forEach((c) => c.classList.add("is-fading"));
+      setTimeout(() => {
+        cards.forEach((c) => { c.hidden = !(f === "all" || c.dataset.cat === f); });
+        requestAnimationFrame(() => cards.forEach((c) => c.classList.remove("is-fading")));
+      }, 320);
+    });
+  });
+  window.addEventListener("resize", place);
+  afterFonts(place);
+  place();
+}
+
+function setupCardTilt() {
+  if (!canHover) return;
+  $$(".card-thumb").forEach((thumb) => {
+    thumb.addEventListener("mousemove", (e) => {
+      const b = thumb.getBoundingClientRect();
+      const x = (e.clientX - b.left) / b.width - 0.5;
+      const y = (e.clientY - b.top) / b.height - 0.5;
+      thumb.style.setProperty("--tilt-y", `${x * SETTINGS.cardTilt}deg`);
+      thumb.style.setProperty("--tilt-x", `${-y * SETTINGS.cardTilt}deg`);
+    });
+    thumb.addEventListener("mouseleave", () => {
+      thumb.style.setProperty("--tilt-x", "0deg");
+      thumb.style.setProperty("--tilt-y", "0deg");
+    });
+  });
+}
+
+/* ==============================================================
+   8. VIDEO POP-UP — .mp4, YouTube or Vimeo; closes when the video ends
+   ============================================================== */
+function youTubeId(link) {
+  if (!link) return null;
+  const m = link.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/);
+  if (m) return m[1];
+  return /^[\w-]{11}$/.test(link.trim()) ? link.trim() : null;
+}
+function vimeoId(link) {
+  const m = (link || "").match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  return m ? m[1] : null;
+}
+let youTubeReady = null;
+function loadYouTube() {
+  if (window.YT && window.YT.Player) return Promise.resolve();
+  if (!youTubeReady) {
+    youTubeReady = new Promise((resolve) => {
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => { if (prev) prev(); resolve(); };
+      const s = document.createElement("script");
+      s.src = "https://www.youtube.com/iframe_api";
+      s.async = true;
+      document.head.appendChild(s);
+    });
+  }
+  return youTubeReady;
+}
+
+function setupPopup() {
+  const popup = $("#popup");
+  const box = $(".popup-box", popup);
+  const video = $("#popupVideo");
+  const frame = $("#popupFrame");
+  const errorText = $("#popupError");
+  const cards = $$(".card");
+  let openCard = null;
+  let player = null;
+
+  if (cards.some((c) => youTubeId(c.dataset.src))) loadYouTube();
+
+  const showError = (msg) => { errorText.textContent = msg; box.classList.add("has-error"); };
+
+  function playYouTube(id) {
+    box.classList.add("is-embed");
+    frame.innerHTML = '<div id="popupYouTubePlayer"></div>';
+    const start = () => {
+      if (!popup.classList.contains("is-open")) return;
+      player = new YT.Player("popupYouTubePlayer", {
+        videoId: id,
+        playerVars: { autoplay: 1, rel: 0, playsinline: 1, modestbranding: 1 },
+        events: {
+          onReady: (e) => { e.target.unMute(); e.target.playVideo(); },
+          onStateChange: (e) => { if (e.data === YT.PlayerState.ENDED && SETTINGS.closePopupWhenVideoEnds) close(); }
+        }
+      });
+    };
+    if (window.YT && window.YT.Player) { start(); return; }
+    const fallback = setTimeout(() => {
+      if (player || !popup.classList.contains("is-open")) return;
+      frame.innerHTML = `<iframe src="https://www.youtube.com/embed/${id}?autoplay=1&rel=0&playsinline=1" title="YouTube video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    }, 2500);
+    loadYouTube().then(() => { clearTimeout(fallback); start(); });
+  }
+
+  function open(card) {
+    if (openCard) openCard.classList.remove("is-active");
+    openCard = card;
+    card.classList.add("is-active");
+    $("#popupTag").textContent = card.dataset.tag || "";
+    $("#popupTitle").textContent = $(".card-title", card).textContent;
+    $("#popupInfo").textContent = card.dataset.info || "";
+    $("#popupClient").textContent = card.dataset.client || "";
+    $("#popupYear").textContent = card.dataset.year || "";
+    box.classList.remove("has-error", "is-vertical", "is-embed");
+
+    const src = (card.dataset.src || "").trim();
+    const tall = card.dataset.ratio === "9/16" || card.dataset.cat === "reels" || /\/shorts\//.test(src);
+    box.classList.toggle("is-vertical", tall);
+
+    popup.classList.add("is-open");
+    popup.setAttribute("aria-hidden", "false");
+    document.body.classList.add("no-scroll");
+    if (smoothScroll) smoothScroll.stop();
+
+    const yt = youTubeId(src), vm = vimeoId(src);
+    if (!src) showError("Add this video's link in index.html (data-src on the card).");
+    else if (yt) playYouTube(yt);
+    else if (vm) {
+      box.classList.add("is-embed");
+      frame.innerHTML = `<iframe src="https://player.vimeo.com/video/${vm}?autoplay=1" title="Vimeo video" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
     } else {
-      el = document.createElement('video');
-      el.src = src;
-      el.controls = true;
-      el.autoplay = true;
-      el.playsInline = true;
-      var img = $('.thumb img', card);
-      if (img) el.poster = img.src;
+      video.src = src;
+      video.muted = false;
+      const img = $(".card-thumb img", card);
+      if (img) video.poster = img.src; else video.removeAttribute("poster");
+      const p = video.play(); if (p) p.catch(() => {});
     }
-    el.title = titleEl.textContent;
-    media.appendChild(el);
+    $("#popupClose").focus({ preventScroll: true });
   }
 
-  function openModal(card) {
-    lastFocus = document.activeElement;
-    current = visibleCards().indexOf(card);
-    renderMedia(card);
-    modal.hidden = false;
-    document.body.style.overflow = 'hidden';
-    requestAnimationFrame(function () { requestAnimationFrame(function () { modal.classList.add('open'); }); });
-    $('.modal-close', modal).focus({ preventScroll: true });
+  function close() {
+    if (openCard) { openCard.classList.remove("is-active"); openCard = null; }
+    popup.classList.remove("is-open");
+    popup.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("no-scroll");
+    if (smoothScroll) smoothScroll.start();
+    video.pause();
+    if (player) { try { player.destroy(); } catch (e) {} player = null; }
+    setTimeout(() => {
+      if (popup.classList.contains("is-open")) return;
+      frame.innerHTML = "";
+      video.removeAttribute("src");
+      video.load();
+    }, 450);
   }
 
-  function closeModal() {
-    modal.classList.remove('open');
-    document.body.style.overflow = '';
-    setTimeout(function () {
-      modal.hidden = true;
-      media.innerHTML = '';
-      if (lastFocus) lastFocus.focus({ preventScroll: true });
-    }, 350);
-  }
+  video.addEventListener("loadedmetadata", () => box.classList.toggle("is-vertical", video.videoHeight > video.videoWidth));
+  video.addEventListener("error", () => {
+    if (popup.classList.contains("is-open") && video.getAttribute("src")) showError("Can't find this video. Check the data-src path on the card.");
+  });
+  video.addEventListener("ended", () => { if (SETTINGS.closePopupWhenVideoEnds) close(); });
 
-  function step(dir) {
-    var list = visibleCards();
-    if (!list.length) return;
-    current = (current + dir + list.length) % list.length;
-    renderMedia(list[current]);
-  }
+  cards.forEach((c) => c.addEventListener("click", () => open(c)));
+  $("#popupClose").addEventListener("click", close);
+  popup.addEventListener("click", (e) => { if (e.target === popup || e.target.classList.contains("letterbox")) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && popup.classList.contains("is-open")) close(); });
+}
 
-  cards.forEach(function (c) { c.addEventListener('click', function () { openModal(c); }); });
-  $$('[data-close]', modal).forEach(function (el) { el.addEventListener('click', closeModal); });
-  $('[data-prev]', modal).addEventListener('click', function () { step(-1); });
-  $('[data-next]', modal).addEventListener('click', function () { step(1); });
-  document.addEventListener('keydown', function (e) {
-    if (modal.hidden) return;
-    if (e.key === 'Escape') closeModal();
-    if (e.key === 'ArrowLeft') step(-1);
-    if (e.key === 'ArrowRight') step(1);
+/* ==============================================================
+   9. ABOUT TEXT — lights up line by line as you scroll
+   ============================================================== */
+function setupAboutLines() {
+  const paragraph = $("#aboutText");
+  const text = paragraph.textContent.trim().replace(/\s+/g, " ");
+  paragraph.setAttribute("aria-label", text);
+  let lines = [], builtWidth = 0;
+
+  function build() {
+    builtWidth = paragraph.clientWidth;
+    paragraph.innerHTML = text.split(" ").map((w) => `<span class="w">${w}</span>`).join(" ");
+    const groups = [];
+    let lastTop = null;
+    $$(".w", paragraph).forEach((word) => {
+      if (word.offsetTop !== lastTop) { groups.push([]); lastTop = word.offsetTop; }
+      groups[groups.length - 1].push(word.textContent);
+    });
+    paragraph.innerHTML = groups.map((g) => `<span class="line" aria-hidden="true">${g.join(" ")}</span>`).join("");
+    lines = $$(".line", paragraph);
+    update();
+  }
+  function update() {
+    const box = paragraph.getBoundingClientRect();
+    const start = innerHeight * 0.85;
+    const end = innerHeight * 0.58 - box.height / 2;
+    const progress = Math.min(Math.max((start - box.top) / Math.max(start - end, 1), 0), 1);
+    const lit = progress * lines.length;
+    lines.forEach((line, i) => {
+      const a = Math.min(Math.max(lit - i, 0), 1);
+      line.style.opacity = String(0.16 + 0.84 * a);
+      line.style.transform = `translateY(${(1 - a) * 0.25}em)`;
+      line.classList.toggle("is-front", a > 0 && a < 1);
+    });
+  }
+  build();
+  afterFonts(build);
+  let t;
+  window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => { if (paragraph.clientWidth !== builtWidth) build(); }, 200); });
+  onScrollFrame(update);
+}
+
+/* ==============================================================
+   10. STICKERS — drag anywhere, click to peel, tilt on hover, REC timecode
+   ============================================================== */
+function setupStickers() {
+  $$(".sticker").forEach((s) => {
+    const body = $(".sticker-body", s);
+    let drag = null;
+    let dx = 0, dy = 0;
+
+    s.addEventListener("pointerdown", (e) => {
+      if (e.button !== 0) return;
+      drag = { x: e.clientX, y: e.clientY, sx: dx, sy: dy, moved: false, id: e.pointerId };
+      s.setPointerCapture(e.pointerId);
+    });
+    s.addEventListener("pointermove", (e) => {
+      if (drag && e.pointerId === drag.id) {
+        const mx = e.clientX - drag.x, my = e.clientY - drag.y;
+        if (!drag.moved && Math.hypot(mx, my) > 6) { drag.moved = true; s.classList.add("is-dragging"); }
+        if (drag.moved) {
+          dx = drag.sx + mx; dy = drag.sy + my;
+          s.style.translate = `${dx}px ${dy}px`;
+        }
+        return;
+      }
+      const r = s.getBoundingClientRect();
+      body.style.setProperty("--ty", `${(((e.clientX - r.left) / r.width) - 0.5) * 22}deg`);
+      body.style.setProperty("--tx", `${-(((e.clientY - r.top) / r.height) - 0.5) * 22}deg`);
+    });
+    const end = (e) => {
+      if (!drag || e.pointerId !== drag.id) return;
+      if (drag.moved) {
+        s.classList.remove("is-dragging");
+        s.classList.remove("slap"); void s.offsetWidth; s.classList.add("slap");
+      } else {
+        s.classList.remove("repeel"); void s.offsetWidth; s.classList.add("repeel");
+      }
+      drag = null;
+    };
+    s.addEventListener("pointerup", end);
+    s.addEventListener("pointercancel", end);
+    s.addEventListener("pointerleave", () => { body.style.setProperty("--ty", "0deg"); body.style.setProperty("--tx", "0deg"); });
+    s.addEventListener("animationend", (e) => {
+      if (e.animationName === "peelAgain") s.classList.remove("repeel");
+      if (e.animationName === "slap") s.classList.remove("slap");
+    });
   });
 
-  /* ---------- Tools carousel ---------- */
-  var tools = $$('.tool');
-  var toolName = $('.tool-name');
-  var active = tools.findIndex(function (t) { return t.dataset.name === 'Premiere Pro'; });
-  if (active < 0) active = 0;
-  var spacing = function () { return window.innerWidth < 520 ? 86 : 108; };
-
-  function layoutTools() {
-    var n = tools.length, gap = spacing();
-    tools.forEach(function (t, i) {
-      var off = ((i - active) % n + n) % n;
-      if (off > n / 2) off -= n;
-      var a = Math.abs(off);
-      t.style.transform = 'translateX(' + off * gap + 'px) scale(' + (a === 0 ? 1.08 : 1 - a * 0.1) + ')';
-      t.style.opacity = a > 2.6 ? 0 : (1 - a * 0.28);
-      t.style.zIndex = 10 - a;
-      t.classList.toggle('is-active', a === 0);
-      t.setAttribute('aria-pressed', a === 0 ? 'true' : 'false');
-    });
-    toolName.textContent = tools[active].dataset.name;
-  }
-  tools.forEach(function (t, i) { t.addEventListener('click', function () { active = i; layoutTools(); restartAuto(); }); });
-  var autoTimer = null;
-  function restartAuto() {
-    clearInterval(autoTimer);
-    if (!reduceMotion) autoTimer = setInterval(function () { active = (active + 1) % tools.length; layoutTools(); }, 2400);
-  }
-  var carousel = $('.tools-carousel');
-  carousel.addEventListener('mouseenter', function () { clearInterval(autoTimer); });
-  carousel.addEventListener('mouseleave', restartAuto);
-  window.addEventListener('resize', layoutTools);
-  layoutTools();
-  restartAuto();
-
-  /* ---------- Stickers: tilt on hover, click to peel & re-stick ---------- */
-  $$('.sticker').forEach(function (s) {
-    var body = $('.sticker-body', s);
-    s.addEventListener('pointermove', function (e) {
-      var r = s.getBoundingClientRect();
-      var x = (e.clientX - r.left) / r.width - 0.5;
-      var y = (e.clientY - r.top) / r.height - 0.5;
-      body.style.setProperty('--ty', (x * 22).toFixed(1) + 'deg');
-      body.style.setProperty('--tx', (-y * 22).toFixed(1) + 'deg');
-    });
-    s.addEventListener('pointerleave', function () {
-      body.style.setProperty('--ty', '0deg');
-      body.style.setProperty('--tx', '0deg');
-    });
-    s.addEventListener('click', function () {
-      s.classList.remove('repeel'); void s.offsetWidth; s.classList.add('repeel');
-    });
-    s.addEventListener('animationend', function (e) {
-      if (e.animationName === 'peelAgain') s.classList.remove('repeel');
-    });
-  });
-
-  /* REC sticker timecode */
-  var tc = $('[data-timecode]');
+  const tc = $(".about [data-timecode]");
   if (tc) {
-    var t0 = Date.now();
-    var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
-    setInterval(function () {
-      var s = Math.floor((Date.now() - t0) / 1000);
-      tc.textContent = pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(s % 60);
+    const t0 = Date.now();
+    const pad = (n) => (n < 10 ? "0" : "") + n;
+    setInterval(() => {
+      const s = Math.floor((Date.now() - t0) / 1000);
+      tc.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}`;
     }, 1000);
   }
+}
 
-  /* ---------- Footer: golden name fitted edge-to-edge, rises with scroll ---------- */
-  var footerName = $('.footer-name');
-  var footerWrap = $('.footer-name-wrap');
-  var ticking = false;
+/* ==============================================================
+   11. TOOLS CAROUSEL — endless row, drag/swipe, Dock-style pop
+   ============================================================== */
+function setupToolsCarousel() {
+  const stage = $(".tools-stage");
+  const track = $("#toolsTrack");
+  if (!stage || !track) return;
+  const originals = $$(".tool", track);
+  const count = originals.length;
 
-  function fitFooter() {
-    footerWrap.style.setProperty('--fs', '100px');
-    var w = footerName.getBoundingClientRect().width;
-    if (!w) return;
-    var fs = 100 * footerWrap.clientWidth / w;
-    footerWrap.style.setProperty('--fs', fs.toFixed(2) + 'px');
-    updateFooter();
-  }
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitFooter);
-  window.addEventListener('resize', fitFooter);
-  window.addEventListener('load', fitFooter);
-  fitFooter();
-
-  function updateFooter() {
-    ticking = false;
-    var r = footerWrap.getBoundingClientRect();
-    var vh = window.innerHeight;
-    // 0 when the wrap's top touches the bottom of the screen, 1 when its bottom does
-    var p = (vh - r.top) / r.height;
-    p = Math.max(0, Math.min(1, p));
-    footerName.style.setProperty('--p', reduceMotion ? 1 : p.toFixed(3));
-    // at the very bottom, Contact is the active section
-    if (atBottom()) {
-      navLinks.forEach(function (a) { a.classList.toggle('is-active', a.dataset.nav === 'contact'); });
+  const pitch = () => originals[0].offsetWidth + (parseFloat(getComputedStyle(track).columnGap) || 0);
+  function fill() {
+    const setsNeeded = Math.ceil(stage.clientWidth / (pitch() * count)) + 3;
+    const setsNow = $$(".tool", track).length / count;
+    for (let s = setsNow; s < setsNeeded; s++) {
+      originals.forEach((tool) => {
+        const copy = tool.cloneNode(true);
+        copy.setAttribute("aria-hidden", "true");
+        copy.tabIndex = -1;
+        track.appendChild(copy);
+      });
     }
   }
-  window.addEventListener('scroll', function () {
-    if (!ticking) { ticking = true; requestAnimationFrame(updateFooter); }
-  }, { passive: true });
-  window.addEventListener('resize', updateFooter);
-  updateFooter();
-})();
+  fill();
+  window.addEventListener("resize", fill);
+
+  const tools = () => $$(".tool", track);
+  const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const easeOut = (t) => 1 - Math.pow(1 - t, 3);
+  let pos = count, base = count, elapsed = 0, waitUntil = 0;
+  let drag = null, snap = null, blockClick = false, last = performance.now();
+  const pause = () => { waitUntil = performance.now() + SETTINGS.toolsResumeDelay; };
+  const snapTo = (target) => { snap = { from: pos, to: target, start: performance.now(), time: 550 }; };
+  function wrap() {
+    let shift = 0;
+    if (pos >= 2 * count) shift = -count;
+    if (pos < count) shift = count;
+    if (!shift) return;
+    pos += shift; base += shift;
+    if (drag) drag.startPos += shift;
+    if (snap) { snap.from += shift; snap.to += shift; }
+  }
+
+  stage.addEventListener("pointerdown", (e) => {
+    if (e.button !== 0) return;
+    drag = { startX: e.clientX, startPos: pos, lastX: e.clientX, lastTime: performance.now(), speed: 0, moved: false, id: e.pointerId };
+    snap = null;
+    pause();
+  });
+  window.addEventListener("pointermove", (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.startX;
+    if (!drag.moved && Math.abs(dx) > 6) { drag.moved = true; stage.classList.add("is-dragging"); }
+    if (!drag.moved) return;
+    const now = performance.now();
+    drag.speed = (e.clientX - drag.lastX) / Math.max(now - drag.lastTime, 1);
+    drag.lastX = e.clientX; drag.lastTime = now;
+    pos = drag.startPos - dx / pitch();
+    pause();
+  });
+  const endDrag = (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    if (drag.moved) {
+      blockClick = true;
+      setTimeout(() => { blockClick = false; }, 0);
+      const fling = -drag.speed * 220 / pitch();
+      snapTo(Math.round(pos + Math.max(-3, Math.min(3, fling))));
+    }
+    stage.classList.remove("is-dragging");
+    drag = null;
+    pause();
+  };
+  window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel", endDrag);
+
+  let wheelTimer;
+  stage.addEventListener("wheel", (e) => {
+    const side = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : (e.shiftKey ? e.deltaY : 0);
+    if (!side) return;
+    e.preventDefault();
+    snap = null;
+    pos += side / pitch();
+    pause();
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(() => snapTo(Math.round(pos)), 140);
+  }, { passive: false });
+
+  track.addEventListener("click", (e) => {
+    if (blockClick) return;
+    const tool = e.target.closest(".tool");
+    if (!tool) return;
+    tool.classList.remove("is-popping"); void tool.offsetWidth;
+    tool.classList.add("is-popping", "is-glowing");
+    clearTimeout(tool._glow);
+    tool._glow = setTimeout(() => tool.classList.remove("is-glowing"), 1600);
+    pause();
+  });
+  track.addEventListener("animationend", (e) => {
+    if (e.animationName !== "dock-pop") return;
+    const tool = e.target.closest(".tool");
+    if (tool) tool.classList.remove("is-popping");
+  });
+
+  function frame(now) {
+    const dt = Math.min(now - last, 100);
+    last = now;
+    const box = stage.getBoundingClientRect();
+    if (box.bottom > 0 && box.top < innerHeight) {
+      if (drag) {
+        // follows the pointer
+      } else if (snap) {
+        const t = Math.min((now - snap.start) / snap.time, 1);
+        pos = snap.from + (snap.to - snap.from) * easeOut(t);
+        if (t >= 1) { pos = base = snap.to; snap = null; elapsed = 0; }
+      } else if (now < waitUntil) {
+        elapsed = 0;
+      } else {
+        const rest = SETTINGS.toolsPauseTime, move = SETTINGS.toolsMoveTime;
+        elapsed += dt;
+        if (elapsed >= rest + move) { elapsed -= rest + move; base++; }
+        pos = base + (elapsed > rest ? easeInOut((elapsed - rest) / move) : 0);
+      }
+      wrap();
+      const step = pitch();
+      track.style.transform = `translateX(${box.width / 2 - (pos * step + originals[0].offsetWidth / 2)}px)`;
+
+      const middle = box.left + box.width / 2;
+      const reach = box.width * 0.2;
+      let closest = null, best = Infinity;
+      const all = tools();
+      const sizes = all.map((tool) => {
+        const r = tool.getBoundingClientRect();
+        const d = Math.abs(r.left + r.width / 2 - middle);
+        if (d < best) { best = d; closest = tool; }
+        return (1 + 0.2 * Math.max(0, 1 - d / reach)).toFixed(3);
+      });
+      all.forEach((tool, i) => {
+        tool.style.setProperty("--s", sizes[i]);
+        if (tool !== closest && tool.classList.contains("is-center")) tool.classList.remove("is-center");
+      });
+      if (closest && !closest.classList.contains("is-center")) closest.classList.add("is-center");
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+
+/* ==============================================================
+   12. CONTACT LINKS — magnetic pull
+   ============================================================== */
+function setupMagneticLinks() {
+  const links = $$(".contact-link");
+  links.forEach((l, i) => l.style.setProperty("--delay", `${i * 0.1}s`));
+  if (!canHover) return;
+  links.forEach((l) => {
+    l.addEventListener("mousemove", (e) => {
+      const b = l.getBoundingClientRect();
+      l.style.setProperty("--pull-x", `${(e.clientX - (b.left + b.width / 2)) * SETTINGS.magneticPull}px`);
+      l.style.setProperty("--pull-y", `${(e.clientY - (b.top + b.height / 2)) * SETTINGS.magneticPull}px`);
+    });
+    l.addEventListener("mouseleave", () => { l.style.setProperty("--pull-x", "0px"); l.style.setProperty("--pull-y", "0px"); });
+  });
+}
+
+/* ==============================================================
+   13. SCROLL ANIMATIONS — replay every time you scroll back
+   ============================================================== */
+function setupReveal() {
+  $$(".card").forEach((c, i) => c.style.setProperty("--delay", `${(i % 4) * SETTINGS.cardStagger}s`));
+  $$(".service").forEach((s, i) => s.style.setProperty("--delay", `${0.15 + i * 0.15}s`));
+  const items = [...$$("[data-reveal]"), ...$$(".card"), $(".services-list"), ...$$(".stickers"), $(".footer")].filter(Boolean);
+  const watcher = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const el = entry.target;
+      if (entry.isIntersecting) {
+        el.classList.add("is-visible");
+        if (el.classList.contains("footer")) startFooterSweep();
+      } else {
+        el.classList.remove("is-visible");
+      }
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px -6% 0px" });
+  items.forEach((i) => watcher.observe(i));
+}
+
+/* ==============================================================
+   14. FOOTER — fits the edges, letters climb in, coloured light
+   ============================================================== */
+const footerWrap = $(".footer-name-wrap");
+const footerName = $("#footerName");
+const FOOTER_LIGHTS = [
+  { kind: "pink",   w: 1.6,  h: 0.9,  drift: [0.30, 0.9, 1, 0.16, 1.4, 2] },
+  { kind: "orchid", w: 0.85, h: 1.5,  drift: [0.24, 1.2, 2, 0.24, 0.8, 1] },
+  { kind: "gold",   w: 0.7,  h: 0.48, drift: [0.16, 1.7, 0, 0.10, 1.3, 0] }
+];
+let footerLights = [], footerLetters = [], footerNamePos = { x: 0, y: 0 }, lightSize = 0;
+
+const lettersHTML = (text) => [...text]
+  .map((c, i) => `<span class="footer-letter" style="--i:${i}"><span class="footer-glyph">${c}</span></span>`).join("");
+
+function splitFooterName() {
+  const text = footerName.textContent.trim();
+  footerName.setAttribute("aria-label", text);
+  footerName.classList.add("is-base");
+  footerName.innerHTML = lettersHTML(text);
+  footerLights = FOOTER_LIGHTS.map((cfg) => {
+    const el = document.createElement("div");
+    el.className = `footer-light footer-light--${cfg.kind}`;
+    el.setAttribute("aria-hidden", "true");
+    el.innerHTML = `<span class="footer-name">${lettersHTML(text)}</span>`;
+    footerWrap.appendChild(el);
+    return { el, inner: el.firstElementChild, cfg };
+  });
+  const layers = [footerName, ...footerLights.map((l) => l.inner)];
+  footerLetters = [...text].map((_, i) => layers.map((layer) => $$(".footer-glyph", layer)[i]));
+}
+
+function fitFooterName() {
+  const style = getComputedStyle(footerName);
+  const text = footerName.getAttribute("aria-label");
+  footerWrap.style.fontSize = "100px";
+  footerName.style.marginLeft = "0px";
+  const width = footerName.getBoundingClientRect().width;
+  const ctx = document.createElement("canvas").getContext("2d");
+  ctx.font = `${style.fontWeight} 100px ${style.fontFamily}`;
+  const first = ctx.measureText(text[0]);
+  const lastM = ctx.measureText(text[text.length - 1]);
+  const spaceLeft = -first.actualBoundingBoxLeft;
+  const spaceRight = lastM.width - lastM.actualBoundingBoxRight;
+  const ink = (width - spaceLeft - spaceRight) * 1.004;
+  footerWrap.style.fontSize = `${(100 / ink) * 100}vw`;
+  footerName.style.marginLeft = `${-spaceLeft / 100 + 0.002 * ink / 100}em`;
+  measureFooter();
+}
+
+function measureFooter() {
+  footerNamePos = { x: footerName.offsetLeft, y: footerName.offsetTop };
+  lightSize = innerWidth * (innerWidth <= 700 ? 0.7 : 0.38) * SETTINGS.footerLightSize;
+  footerLights.forEach(({ el, cfg }) => { el.style.width = `${lightSize * cfg.w}px`; el.style.height = `${lightSize * cfg.h}px`; });
+  // silver: one gradient across the whole word, so each letter knows where it sits
+  footerWrap.style.setProperty("--ww", `${footerWrap.clientWidth}px`);
+  $$(".footer-letter", footerName).forEach((letter) => {
+    $(".footer-glyph", letter).style.setProperty("--gx", `${letter.offsetLeft}px`);
+  });
+}
+
+const footerLight = { x: -9999, y: 0, targetX: -9999, targetY: 0 };
+let footerFrame = null, footerRunUntil = 0, sweep = null;
+
+function runFooterLight() {
+  footerRunUntil = performance.now() + 1500;
+  if (footerFrame) return;
+  function step(now) {
+    if (sweep) {
+      const t = Math.min((now - sweep.start) / sweep.time, 1);
+      const eased = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      footerLight.targetX = sweep.fromX + (sweep.toX - sweep.fromX) * eased;
+      footerLight.targetY = sweep.y;
+      if (t > 0.88 && !footerWrap.matches(":hover")) footerWrap.classList.remove("is-lit");
+      if (t >= 1) sweep = null;
+    }
+    footerLight.x += (footerLight.targetX - footerLight.x) * 0.16;
+    footerLight.y += (footerLight.targetY - footerLight.y) * 0.16;
+    const s = now / 1000;
+    const wobble = SETTINGS.footerWobble * lightSize;
+    footerLights.forEach(({ el, inner, cfg }) => {
+      const [ax, fx, px, ay, fy, py] = cfg.drift;
+      const bx = footerLight.x + Math.sin(s * fx + px) * ax * wobble - (lightSize * cfg.w) / 2;
+      const by = footerLight.y + Math.cos(s * fy + py) * ay * wobble - (lightSize * cfg.h) / 2;
+      el.style.transform = `translate3d(${bx.toFixed(1)}px, ${by.toFixed(1)}px, 0)`;
+      inner.style.transform = `translate3d(${(footerNamePos.x - bx).toFixed(1)}px, ${(footerNamePos.y - by).toFixed(1)}px, 0)`;
+    });
+    if (footerWrap.classList.contains("is-lit")) footerRunUntil = now + 1500;
+    footerFrame = now < footerRunUntil ? requestAnimationFrame(step) : null;
+  }
+  footerFrame = requestAnimationFrame(step);
+}
+
+function startFooterSweep() {
+  if (footerWrap.matches(":hover")) return;
+  setTimeout(() => {
+    if (footerWrap.matches(":hover")) return;
+    const h = footerWrap.offsetHeight;
+    sweep = { start: performance.now(), time: 3200, fromX: -0.35 * innerWidth, toX: 1.35 * innerWidth, y: h * 0.5 };
+    footerLight.x = footerLight.targetX = sweep.fromX;
+    footerLight.y = footerLight.targetY = sweep.y;
+    footerWrap.classList.add("is-lit");
+    runFooterLight();
+  }, 1600);
+}
+
+function setupFooterLight() {
+  window.addEventListener("resize", measureFooter);
+  if (!canHover) return;
+  const toLocal = (e) => { const b = footerWrap.getBoundingClientRect(); return { x: e.clientX - b.left, y: e.clientY - b.top }; };
+  footerWrap.addEventListener("mouseenter", (e) => {
+    sweep = null;
+    const p = toLocal(e);
+    footerLight.x = footerLight.targetX = p.x;
+    footerLight.y = footerLight.targetY = p.y;
+    footerWrap.classList.add("is-lit");
+    runFooterLight();
+  });
+  footerWrap.addEventListener("mousemove", (e) => {
+    const p = toLocal(e);
+    footerLight.targetX = p.x;
+    footerLight.targetY = p.y;
+    const reach = innerWidth * 0.22;
+    footerLetters.forEach((glyphs) => {
+      const b = glyphs[0].getBoundingClientRect();
+      const d = Math.abs(e.clientX - (b.left + b.width / 2));
+      const lift = `${-Math.max(0, 1 - d / reach) * SETTINGS.footerLift}%`;
+      glyphs.forEach((g) => g.style.setProperty("--lift", lift));
+    });
+  });
+  footerWrap.addEventListener("mouseleave", () => {
+    footerWrap.classList.remove("is-lit");
+    footerLetters.forEach((glyphs) => glyphs.forEach((g) => g.style.setProperty("--lift", "0%")));
+  });
+}
+
+function setupFooter() {
+  $("#year").textContent = new Date().getFullYear();
+  splitFooterName();
+  fitFooterName();
+  afterFonts(fitFooterName);
+  window.addEventListener("resize", fitFooterName);
+  setupFooterLight();
+}
+
+/* ==============================================================
+   15. BACK TO TOP — rewinds the page with a timecode counting down
+   ============================================================== */
+function setupRewind() {
+  const btn = $("#toTop");
+  const time = $(".to-top-time", btn);
+  const fx = $(".rewind-fx");
+  const pad = (n, l = 2) => String(Math.floor(n)).padStart(l, "0");
+  const timecode = (px) => {
+    const frames = Math.round(px / 4);           // 4px of page = 1 frame at 24 fps
+    const f = frames % 24, s = Math.floor(frames / 24);
+    return `${pad(s / 3600)}:${pad((s / 60) % 60)}:${pad(s % 60)}:${pad(f)}`;
+  };
+  let running = false;
+  btn.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (running) return;
+    running = true;
+    btn.classList.add("is-rewinding");
+    fx.classList.add("is-on");
+    const startY = scrollY;
+    const duration = Math.min(2.6, Math.max(1.2, startY / 2600));
+    if (smoothScroll) {
+      smoothScroll.scrollTo(0, { duration, easing: (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2) });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+    const started = performance.now();
+    (function tick(now) {
+      time.textContent = timecode(scrollY);
+      if (scrollY > 2 && now - started < duration * 1000 + 1500) { requestAnimationFrame(tick); return; }
+      time.textContent = timecode(0);
+      setTimeout(() => { btn.classList.remove("is-rewinding"); fx.classList.remove("is-on"); running = false; }, 400);
+    })(started);
+  });
+}
+
+/* ==============================================================
+   START
+   ============================================================== */
+setupThemeSwitch();
+setupSmoothScroll();
+setupBanner();
+setupLogo();
+splitWords();
+setupNavbar();
+setupFilters();
+setupCardTilt();
+setupPopup();
+setupAboutLines();
+setupStickers();
+setupToolsCarousel();
+setupMagneticLinks();
+setupFooter();
+setupReveal();
+setupRewind();
