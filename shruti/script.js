@@ -21,7 +21,10 @@ const SETTINGS = {
   parallaxName: 0.2,             // banner name drifts up on scroll
   nameSpreadOnScroll: 0.25,      // banner letters spread apart on scroll
   closePopupWhenVideoEnds: true,
-  smoothness: 0.08,              // smooth scrolling: lower = floatier, 1 = off
+  smoothness: 0.07,              // smooth scrolling: lower = floatier, 1 = off
+  depthShift: 70,                // px a depth-1 layer drifts up/down across the screen
+  depthPush: 260,                // px a depth-1 layer sinks back (Z) away from the centre
+  heroZoom: 260,                 // px the banner name flies toward you while scrolling
   cardStagger: 0.1,              // seconds between cards in a row
   cardTilt: 6,                   // degrees thumbnails tilt toward the mouse
   toolsMoveTime: 1400,           // ms per tools step (slow → fast → slow)
@@ -104,7 +107,7 @@ function scrollToTarget(target, opts = {}) {
 
 function setupSmoothScroll() {
   if (window.Lenis && SETTINGS.smoothness < 1) {
-    smoothScroll = new Lenis({ lerp: SETTINGS.smoothness });
+    smoothScroll = new Lenis({ lerp: SETTINGS.smoothness, wheelMultiplier: 0.9, smoothWheel: true });
     const frame = (time) => { smoothScroll.raf(time); requestAnimationFrame(frame); };
     requestAnimationFrame(frame);
   }
@@ -153,10 +156,16 @@ function setupNavbar() {
     placePill();
   }
 
+  let lastY = scrollY;
   function onScroll() {
-    nav.classList.add("is-scrolling");
-    clearTimeout(stopTimer);
-    stopTimer = setTimeout(() => nav.classList.remove("is-scrolling"), SETTINGS.scrollStopDelay);
+    // hide only while the page is really moving (smooth scroll's tiny settling steps don't count)
+    const moved = Math.abs(scrollY - lastY);
+    lastY = scrollY;
+    if (moved > 1.2) {
+      nav.classList.add("is-scrolling");
+      clearTimeout(stopTimer);
+      stopTimer = setTimeout(() => nav.classList.remove("is-scrolling"), SETTINGS.scrollStopDelay);
+    }
     nav.classList.toggle("is-on-page", scrollY > hero.offsetHeight - nav.offsetHeight);
     updateCurrent();
   }
@@ -210,7 +219,7 @@ function setupBanner() {
       el.style.translate = `0 ${scrollY * SETTINGS.parallaxVideo}px`;
       el.style.scale = String(1 + p * 0.12);
     });
-    content.style.transform = `translateY(${-scrollY * SETTINGS.parallaxName}px)`;
+    content.style.transform = `translate3d(0, ${-scrollY * SETTINGS.parallaxName}px, ${p * SETTINGS.heroZoom}px)`;
     content.style.opacity = String(Math.max(0, 1 - p * 1.4));
     boxes.forEach((b, i) => { b.style.transform = `translateX(${(i - middle) * p * SETTINGS.nameSpreadOnScroll}em)`; });
   });
@@ -518,7 +527,8 @@ function setupStickers() {
         if (!drag.moved && Math.hypot(mx, my) > 6) { drag.moved = true; s.classList.add("is-dragging"); }
         if (drag.moved) {
           dx = drag.sx + mx; dy = drag.sy + my;
-          s.style.translate = `${dx}px ${dy}px`;
+          s.style.setProperty("--dx", `${dx}px`);
+          s.style.setProperty("--dy", `${dy}px`);
         }
         return;
       }
@@ -924,6 +934,48 @@ function setupRewind() {
 }
 
 /* ==============================================================
+   16. DEPTH PARALLAX (Z position)
+   Each layer gets a depth. While it crosses the screen it drifts
+   (deeper = more) and sinks back in Z away from the centre, coming
+   forward as it reaches the middle.
+   ============================================================== */
+function setupDepth() {
+  const set = (els, depth) => els.forEach((el, i) => { el.dataset.depth = typeof depth === "function" ? depth(i) : depth; });
+  const cardDepths = [0.7, 1.15, 0.85, 1.3];
+  const stickerDepths = [1.4, 0.8, 1.2, 0.6, 1.5, 0.9, 1.3, 0.7, 1.1, 1.45];
+  set($$(".card"), (i) => cardDepths[i % 4]);
+  set($$(".about .sticker"), (i) => stickerDepths[i % stickerDepths.length]);
+  set($$("[data-split]"), 0.35);
+  set($$(".about-text"), 0.25);
+  set($$(".tools-stage"), 0.45);
+  set($$(".service"), (i) => 0.45 + i * 0.2);
+  set($$(".contact-links"), 0.4);
+
+  let items = [];
+  const absTop = (el) => { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
+  function measure() {
+    items = $$("[data-depth]")
+      .filter((el) => el.offsetParent !== null)
+      .map((el) => ({ el, depth: parseFloat(el.dataset.depth) || 0, mid: absTop(el) + el.offsetHeight / 2 }));
+    update();
+  }
+  function update() {
+    const view = scrollY + innerHeight / 2;
+    items.forEach(({ el, depth, mid }) => {
+      const p = Math.max(-1.6, Math.min(1.6, (mid - view) / innerHeight));
+      if (Math.abs(p) > 1.55) return; // far off screen: leave it
+      el.style.setProperty("--py", `${(p * depth * SETTINGS.depthShift).toFixed(1)}px`);
+      el.style.setProperty("--pz", `${(-Math.abs(p) * depth * SETTINGS.depthPush).toFixed(1)}px`);
+    });
+  }
+  measure();
+  afterFonts(measure);
+  window.addEventListener("resize", measure);
+  $$(".filter").forEach((b) => b.addEventListener("click", () => setTimeout(measure, 450)));
+  onScrollFrame(update);
+}
+
+/* ==============================================================
    START
    ============================================================== */
 setupThemeSwitch();
@@ -942,3 +994,4 @@ setupMagneticLinks();
 setupFooter();
 setupReveal();
 setupRewind();
+setupDepth();

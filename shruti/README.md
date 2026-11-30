@@ -15,7 +15,7 @@ Open `index.html` in a browser. No build step.
 
 ### A video card
 - `data-src` — an `.mp4` in `assets/videos/`, a YouTube link, or a Vimeo link
-- `data-ratio` — `16/9`, `4/3` or `9/16` (9:16 and reels open in a tall pop-up)
+- `data-ratio` — `16/9` (horizontal) or `9/16` (vertical, opens in a tall pop-up)
 - `data-cat` — `long`, `reels` or `saas` (matches the filter buttons)
 - `data-tag`, `data-info`, `data-client`, `data-year` — shown in the pop-up
 - Thumbnail — add `<img src="assets/images/thumb.jpg" alt="">` as the first thing inside `.card-thumb`
@@ -25,9 +25,10 @@ The sample clips in `assets/videos/` are placeholders — delete them once real 
 ## Motion (settings at the top of `script.js` and `styles.css`)
 - Smooth scrolling (Lenis, `libs/`), every scroll animation replays when you scroll back
 - Banner: letters rise and tighten, "PORTFOLIO" spreads in, parallax + letter spread on scroll
-- Navbar: drops in, current section glows with a sliding pill
+- Navbar: drops in, disappears while you scroll and glides back when you stop; current section glows with a sliding pill
+- Depth parallax: cards, stickers, headings and sections drift and sink back in Z away from the centre (`depthShift` / `depthPush` in `script.js`); the banner name flies toward you on scroll (`heroZoom`)
 - Headings slide up word by word; About text lights up line by line
-- Work: film-cut reveal, sliding filter pill, hover tilt + Play pill; pop-up with letterbox bars
+- Work: cards rise and the thumbnail is uncovered from the bottom (Ronie's reveal), sliding filter pill, hover tilt + Play pill; pop-up with letterbox bars
 - Stickers: drag them anywhere, click to peel; click the logo 5× for sticker rain
 - Tools: endless row, drag/swipe, Dock-style pop on click
 - Footer: silver letters climb in; a pink/orchid/gold light sweeps and follows the mouse
