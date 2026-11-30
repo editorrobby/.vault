@@ -941,9 +941,7 @@ function setupRewind() {
    ============================================================== */
 function setupDepth() {
   const set = (els, depth) => els.forEach((el, i) => { el.dataset.depth = typeof depth === "function" ? depth(i) : depth; });
-  const cardDepths = [0.7, 1.15, 0.85, 1.3];
   const stickerDepths = [1.4, 0.8, 1.2, 0.6, 1.5, 0.9, 1.3, 0.7, 1.1, 1.45];
-  set($$(".card"), (i) => cardDepths[i % 4]);
   set($$(".about .sticker"), (i) => stickerDepths[i % stickerDepths.length]);
   set($$("[data-split]"), 0.35);
   set($$(".about-text"), 0.25);

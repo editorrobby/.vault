@@ -336,7 +336,7 @@ section, header { scroll-margin-top: 10vh; }
 /* ==============================================================
    5. WORK
    ============================================================== */
-.work { max-width: 1440px; margin: 0 auto; padding: 14vh var(--side) 8vh; }
+.work { max-width: 1440px; margin: 0 auto; padding: 9vh var(--side) 2vh; }
 .work-head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 3vh 4%; }
 .section-title { margin: 0; font-size: clamp(30px, 3.4vw, 54px); font-weight: 600; letter-spacing: -.03em; line-height: 1.08; }
 .section-sub { margin: 1.4vh 0 0; font-size: clamp(13px, 1vw, 16px); color: var(--muted); }
@@ -367,7 +367,7 @@ section, header { scroll-margin-top: 10vh; }
   pointer-events: none;
 }
 
-.board { margin-top: 4vh; columns: 4; column-gap: 1.6%; }
+.board { margin-top: 3vh; columns: 4; column-gap: 1.6%; }
 
 .card { display: block; width: 100%; margin: 0 0 5%; text-align: left; break-inside: avoid; outline: none; }
 .card[hidden] { display: none; }
@@ -452,7 +452,7 @@ section, header { scroll-margin-top: 10vh; }
 /* ==============================================================
    6. ABOUT + STICKERS
    ============================================================== */
-.about { padding: 12vh 0 6vh; }
+.about { padding: 4vh 0 6vh; }
 .about-stage {
   max-width: 1320px;
   margin: 0 auto;
@@ -989,9 +989,7 @@ section, header { scroll-margin-top: 10vh; }
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(8, 6, 10, .82);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  background: #000;
   opacity: 0;
   visibility: hidden;
   transition: opacity .4s ease, visibility .4s;
@@ -1184,16 +1182,16 @@ section, header { scroll-margin-top: 10vh; }
   .cd-tag { font-size: 9px; border-width: 3px; }
 }
 @media (max-width: 700px) {
-  :root { --side: 5%; --corner: 8px; }
+  :root { --side: 7%; --corner: 8px; }
   .nav { top: 1.2vh; left: 3%; width: 94%; padding: 4px 6px 4px 4px; }
   .nav-links a { padding: 7px 9px; font-size: 12px; }
   .logo { width: 30px; }
   .theme-toggle { right: 4%; bottom: 2.5vh; }
-  .work { padding-top: 9vh; }
+  .work { padding-top: 5vh; }
   .work-head { flex-direction: column; align-items: flex-start; }
-  .filters { margin-left: -1em; }
+  .filters { margin-left: 0; }
   .filter { padding: .5em .8em; }
-  .about { padding-top: 8vh; }
+  .about { padding-top: 1vh; }
   .about-copy { padding: 0 2%; }
   .tools { padding-top: 10vh; }
   .tools-track { gap: 4.5vw; }
