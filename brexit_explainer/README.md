@@ -22,3 +22,13 @@ node tools/render.js build/frames --all 4             # frames (Playwright)
 ```
 Palette: Union Flag navy #012169, red #C8102E and white, on mostly white (#F8F9FB) backgrounds, with dark navy #0A1633 for three beats. No warm tones.
 Fonts: Libre Caslon Display, Libre Baskerville, Oswald, Barlow Condensed, Pinyon Script (Google Fonts).
+
+## After Effects project (both videos in one project)
+`output/Britain_Explainer_AE_project.zip`: unzip it, install `Fonts/`, then in After Effects run
+`File > Scripts > Run Script File > Build_Britain_Explainer_AE.jsx`. It builds v2 (British) and v1 (French)
+into one project, with a MAIN comp, scene comps, transition comps and an SFX comp for each version, then saves
+`Britain_Explainer_v1_v2.aep`. See `README_AFTER_EFFECTS.txt` inside the zip.
+
+Rebuild the package: `tools/ae/measure.js` (browser text/path measurements) > `tools/ae/raster.js` (SVG to PNG footage)
+> `tools/ae/build_ae.js` (convert + write JSX). `tools/ae/mock_ae_test.js` runs the JSX against a strict mock of the
+AE scripting DOM and checks every layer's placement against the engine.
