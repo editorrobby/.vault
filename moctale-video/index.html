@@ -1,0 +1,536 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Moctale — intro</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1080px;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1080px;overflow:hidden;background:#050308;font-family:'Inter Display','Inter',sans-serif;color:#fff}
+.abs{position:absolute;left:0;top:0}
+canvas#bg{position:absolute;inset:0}
+#world{position:absolute;inset:0;perspective:1500px;perspective-origin:540px 470px;transform-origin:540px 470px}
+
+/* ---------- dashboards ---------- */
+.dash{position:absolute;left:0;top:0;width:460px;height:285px;border-radius:16px;overflow:hidden;
+  box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.09),0 0 60px rgba(130,70,255,.18);transform-style:preserve-3d}
+.bgimg{background-size:cover;background-position:50% 28%}
+
+.nf{background:#141414;padding:12px 14px}
+.nf-top{display:flex;align-items:center;gap:9px;height:20px}
+.nf-logo{color:#e50914;font-weight:900;font-size:19px;letter-spacing:.3px;transform:scaleY(1.3);margin-right:6px}
+.nav{font-size:8.5px;color:#d0d0d0;font-family:'Inter'}
+.nav b{color:#fff}
+.sp{flex:1}
+.ic{width:12px;height:12px;border-radius:3px;background:#3a3a3a}
+.nf-h{font-size:12px;font-weight:700;margin:10px 0 7px;font-family:'Inter'}
+.nf-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.nf-tile{aspect-ratio:16/9;border-radius:4px;position:relative}
+.nf-tile i{position:absolute;left:4px;top:2px;color:#e50914;font-style:normal;font-weight:900;font-size:10px;text-shadow:0 1px 2px #000}
+
+.pv{background:#0f171e}
+.pv-top{display:flex;align-items:center;gap:10px;padding:10px 14px 8px}
+.pv-logo{font-family:'Inter';font-weight:800;font-size:16px;letter-spacing:-.3px;position:relative;color:#fff;margin-right:8px}
+.pv-logo:after{content:'';position:absolute;left:2px;right:18px;bottom:-4px;height:6px;border-bottom:2.5px solid #1aa3ff;border-radius:0 0 50% 50%}
+.pv-hero{margin:0 14px;height:118px;border-radius:8px;position:relative;overflow:hidden}
+.pv-hero:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#0f171e 0%,rgba(15,23,30,.85) 30%,rgba(15,23,30,0) 65%)}
+.pv-hero .t{position:absolute;left:14px;top:30px;font-weight:800;font-size:20px;letter-spacing:-.4px}
+.pv-hero .s{position:absolute;left:14px;top:58px;font-size:8px;color:#9fb3c8;font-family:'Inter'}
+.pv-hero .b{position:absolute;left:14px;top:76px;background:#fff;color:#0f171e;font-size:8px;font-weight:700;padding:5px 10px;border-radius:4px;font-family:'Inter'}
+.pv-row{font-size:10px;font-weight:700;margin:10px 14px 6px;font-family:'Inter'}
+.pv-row span{color:#1aa3ff}
+.pv-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 14px}
+.pv-tile{aspect-ratio:16/10;border-radius:4px;position:relative;overflow:hidden}
+.pv-tile:after{content:'';position:absolute;left:0;bottom:0;height:3px;background:#1aa3ff;width:var(--p)}
+
+.cr{background:#000;display:flex}
+.cr-side{width:38px;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:13px;border-right:1px solid #1b1b1b}
+.cr-logo{width:20px;height:20px;border-radius:50%;background:#ff6a00;position:relative}
+.cr-logo:after{content:'';position:absolute;width:11px;height:11px;border-radius:50%;background:#fff;right:3px;top:4px;box-shadow:inset 3px 0 0 #ff6a00}
+.cr-side .ic{width:11px;height:11px;background:#444}
+.cr-gen{width:84px;padding:28px 0 0 10px;font-family:'Inter';font-size:8px;color:#9a9a9a;display:flex;flex-direction:column;gap:9px}
+.cr-gen b{color:#fff}
+.cr-main{flex:1;padding:8px 12px 0 4px}
+.cr-h{text-align:center;font-size:8px;letter-spacing:1.5px;color:#bbb;font-family:'Inter';margin-bottom:8px}
+.cr-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px 6px}
+.cr-tile{aspect-ratio:2/3;border-radius:2px}
+.cr-tile.sel{outline:2px solid #ff6a00;outline-offset:1px}
+.cr-cap{font-family:'Inter';font-size:5.5px;color:#ddd;margin-top:3px;height:8px;white-space:nowrap;overflow:hidden}
+
+/* ---------- flyers / phone ---------- */
+.flyer{position:absolute;left:0;top:0;border-radius:7px;background-size:100% 100%;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+#phone{position:absolute;left:0;top:0;border-radius:52px;background:#0c0b10;
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.16),0 0 0 6px rgba(20,18,28,1),0 40px 120px rgba(0,0,0,.8),0 0 120px rgba(140,70,255,.35);overflow:hidden}
+#screen{position:absolute;left:12px;top:12px;right:12px;bottom:12px;border-radius:40px;overflow:hidden;background:#0a0a0a}
+#scrollc{position:absolute;left:50%;top:50%;width:330px;height:744px;transform:translate(-50%,-50%)}
+#sbar{position:absolute;left:50%;top:50%;width:330px;height:744px;transform:translate(-50%,-50%);pointer-events:none}
+#sbar .bar{position:absolute;left:0;top:0;width:330px;height:35px;background:#000;display:flex;align-items:center;padding:4px 26px 0 30px;font-family:'Inter';font-weight:600;font-size:13px}
+#sbar .isl{position:absolute;left:50%;top:9px;width:92px;height:24px;border-radius:14px;background:#000;transform:translateX(-50%);box-shadow:0 0 0 1px #111}
+.sig{display:flex;gap:2px;align-items:flex-end;margin-right:6px}.sig i{width:3px;background:#fff;border-radius:1px}
+.bat{width:22px;height:11px;border:1.5px solid rgba(255,255,255,.6);border-radius:3px;padding:1px}.bat i{display:block;height:100%;width:70%;background:#fff;border-radius:1px}
+#cardbg{position:absolute;inset:0;border-radius:inherit;background:radial-gradient(120% 120% at 30% 15%,#3a1f6e 0%,#170d2c 45%,#0a0812 100%);opacity:0}
+#cardshine{position:absolute;inset:0;border-radius:inherit;opacity:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);background-size:250% 100%}
+#ring{position:absolute;left:0;top:0;border-radius:70px;border:2px solid rgba(180,130,255,.9);opacity:0}
+
+/* ---------- mascot ---------- */
+#mwrap{position:absolute;left:0;top:0;width:320px;height:280px;margin:-140px 0 0 -160px;transform-origin:160px 140px}
+#mglow{position:absolute;left:0;top:0;width:600px;height:600px;margin:-300px 0 0 -300px;border-radius:50%;
+  background:radial-gradient(circle,rgba(150,80,255,.55) 0%,rgba(110,50,230,.22) 35%,rgba(80,30,200,0) 68%)}
+
+/* ---------- captions ---------- */
+.cap{position:absolute;left:90px;width:900px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 15px;
+  font-weight:600;font-size:50px;letter-spacing:-1px;line-height:1.18}
+.cap .w{position:relative;display:inline-block;padding:0 4px;z-index:1;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.cap .hl{position:absolute;left:0;top:0;border-radius:10px;z-index:0;box-shadow:0 0 30px rgba(124,58,237,.5)}
+
+.emo{position:absolute;left:0;top:0;font-size:86px;line-height:1;margin:-43px 0 0 -43px;font-family:'Noto Color Emoji';filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+#wordmark{position:absolute;left:0;top:640px;width:1080px;text-align:center;font-weight:800;font-size:58px;letter-spacing:8px;opacity:0}
+#vign{position:absolute;inset:0;pointer-events:none;background:radial-gradient(75% 75% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,0,0,.65) 100%)}
+canvas#grain{position:absolute;inset:0;width:1080px;height:1080px;opacity:.07;mix-blend-mode:overlay;pointer-events:none}
+#fade{position:absolute;inset:0;background:#000;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg" width="1080" height="1080"></canvas>
+  <div id="world"></div>
+  <div id="mglow"></div>
+  <div id="phone"><div id="cardbg"></div><div id="screen"><canvas id="scrollc" width="440" height="992"></canvas>
+    <div id="sbar"><div class="bar">9:41<div class="sp"></div><div class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></div><div class="bat"><i></i></div></div><div class="isl"></div></div>
+  </div><div id="cardshine"></div></div>
+  <div id="ring"></div>
+  <div id="flyers"></div>
+  <div id="mwrap">
+    <svg id="mascot" viewBox="-160 -140 320 280" width="320" height="280" overflow="visible">
+      <defs>
+        <radialGradient id="bodyG" cx="38%" cy="30%" r="80%">
+          <stop offset="0" stop-color="#e4e3ea"/><stop offset=".6" stop-color="#c3c2cb"/><stop offset="1" stop-color="#9d9ba8"/>
+        </radialGradient>
+      </defs>
+      <path id="mShape" fill="url(#bodyG)" d="M0,-74 C26,-74 36,-100 70,-100 C108,-100 125,-58 125,0 C125,58 108,100 70,100 C36,100 26,74 0,74 C-26,74 -36,100 -70,100 C-108,100 -125,58 -125,0 C-125,-58 -108,-100 -70,-100 C-36,-100 -26,-74 0,-74 Z"/>
+      <path id="mWhite" fill="#fff" opacity="0" d="M0,-74 C26,-74 36,-100 70,-100 C108,-100 125,-58 125,0 C125,58 108,100 70,100 C36,100 26,74 0,74 C-26,74 -36,100 -70,100 C-108,100 -125,58 -125,0 C-125,-58 -108,-100 -70,-100 C-36,-100 -26,-74 0,-74 Z"/>
+      <g id="mFace">
+        <ellipse id="blushL" cx="-62" cy="22" rx="13" ry="7" fill="#ff7aa8" opacity="0"/>
+        <ellipse id="blushR" cx="62" cy="22" rx="13" ry="7" fill="#ff7aa8" opacity="0"/>
+        <path id="browL" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+        <path id="browR" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/>
+        <g id="eyes">
+          <ellipse id="eyeL" cx="-40" cy="0" rx="11" ry="17" fill="#111"/>
+          <ellipse id="eyeR" cx="40" cy="0" rx="11" ry="17" fill="#111"/>
+          <circle id="shL" cx="-36" cy="-6" r="3.6" fill="#fff" opacity=".9"/>
+          <circle id="shR" cx="44" cy="-6" r="3.6" fill="#fff" opacity=".9"/>
+        </g>
+        <path id="mouth" fill="#111" stroke="#111" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>
+      </g>
+    </svg>
+  </div>
+  <div id="emos"></div>
+  <div id="wordmark">MOCTALE</div>
+  <div id="caps"></div>
+  <div id="vign"></div>
+  <canvas id="grain" width="540" height="540"></canvas>
+  <div id="fade"></div>
+</div>
+
+<script>
+// ======================= helpers =======================
+const $ = id => document.getElementById(id);
+const clamp = (v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const lerp = (a,b,p)=>a+(b-a)*p;
+const seg = (t,a,b)=>clamp((t-a)/(b-a));
+const eOutC = p=>1-Math.pow(1-p,3);
+const eInC = p=>p*p*p;
+const eIO = p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+const eOutBack = (p,s=1.7)=>1+(s+1)*Math.pow(p-1,3)+s*Math.pow(p-1,2);
+const eOutQuint = p=>1-Math.pow(1-p,5);
+const bell = (t,a,b)=>{const p=seg(t,a,b);return Math.sin(Math.PI*p)**2;};
+function rng(seed){let s=seed>>>0;return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296;};}
+const R = rng(7);
+
+const FPS=30, DURATION=17.5;
+const CX=540, CY=470;
+
+// ======================= dashboards =======================
+const P = n=>`assets/posters/p${String(n).padStart(2,'0')}.jpg`;
+const posters=[0,1,2,3,4,7,8,9,10,11,12,13,14,15,16];
+const world=$('world');
+
+function nfHTML(){
+  const ids=[8,12,16,0,14,3,15,7,13,4,1,2];
+  return `<div class="dash nf" id="d0"><div class="nf-top"><span class="nf-logo">NETFLIX</span>
+  <span class="nav">Home</span><span class="nav">TV Shows</span><span class="nav">Movies</span><span class="nav">New &amp; Popular</span><span class="nav"><b>My List</b></span>
+  <span class="sp"></span><span class="ic"></span><span class="ic"></span><span class="ic" style="background:#2b7de9"></span></div>
+  <div class="nf-h">My List</div><div class="nf-grid">${ids.map(i=>`<div class="nf-tile bgimg" style="background-image:url(${P(i)})"><i>N</i></div>`).join('')}</div></div>`;
+}
+function pvHTML(){
+  const ids=[14,13,9,4,11];
+  return `<div class="dash pv" id="d1"><div class="pv-top"><span class="pv-logo">prime video</span>
+  <span class="nav"><b>Home</b></span><span class="nav">Movies</span><span class="nav">TV Shows</span><span class="nav">Live TV</span><span class="sp"></span><span class="ic" style="background:#25313d"></span><span class="ic" style="background:#25313d"></span></div>
+  <div class="pv-hero bgimg" style="background-image:url(${P(8)});background-position:50% 22%"><div class="t">SCAM 2010</div><div class="s">New chapter unfolds · Season 1</div><div class="b">▶ Play</div></div>
+  <div class="pv-row"><span>prime</span> Continue watching</div>
+  <div class="pv-grid">${ids.map((i,k)=>`<div class="pv-tile bgimg" style="background-image:url(${P(i)});--p:${[70,35,90,20,55][k]}%"></div>`).join('')}</div></div>`;
+}
+function crHTML(){
+  const ids=[16,12,2,1,15,3,0,7,10,11];
+  const names=['The One Piece','Godzilla Minus Zero','Narnia','Ice Age','The Studio','Thomas Crown','Love & War','Dirty Picture 2','The Love Nest','Easy Street'];
+  return `<div class="dash cr" id="d2"><div class="cr-side"><div class="cr-logo"></div><span class="ic"></span><span class="ic"></span><span class="ic"></span><span class="ic"></span><span class="ic"></span></div>
+  <div class="cr-gen"><span>☆ Popular</span><span>Newly Added</span><span>A–Z</span><b>Action</b><span>Adventure</span><span>Comedy</span><span>Drama</span><span>Fantasy</span><span>Romance</span></div>
+  <div class="cr-main"><div class="cr-h">BROWSE</div><div class="cr-grid">${ids.map((i,k)=>`<div><div class="cr-tile bgimg ${k==0?'sel':''}" style="background-image:url(${P(i)})"></div><div class="cr-cap">${names[k]}</div></div>`).join('')}</div></div></div>`;
+}
+world.innerHTML = nfHTML()+pvHTML()+crHTML();
+const dashes=[$('d0'),$('d1'),$('d2')];
+// final layout (centre x,y) + rotation; enter config
+const DASH=[
+  {x:262,y:250,rx:6, ry:24, rz:-4, s:1,   tin:5.30, from:{x:-420,y:-180,z:-900,ry:70,rz:-25}},
+  {x:822,y:290,rx:6, ry:-24,rz:4,  s:1,   tin:6.80, from:{x:1500,y:-120,z:-900,ry:-70,rz:25}},
+  {x:540,y:720,rx:22,ry:0,  rz:-1.5,s:.94, tin:8.25, from:{x:540,y:1500,z:-700,rx:70,rz:-10}},
+];
+
+// ======================= flyers =======================
+// Exact poster slots of the first frame of the app footage (720x1624 source px)
+const SLOTS={A:[32,74,304,278],B:[384,74,304,278],C:[32,484,304,456],D:[384,484,304,456],E:[32,1072,304,404],F:[384,1072,304,404]};
+const FLY=[
+  {k:'C',x:545,y:105,r:-8,d:.7},{k:'D',x:985,y:575,r:12,d:.9},{k:'A',x:92,y:540,r:9,d:.75},
+  {k:'F',x:1000,y:60,r:-9,d:.6},{k:'B',x:150,y:805,r:-16,d:.6},{k:'E',x:930,y:800,r:14,d:.65},
+];
+const flyEl=$('flyers');
+FLY.forEach((f,i)=>{const e=document.createElement('div');e.className='flyer';e.style.backgroundImage=`url(assets/flyers/${f.k}.jpg)`;
+  const [, ,w,h]=SLOTS[f.k];e.style.width=w+'px';e.style.height=h+'px';flyEl.appendChild(e);f.el=e;f.w=w;f.h=h;f.t0=8.7+i*0.12;f.tf=12.05+i*0.11;});
+
+// ======================= scroll footage =======================
+const scrollImgs=[];for(let i=1;i<=101;i++){const im=new Image();im.src=`assets/scroll/s${String(i).padStart(3,'0')}.jpg`;scrollImgs.push(im);}
+const sctx=$('scrollc').getContext('2d');
+
+// ======================= captions =======================
+const CHUNKS=[
+  {text:'Okay, why is finding',                   a:1.00,b:1.95,y:760},
+  {text:'something to watch',                     a:1.95,b:2.95,y:760},
+  {text:'harder than finding a date?',            a:2.95,b:4.55,y:760, hl:{'date?':'#ff3d8b'}},
+  {text:'One movie is on Netflix,',               a:5.45,b:6.85,y:915, hl:{'Netflix,':'#e50914'}},
+  {text:'one show is on Prime,',                  a:6.85,b:8.20,y:915, hl:{'Prime,':'#1a98ff'}},
+  {text:'your anime is somewhere else…',          a:8.25,b:10.15,y:915,hl:{'anime':'#ff6a00'}},
+  {text:'So what if you could just…',             a:10.70,b:12.15,y:925},
+  {text:'put it all in one place?',               a:12.25,b:14.30,y:925, hl:{'one':'#8b3dff','place?':'#8b3dff'}},
+];
+const capsEl=$('caps');
+CHUNKS.forEach((c,ci)=>{
+  const d=document.createElement('div');d.className='cap';d.style.top=c.y+'px';
+  const hl=document.createElement('div');hl.className='hl';d.appendChild(hl);
+  const words=c.text.split(' ');
+  // timing weighted by length, extra pause after punctuation
+  const wts=words.map(w=>w.length+2+(/[,…?]$/.test(w)?3:0));
+  const tot=wts.reduce((a,b)=>a+b,0);let acc=c.a;
+  c.words=words.map((w,i)=>{const s=document.createElement('span');s.className='w';s.textContent=w;d.appendChild(s);
+    const st=acc;acc+=wts[i]/tot*(c.b-c.a-0.25);return{el:s,w,st,en:acc,col:(c.hl&&c.hl[w])||null};});
+  c.el=d;c.hlEl=hl;capsEl.appendChild(d);
+  const next=CHUNKS[ci+1];
+  c.consec = !!(next && next.a-c.b<0.3);
+  c.out = c.consec ? next.a-0.27 : c.b+0.3;
+  c.outD = c.consec ? 0.15 : 0.3;
+});
+
+// ======================= emoji pops =======================
+const EMO=[
+  {e:'🍿',t:2.45,ang:-35,dist:205,life:1.6},
+  {e:'📺',t:2.70,ang:-150,dist:200,life:1.4},
+  {e:'💘',t:3.95,ang:-30,dist:210,life:1.2},
+  {e:'🥀',t:4.10,ang:-148,dist:205,life:1.05},
+  {e:'💡',t:11.05,ang:-90,dist:175,life:1.25},
+  {e:'✨',t:16.15,ang:-40,dist:190,life:1.3,abs:[540,470]},
+  {e:'✨',t:16.25,ang:-145,dist:180,life:1.2,abs:[540,470]},
+];
+const emoEl=$('emos');
+EMO.forEach(m=>{const d=document.createElement('div');d.className='emo';d.textContent=m.e;emoEl.appendChild(d);m.el=d;});
+
+// ======================= mascot expressions =======================
+// eye: eye height factor; bl/br: brow rotation (deg, + = inner end down); bly/bry: brow raise (px, - = up)
+// smile: -1..1 ; open: 0..1 ; mw: mouth half-width ; lx,ly: look offset ; blush
+const EX={
+  happy:    {eye:1,   bl:0,  br:0,  bly:0,  bry:0,  smile:1,   open:.45, mw:17, lx:0,  ly:0,  blush:.35},
+  neutral:  {eye:1,   bl:0,  br:0,  bly:0,  bry:0,  smile:.55, open:.05, mw:16, lx:0,  ly:0,  blush:0},
+  curious:  {eye:1.05,bl:-12,br:8,  bly:-9, bry:2,  smile:.25, open:.12, mw:14, lx:-3, ly:-2, blush:0},
+  thinking: {eye:.95, bl:10, br:-14,bly:2,  bry:-7, smile:-.15,open:.05, mw:12, lx:12, ly:-10,blush:0},
+  annoyed:  {eye:.72, bl:16, br:-16,bly:4,  bry:4,  smile:-.55,open:.08, mw:15, lx:0,  ly:2,  blush:0},
+  surprised:{eye:1.2, bl:-6, br:6,  bly:-12,bry:-12,smile:0,   open:1,   mw:12,oh:1,  lx:0,  ly:-2, blush:0},
+  worried:  {eye:1,   bl:-18,br:18, bly:-3, bry:-3, smile:-.65,open:.12, mw:14, lx:0,  ly:4,  blush:0},
+  sad:      {eye:.85, bl:-20,br:20, bly:-1, bry:-1, smile:-.8, open:.02, mw:13, lx:0,  ly:8,  blush:0},
+  lookL:    {eye:1,   bl:-6, br:2,  bly:-4, bry:0,  smile:.35, open:.08, mw:15, lx:-16,ly:-9, blush:0},
+  lookR:    {eye:1.05,bl:-2, br:-8, bly:0,  bry:-6, smile:.15, open:.1,  mw:14, lx:16, ly:-7, blush:0},
+  lookD:    {eye:1,   bl:-14,br:14, bly:-2, bry:-2, smile:-.4, open:.1,  mw:14, lx:0,  ly:12, blush:0},
+  excited:  {eye:1.1, bl:-4, br:4,  bly:-10,bry:-10,smile:1,   open:.95, mw:18, lx:0,  ly:-2, blush:.45},
+};
+const EXTL=[[0,'happy'],[1.0,'curious'],[1.9,'thinking'],[2.95,'annoyed'],[3.85,'surprised'],[4.35,'worried'],
+  [5.15,'neutral'],[5.6,'lookL'],[7.0,'lookR'],[8.4,'lookD'],[9.3,'sad'],[10.65,'thinking'],[11.0,'surprised'],
+  [11.45,'excited'],[12.3,'happy'],[13.6,'excited'],[14.4,'happy'],[15.35,'excited']];
+const BLINKS=[1.65,3.35,5.95,7.7,9.0,10.5,12.9,14.6];
+function exprAt(t){
+  let i=0;while(i<EXTL.length-1&&EXTL[i+1][0]<=t)i++;
+  const cur=EX[EXTL[i][1]];
+  const prev=i>0?EX[EXTL[i-1][1]]:cur;
+  const p=eIO(seg(t,EXTL[i][0],EXTL[i][0]+0.2));
+  const o={};for(const k in cur)o[k]=lerp(prev[k],cur[k],p);return o;
+}
+function talkAmt(t){
+  for(const c of CHUNKS){if(t>=c.a&&t<=c.b-0.1){
+    const ph=t*13.5+Math.sin(t*4.3)*2.2;return 0.15+0.55*Math.abs(Math.sin(ph))*(0.6+0.4*Math.sin(t*7.1));}}
+  return 0;
+}
+function setFace(t,extraLook){
+  const e=exprAt(t);
+  const talk=talkAmt(t);
+  let blink=1;for(const b of BLINKS){const d=Math.abs(t-b);if(d<0.07)blink=Math.min(blink,lerp(0.08,1,d/0.07));}
+  const lx=e.lx+(extraLook?extraLook[0]:0), ly=e.ly+(extraLook?extraLook[1]:0);
+  const ery=17*e.eye*blink, erx=11*(blink<.5?1.15:1);
+  [['eyeL',-40],['eyeR',40]].forEach(([id,x])=>{const el=$(id);el.setAttribute('cx',x+lx*1.25);el.setAttribute('cy',ly*1.2);el.setAttribute('ry',ery.toFixed(2));el.setAttribute('rx',erx);});
+  [['shL',-36],['shR',44]].forEach(([id,x])=>{const el=$(id);el.setAttribute('cx',x+lx*1.25);el.setAttribute('cy',-6*e.eye+ly*1.2);el.setAttribute('opacity',blink>.6?.9:0);});
+  // brows: left inner end is on the right side
+  const by=-34+ly*0.9;
+  $('browL').setAttribute('d',bp(-40+lx,by+e.bly-(e.eye-1)*10,e.bl));
+  $('browR').setAttribute('d',bp(40+lx,by+e.bry-(e.eye-1)*10,-e.br));
+  // mouth
+  const open=clamp(e.open*(talk>0?0.55:1)+talk*(e.open>.8?0.25:0.9),0,1.15);
+  const sm=e.smile, w=e.mw+talk*2, my=33+ly*0.8, mx=lx*0.9;
+  const oh=e.oh||0;
+  const cy=my-sm*5, tc=my+sm*7-oh*open*18;
+  const bc=cy+Math.max(0,sm)*6+open*(30+oh*8)+(sm<0?open*3:0);
+  const f=v=>v.toFixed(1);
+  $('mouth').setAttribute('d',`M${f(mx-w)},${f(cy)} Q${f(mx)},${f(tc)} ${f(mx+w)},${f(cy)} C${f(mx+w*(1+oh*.15))},${f(bc)} ${f(mx-w*(1+oh*.15))},${f(bc)} ${f(mx-w)},${f(cy)} Z`);
+  $('blushL').setAttribute('opacity',e.blush);$('blushR').setAttribute('opacity',e.blush);
+  $('blushL').setAttribute('cx',-62+lx);$('blushR').setAttribute('cx',62+lx);
+  return {open};
+}
+// brow arc centred at (cx,y) rotated ang degrees (positive = right end goes down)
+function bp(cx,y,ang){
+  const a=ang*Math.PI/180,L=15,c=Math.cos(a),s=Math.sin(a);
+  const ax=cx-L*c,ay=y-L*s,bx=cx+L*c,by=y+L*s;
+  const qx=cx+7*s,qy=y-7*c;
+  return `M${ax.toFixed(1)},${ay.toFixed(1)} Q${qx.toFixed(1)},${qy.toFixed(1)} ${bx.toFixed(1)},${by.toFixed(1)}`;
+}
+
+// ======================= background =======================
+const bg=$('bg'),g=bg.getContext('2d');
+const STARS=[];for(let i=0;i<620;i++)STARS.push({x:(R()*2-1)*4.2,y:(R()*2-1)*4.2,z:R()*3,tw:R()*6.28,tr:1+R()*3,hue:R()});
+// camera travel through the starfield: integrate speed
+function speed(t){
+  return 0.035 + 3.2*bell(t,4.65,5.6) + 0.04*seg(t,5.3,5.8) - 1.25*bell(t,10.55,11.8) + 0.9*bell(t,15.55,16.35);
+}
+const ZT=[];{let z=0;for(let i=0;i<=DURATION*300+10;i++){ZT.push(z);z+=speed(i/300)/300;}}
+const camZ=t=>ZT[Math.max(0,Math.min(ZT.length-1,Math.round(t*300)))];
+const NEB=[{x:250,y:230,r:470,c:'120,40,230',a:.40},{x:870,y:300,r:420,c:'40,80,220',a:.32},{x:620,y:880,r:560,c:'180,30,150',a:.22},
+  {x:120,y:820,r:360,c:'70,30,170',a:.30},{x:540,y:470,r:300,c:'130,70,255',a:.18}];
+function drawBG(t,cam){
+  g.globalCompositeOperation='source-over';g.fillStyle='#050308';g.fillRect(0,0,1080,1080);
+  g.globalCompositeOperation='lighter';
+  // bottom glow (Airbuds-like)
+  const glowA = lerp(lerp(1,0.45,seg(t,4.8,5.6)),0.85,seg(t,10.6,12));
+  let gr=g.createRadialGradient(540,1180,0,540,1180,820);
+  gr.addColorStop(0,`rgba(120,45,220,${.75*glowA})`);gr.addColorStop(.45,`rgba(80,25,170,${.32*glowA})`);gr.addColorStop(1,'rgba(40,10,90,0)');
+  g.fillStyle=gr;g.fillRect(0,0,1080,1080);
+  // nebula
+  const nebA = seg(t,4.85,5.7)*lerp(1,0.65,seg(t,10.6,11.8));
+  if(nebA>0){for(const [i,n] of NEB.entries()){
+    const x=CX+(n.x-CX+Math.sin(t*.25+i)*30)*(0.55+0.45*cam), y=CY+(n.y-CY+Math.cos(t*.2+i*2)*25)*(0.55+0.45*cam), r=n.r*(0.6+0.4*cam);
+    const q=g.createRadialGradient(x,y,0,x,y,r);q.addColorStop(0,`rgba(${n.c},${n.a*nebA})`);q.addColorStop(1,`rgba(${n.c},0)`);g.fillStyle=q;g.fillRect(0,0,1080,1080);}}
+  // stars
+  const cz=camZ(t), sp=speed(t);const F=300;
+  const starBoost=lerp(0.55,1,seg(t,4.7,5.4));
+  for(const s of STARS){
+    let z=3-(((cz+ (3-s.z))%3)+3)%3; if(z<0.04)continue;
+    const px=CX+s.x*F/z, py=CY+s.y*F/z;
+    if(px<-50||px>1130||py<-50||py>1130)continue;
+    const far=clamp((3-z)/0.7), near=clamp(z/0.15);
+    let a=far*near*(0.55+0.45*Math.sin(t*s.tr+s.tw))*starBoost;
+    const r=clamp(0.5+0.9/z,0.5,3.2);
+    const col=s.hue<.15?'190,170,255':s.hue<.25?'255,200,240':'235,235,255';
+    const dz=Math.abs(sp)>0.25?sp*0.06:0;
+    if(dz!==0){const z2=z+dz; if(z2>0.04){const qx=CX+s.x*F/z2,qy=CY+s.y*F/z2;
+      g.strokeStyle=`rgba(${col},${a*0.9})`;g.lineWidth=r;g.lineCap='round';g.beginPath();g.moveTo(qx,qy);g.lineTo(px,py);g.stroke();continue;}}
+    g.fillStyle=`rgba(${col},${a})`;g.beginPath();g.arc(px,py,r,0,6.283);g.fill();
+  }
+  // warp flash
+  const fl=bell(t,4.95,5.45);
+  if(fl>0){const q=g.createRadialGradient(CX,CY,0,CX,CY,700);q.addColorStop(0,`rgba(170,120,255,${.35*fl})`);q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(0,0,1080,1080);}
+  g.globalCompositeOperation='source-over';
+}
+// grain
+const grain=$('grain'),gg=grain.getContext('2d');const grainFrames=[];
+for(let k=0;k<6;k++){const id=gg.createImageData(540,540);const r2=rng(100+k);for(let i=0;i<id.data.length;i+=4){const v=r2()*255;id.data[i]=id.data[i+1]=id.data[i+2]=v;id.data[i+3]=255;}grainFrames.push(id);}
+
+// ======================= main render =======================
+function setT(el,tr){el.style.transform=tr;}
+function render(t){
+  // --- camera (world zoom-out in scene 3)
+  const cam = lerp(1,0.58,eIO(seg(t,10.55,11.75)));
+  drawBG(t,cam);
+  gg.putImageData(grainFrames[Math.floor(t*FPS)%6],0,0);
+
+  world.style.transform=`scale(${cam})`;
+
+  // --- dashboards
+  dashes.forEach((el,i)=>{
+    const D=DASH[i];const pin=eOutQuint(seg(t,D.tin,D.tin+0.85));
+    const f=D.from;
+    const fl=Math.sin(t*1.1+i*2)*6, fr=Math.sin(t*.8+i)*1.2;
+    let x=lerp(f.x,D.x,pin), y=lerp(f.y,D.y,pin)+fl*pin, z=lerp(f.z,0,pin);
+    let rx=lerp(f.rx||D.rx,D.rx,pin), ry=lerp(f.ry||D.ry,D.ry,pin), rz=lerp(f.rz,D.rz,pin)+fr*pin, s=D.s;
+    // scene 3: sucked into the phone
+    const suck=eInC(seg(t,11.85+i*0.1,12.55+i*0.1));
+    if(suck>0){const tx=CX+(540-CX)/cam, ty=CY+(470-CY)/cam; x=lerp(x,tx,suck);y=lerp(y,ty,suck);s*=lerp(1,0.08,suck);rz+=suck*40*(i%2?1:-1);}
+    const op=clamp(pin*1.6)*(1-clamp((suck-0.6)/0.4));
+    el.style.opacity=op; el.style.filter=pin<1?`blur(${(1-pin)*10}px)`:'none';
+    el.style.display=op<=0.001?'none':'';
+    setT(el,`translate3d(${x-230}px,${y-142}px,${z}px) rotateX(${rx}deg) rotateY(${ry}deg) rotateZ(${rz}deg) scale(${s})`);
+  });
+
+  // --- phone
+  const ph=$('phone');
+  const pin=eOutC(seg(t,11.65,12.5));
+  const col=eIO(seg(t,15.25,16.0));            // collapse into card
+  let pw=lerp(354,232,col), phh=lerp(768,232,col), pcx=540, pcy=lerp(lerp(1500,455,pin),470,col);
+  const prad=lerp(52,62,col);
+  ph.style.display=t<11.6?'none':'block';
+  ph.style.width=pw+'px';ph.style.height=phh+'px';ph.style.borderRadius=prad+'px';
+  const ptilt=(1-pin)*35;
+  setT(ph,`translate(${pcx-pw/2}px,${pcy-phh/2}px) perspective(1200px) rotateX(${ptilt}deg)`);
+  $('screen').style.opacity=1-seg(t,15.25,15.6);
+  $('screen').style.borderRadius=lerp(40,50,col)+'px';
+  $('cardbg').style.opacity=seg(t,15.3,15.7);
+  // shine sweep over the card
+  const shp=seg(t,16.25,16.95);$('cardshine').style.opacity=shp>0&&shp<1?1:0;$('cardshine').style.backgroundPosition=`${lerp(130,-30,shp)}% 0`;
+  // footage
+  const fi=Math.round(clamp((t-13.45)*FPS,0,100));
+  const fop=seg(t,13.2,13.5);
+  $('scrollc').style.opacity=fop;
+  if(fop>0){sctx.drawImage(scrollImgs[fi],0,0,440,992);}
+  // card glow pulse ring
+  const rp=seg(t,16.1,16.9);const ring=$('ring');ring.style.opacity=rp>0&&rp<1?(1-rp)*0.9:0;
+  const rs=232+rp*260;ring.style.width=rs+'px';ring.style.height=rs+'px';ring.style.borderRadius=(62+rp*80)+'px';
+  setT(ring,`translate(${540-rs/2}px,${470-rs/2}px)`);
+  ph.style.boxShadow=`0 0 0 1.5px rgba(255,255,255,${lerp(.16,.22,col)}),0 0 0 ${lerp(6,0,col)}px rgba(20,18,28,1),0 40px 120px rgba(0,0,0,.8),0 0 ${lerp(120,160,col)}px rgba(140,70,255,${.35+0.3*bell(t,16.0,17.2)})`;
+
+  // --- flyers
+  const scrW=330, sc=scrW/720;
+  const sx0=pcx-165, sy0=pcy-372; // screen origin at full size
+  FLY.forEach((f,i)=>{
+    const app=eOutC(seg(t,f.t0,f.t0+0.9));
+    const go=eIO(seg(t,f.tf,f.tf+0.95));
+    const [ox,oy,w,h]=SLOTS[f.k];
+    // debris position in world space -> screen
+    const dx=f.x+Math.sin(t*.7+i)*14, dy=f.y+Math.cos(t*.6+i*1.7)*12;
+    const wx=CX+(dx-CX)*cam, wy=CY+(dy-CY)*cam;
+    const ds=0.36*f.d*cam*lerp(0.5,1,app);
+    const dr=f.r+Math.sin(t*.9+i)*4;
+    // slot target
+    const tx=sx0+(ox+w/2)*sc, ty=sy0+(oy+h/2)*sc, ts=sc;
+    const x=lerp(wx,tx,go), y=lerp(wy,ty,go)-Math.sin(Math.PI*go)*60, s=lerp(ds,ts,go), r=lerp(dr,0,go);
+    const hide=t>13.55;
+    f.el.style.display=(app<=0||hide)?'none':'block';
+    f.el.style.opacity=clamp(app*1.4)*lerp(0.55+0.4*f.d,1,go);
+    f.el.style.filter=go<0.98?`blur(${(1-f.d)*5*(1-go)}px)`:'none';
+    f.el.style.borderRadius=lerp(14,4/sc,go)+'px';
+    setT(f.el,`translate(${x-w/2}px,${y-h/2}px) rotate(${r}deg) scale(${s})`);
+  });
+
+  // --- mascot
+  const mw=$('mwrap');
+  const pop=seg(t,0.3,0.95);
+  let ms=1.25*eOutBack(pop,2.2);
+  let mx=540, my=430;
+  // transition into cosmos
+  const tr=eIO(seg(t,4.7,5.45));
+  ms=lerp(ms,0.62,tr); my=lerp(430,470,tr);
+  // camera in scene 3
+  ms*=lerp(1,0.85,eIO(seg(t,10.55,11.75)));
+  // hop aside when the phone arrives
+  const hop=eIO(seg(t,11.75,12.45));
+  mx=lerp(mx,205,hop); my=lerp(my,640,hop)-Math.sin(Math.PI*hop)*140; ms=lerp(ms,0.5,hop);
+  // jump into the card -> becomes the logo
+  const jump=eIO(seg(t,15.45,16.05));
+  mx=lerp(mx,540,jump); my=lerp(my,470,jump)-Math.sin(Math.PI*jump)*190; ms=lerp(ms,0.5,jump);
+  let rot=Math.sin(t*1.3)*2.5*(1-jump)+ (hop>0&&hop<1?Math.sin(Math.PI*hop)*-14:0) + (jump>0&&jump<1?Math.sin(Math.PI*jump)*360*0+Math.sin(Math.PI*jump)*12:0);
+  const settled=seg(t,16.05,16.1);
+  const bob=Math.sin(t*2.2)*7*(1-settled);
+  // emphasis bump on "date?"
+  const bump=bell(t,3.8,4.25);
+  my+=bob-bump*28;
+  const face=setFace(t, t<5.2?null:null);
+  // squash & stretch
+  let sq=0;
+  if(t>=0.3&&t<1.6)sq+=0.16*Math.sin((t-0.3)*22)*Math.exp(-(t-0.3)*5);
+  sq+=face.open*0.03 + bump*0.08;
+  const landH=seg(t,12.45,13.1); if(landH>0&&landH<1)sq+=0.18*Math.sin(landH*Math.PI*3)*(1-landH);
+  const landJ=seg(t,16.05,16.7); if(landJ>0&&landJ<1)sq+=0.2*Math.sin(landJ*Math.PI*3)*(1-landJ);
+  mw.style.display=pop<=0?'none':'block';
+  setT(mw,`translate(${mx}px,${my}px) rotate(${rot}deg) scale(${ms*(1+sq)},${ms*(1-sq)})`);
+  // become white logo
+  const lg=seg(t,15.8,16.1);
+  $('mWhite').setAttribute('opacity',lg);$('mFace').setAttribute('opacity',1-lg);
+  mw.style.filter=`drop-shadow(0 ${18*ms}px ${30*ms}px rgba(0,0,0,.55)) drop-shadow(0 0 ${lerp(0,26,lg)}px rgba(200,160,255,${0.6*lg}))`;
+  // glow behind
+  const mg=$('mglow');const gs=ms*(1+0.06*Math.sin(t*3))*(1-0.5*jump);
+  mg.style.opacity=clamp(pop*1.5)*lerp(1,0.55,tr)*(1-0.6*hop)*(1-jump*0.4);
+  setT(mg,`translate(${mx}px,${my}px) scale(${gs})`);
+
+  // --- emoji pops (orbit around mascot)
+  EMO.forEach(m=>{
+    const p=seg(t,m.t,m.t+m.life);
+    if(p<=0||p>=1){m.el.style.display='none';return;}
+    m.el.style.display='block';
+    const pin=eOutBack(seg(t,m.t,m.t+0.35),2.4), out=seg(t,m.t+m.life-0.3,m.t+m.life);
+    const base=m.abs||[mx,my], k=m.abs?1:ms/1.25;
+    const a=(m.ang+Math.sin(t*2+m.t)*6)*Math.PI/180, d=m.dist*k*(0.55+0.45*pin)+p*30;
+    const ex=base[0]+Math.cos(a)*d, ey=base[1]+Math.sin(a)*d - p*20;
+    const es=Math.max(0,pin)*(1-out*0.5)*(m.abs?0.8:Math.max(0.65,k));
+    m.el.style.opacity=1-out;
+    setT(m.el,`translate(${ex}px,${ey}px) rotate(${Math.sin(t*5+m.t)*12}deg) scale(${es})`);
+  });
+
+  // --- captions
+  CHUNKS.forEach(c=>{
+    const vis=t>=c.a-0.13&&t<c.out+c.outD+0.02;
+    c.el.style.display=vis?'flex':'none';if(!vis)return;
+    const outP=seg(t,c.out,c.out+c.outD);
+    let cur=-1;
+    c.words.forEach((w,i)=>{
+      const ip=eOutC(seg(t,w.st-0.12,w.st+0.12));
+      const blur=(1-ip)*14+outP*12;
+      w.el.style.opacity=ip*(1-outP);
+      w.el.style.filter=blur>0.2?`blur(${blur}px)`:'none';
+      w.el.style.transform=`translateY(${(1-ip)*18-outP*10}px)`;
+      w.el.style.color=t>=w.st?'#fff':'rgba(255,255,255,.92)';
+      if(t>=w.st&&t<c.b+0.2)cur=i;
+    });
+    const hl=c.hlEl;
+    if(cur<0||outP>0.9){hl.style.opacity=0;return;}
+    const W=c.words[cur], N=c.words[Math.min(cur+1,c.words.length-1)];
+    const mv=eIO(seg(t,W.en-0.07,W.en));
+    const r0={x:W.el.offsetLeft,y:W.el.offsetTop,w:W.el.offsetWidth,h:W.el.offsetHeight};
+    const r1={x:N.el.offsetLeft,y:N.el.offsetTop,w:N.el.offsetWidth,h:N.el.offsetHeight};
+    const sameLine=r0.y===r1.y; const m2=(cur+1<c.words.length)?(sameLine?mv:(mv>.5?1:0)):0;
+    const colr=(m2>.5?N:W).col||'#7c3aed';
+    const pinH=eOutBack(seg(t,c.words[0].st,c.words[0].st+0.18));
+    hl.style.opacity=(1-outP);
+    hl.style.background=colr;hl.style.boxShadow=`0 0 34px ${colr}88`;
+    const hx=lerp(r0.x,r1.x,m2)-2, hy=lerp(r0.y,r1.y,m2)+6, hw=lerp(r0.w,r1.w,m2)+4, hh=r0.h-8;
+    hl.style.left=hx+'px';hl.style.top=hy+'px';hl.style.width=hw+'px';hl.style.height=hh+'px';
+    hl.style.transform=`scale(${pinH})`;
+  });
+
+  // --- wordmark
+  const wm=seg(t,16.35,16.95);const wmE=eOutC(wm);
+  $('wordmark').style.opacity=wmE;$('wordmark').style.letterSpacing=lerp(26,8,wmE)+'px';
+  $('wordmark').style.filter=wm<1?`blur(${(1-wmE)*14}px)`:'none';
+  setT($('wordmark'),`translateY(${(1-wmE)*20}px)`);
+
+  // --- fade in
+  $('fade').style.opacity=1-eOutC(seg(t,0,0.45));
+}
+
+const pre=[...posters.map(P),...'ABCDEF'.split('').map(k=>`assets/flyers/${k}.jpg`)].map(u=>{const im=new Image();im.src=u;return im;});
+window.ready = Promise.all([...document.images,...scrollImgs,...pre].map(im=>im.decode().catch(()=>{}))).then(()=>document.fonts.ready);
+window.render=render;
+// live preview when opened in a browser normally
+if(!navigator.webdriver){let t0=null;const loop=ts=>{if(t0===null)t0=ts;const t=((ts-t0)/1000)%DURATION;render(t);requestAnimationFrame(loop);};window.ready.then(()=>requestAnimationFrame(loop));}
+</script>
+</body>
+</html>
