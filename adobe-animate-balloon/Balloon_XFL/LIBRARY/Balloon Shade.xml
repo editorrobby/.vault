@@ -1,0 +1,22 @@
+<DOMSymbolItem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://ns.adobe.com/xfl/2008/" name="Balloon Shade" itemID="6b178dda-00000002" symbolType="graphic" lastModified="1796705754">
+  <timeline>
+    <DOMTimeline name="Balloon Shade">
+      <layers>
+        <DOMLayer name="Shade" color="#4F80FF" current="true" isSelected="true">
+          <frames>
+            <DOMFrame index="0" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#B5172A" alpha="0.45"/></FillStyle></fills>
+                  <edges>
+                    <Edge fillStyle1="1" edges="!776 221[734 517 577 707[420 898 240 873[59 848 -39 621[-137 394 -96 99[-54 -197 103 -387[260 -578 440 -553[621 -528 719 -301[817 -74 776 221"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+      </layers>
+    </DOMTimeline>
+  </timeline>
+</DOMSymbolItem>

@@ -1,0 +1,23 @@
+<DOMSymbolItem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://ns.adobe.com/xfl/2008/" name="Balloon Body" itemID="6b178dda-00000001" symbolType="graphic" lastModified="1796705754">
+  <timeline>
+    <DOMTimeline name="Balloon Body">
+      <layers>
+        <DOMLayer name="Body" color="#4F80FF" current="true" isSelected="true">
+          <frames>
+            <DOMFrame index="0" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#E63946"/></FillStyle></fills>
+                  <strokes><StrokeStyle index="1"><SolidStroke scaleMode="normal" weight="2.5"><fill><SolidColor color="#7A1520"/></fill></SolidStroke></StrokeStyle></strokes>
+                  <edges>
+                    <Edge fillStyle1="1" strokeStyle="1" edges="!0 -1160[398 -1160 679 -820[960 -480 960 0[960 880 120 1200|-120 1200[-960 880 -960 0[-960 -480 -679 -820[-398 -1160 0 -1160"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+      </layers>
+    </DOMTimeline>
+  </timeline>
+</DOMSymbolItem>

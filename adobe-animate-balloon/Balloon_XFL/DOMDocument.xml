@@ -1,0 +1,505 @@
+<DOMDocument xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://ns.adobe.com/xfl/2008/" width="550" height="400" frameRate="24" currentTimeline="1" xflVersion="2.97" creatorInfo="Adobe Animate" platform="Windows" versionInfo="Saved by Animate Windows 19.0" majorVersion="19" nextSceneIdentifier="2" backgroundColor="#FFFFFF">
+  <symbols>
+    <Include href="Balloon Body.xml" itemIcon="1" loadImmediate="false" itemID="6b178dda-00000001" lastModified="1796705754"/>
+    <Include href="Balloon Shade.xml" itemIcon="1" loadImmediate="false" itemID="6b178dda-00000002" lastModified="1796705754"/>
+    <Include href="Balloon Shine.xml" itemIcon="1" loadImmediate="false" itemID="6b178dda-00000003" lastModified="1796705754"/>
+    <Include href="Balloon.xml" itemIcon="1" loadImmediate="false" itemID="6b178dda-00000004" lastModified="1796705754"/>
+    <Include href="Cloud.xml" itemIcon="1" loadImmediate="false" itemID="6b178dda-00000005" lastModified="1796705754"/>
+  </symbols>
+  <timelines>
+    <DOMTimeline name="Scene 1">
+      <layers>
+        <DOMLayer name="Guide: Spacing (keyframes)" color="#FF2D95" layerType="guide" locked="true" current="true" isSelected="true">
+          <frames>
+            <DOMFrame index="0" duration="145" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#FF2D95"/></FillStyle></fills>
+                  <edges>
+                    <Edge fillStyle1="1" edges="!4560 9440[4560 9465 4542 9482[4525 9500 4500 9500[4475 9500 4458 9482[4440 9465 4440 9440[4440 9415 4458 9398[4475 9380 4500 9380[4525 9380 4542 9398[4560 9415 4560 9440"/>
+                    <Edge fillStyle1="1" edges="!5365 9147[5365 9171 5348 9189[5330 9207 5305 9207[5280 9207 5263 9189[5245 9171 5245 9147[5245 9122 5263 9104[5280 9087 5305 9087[5330 9087 5348 9104[5365 9122 5365 9147"/>
+                    <Edge fillStyle1="1" edges="!6080 8954[6080 8978 6062 8996[6045 9014 6020 9014[5995 9014 5977 8996[5960 8978 5960 8954[5960 8929 5977 8911[5995 8894 6020 8894[6045 8894 6062 8911[6080 8929 6080 8954"/>
+                    <Edge fillStyle1="1" edges="!6624 8783[6624 8808 6606 8826[6588 8843 6564 8843[6539 8843 6521 8826[6504 8808 6504 8783[6504 8758 6521 8741[6539 8723 6564 8723[6588 8723 6606 8741[6624 8758 6624 8783"/>
+                    <Edge fillStyle1="1" edges="!6938 8548[6938 8572 6920 8590[6903 8608 6878 8608[6853 8608 6835 8590[6818 8572 6818 8548[6818 8523 6835 8505[6853 8488 6878 8488[6903 8488 6920 8505[6938 8523 6938 8548"/>
+                    <Edge fillStyle1="1" edges="!6990 8189[6990 8214 6973 8231[6955 8249 6930 8249[6906 8249 6888 8231[6870 8214 6870 8189[6870 8164 6888 8146[6906 8129 6930 8129[6955 8129 6973 8146[6990 8164 6990 8189"/>
+                    <Edge fillStyle1="1" edges="!6782 7707[6782 7732 6764 7749[6747 7767 6722 7767[6697 7767 6679 7749[6662 7732 6662 7707[6662 7682 6679 7664[6697 7647 6722 7647[6747 7647 6764 7664[6782 7682 6782 7707"/>
+                    <Edge fillStyle1="1" edges="!6344 7159[6344 7184 6326 7202[6308 7219 6284 7219[6259 7219 6241 7202[6224 7184 6224 7159[6224 7134 6241 7117[6259 7099 6284 7099[6308 7099 6326 7117[6344 7134 6344 7159"/>
+                    <Edge fillStyle1="1" edges="!5735 6634[5735 6659 5717 6677[5700 6694 5675 6694[5650 6694 5632 6677[5615 6659 5615 6634[5615 6610 5632 6592[5650 6574 5675 6574[5700 6574 5717 6592[5735 6610 5735 6634"/>
+                    <Edge fillStyle1="1" edges="!5035 6210[5035 6235 5017 6252[5000 6270 4975 6270[4950 6270 4933 6252[4915 6235 4915 6210[4915 6185 4933 6168[4950 6150 4975 6150[5000 6150 5017 6168[5035 6185 5035 6210"/>
+                    <Edge fillStyle1="1" edges="!4335 5917[4335 5941 4318 5959[4300 5977 4275 5977[4250 5977 4233 5959[4215 5941 4215 5917[4215 5892 4233 5874[4250 5857 4275 5857[4300 5857 4318 5874[4335 5892 4335 5917"/>
+                    <Edge fillStyle1="1" edges="!3726 5724[3726 5748 3709 5766[3691 5784 3666 5784[3642 5784 3624 5766[3606 5748 3606 5724[3606 5699 3624 5681[3642 5664 3666 5664[3691 5664 3709 5681[3726 5699 3726 5724"/>
+                    <Edge fillStyle1="1" edges="!3288 5553[3288 5578 3271 5596[3253 5613 3228 5613[3203 5613 3186 5596[3168 5578 3168 5553[3168 5528 3186 5511[3203 5493 3228 5493[3253 5493 3271 5511[3288 5528 3288 5553"/>
+                    <Edge fillStyle1="1" edges="!3080 5318[3080 5342 3062 5360[3044 5378 3020 5378[2995 5378 2977 5360[2960 5342 2960 5318[2960 5293 2977 5275[2995 5258 3020 5258[3044 5258 3062 5275[3080 5293 3080 5318"/>
+                    <Edge fillStyle1="1" edges="!3132 4959[3132 4984 3115 5001[3097 5019 3072 5019[3047 5019 3030 5001[3012 4984 3012 4959[3012 4934 3030 4916[3047 4899 3072 4899[3097 4899 3115 4916[3132 4934 3132 4959"/>
+                    <Edge fillStyle1="1" edges="!3446 4477[3446 4502 3429 4519[3411 4537 3386 4537[3362 4537 3344 4519[3326 4502 3326 4477[3326 4452 3344 4434[3362 4417 3386 4417[3411 4417 3429 4434[3446 4452 3446 4477"/>
+                    <Edge fillStyle1="1" edges="!3990 3929[3990 3954 3973 3972[3955 3989 3930 3989[3905 3989 3888 3972[3870 3954 3870 3929[3870 3904 3888 3887[3905 3869 3930 3869[3955 3869 3973 3887[3990 3904 3990 3929"/>
+                    <Edge fillStyle1="1" edges="!4705 3404[4705 3429 4687 3447[4670 3464 4645 3464[4620 3464 4602 3447[4585 3429 4585 3404[4585 3380 4602 3362[4620 3344 4645 3344[4670 3344 4687 3362[4705 3380 4705 3404"/>
+                    <Edge fillStyle1="1" edges="!5510 2980[5510 3005 5492 3022[5475 3040 5450 3040[5425 3040 5408 3022[5390 3005 5390 2980[5390 2955 5408 2938[5425 2920 5450 2920[5475 2920 5492 2938[5510 2955 5510 2980"/>
+                    <Edge fillStyle1="1" edges="!6315 2687[6315 2711 6298 2729[6280 2747 6255 2747[6230 2747 6213 2729[6195 2711 6195 2687[6195 2662 6213 2644[6230 2627 6255 2627[6280 2627 6298 2644[6315 2662 6315 2687"/>
+                    <Edge fillStyle1="1" edges="!7030 2494[7030 2518 7012 2536[6995 2554 6970 2554[6945 2554 6927 2536[6910 2518 6910 2494[6910 2469 6927 2451[6945 2434 6970 2434[6995 2434 7012 2451[7030 2469 7030 2494"/>
+                    <Edge fillStyle1="1" edges="!7574 2323[7574 2348 7556 2366[7538 2383 7514 2383[7489 2383 7471 2366[7454 2348 7454 2323[7454 2298 7471 2281[7489 2263 7514 2263[7538 2263 7556 2281[7574 2298 7574 2323"/>
+                    <Edge fillStyle1="1" edges="!7888 2088[7888 2112 7870 2130[7853 2148 7828 2148[7803 2148 7785 2130[7768 2112 7768 2088[7768 2063 7785 2045[7803 2028 7828 2028[7853 2028 7870 2045[7888 2063 7888 2088"/>
+                    <Edge fillStyle1="1" edges="!7940 1729[7940 1754 7923 1771[7905 1789 7880 1789[7856 1789 7838 1771[7820 1754 7820 1729[7820 1704 7838 1686[7856 1669 7880 1669[7905 1669 7923 1686[7940 1704 7940 1729"/>
+                    <Edge fillStyle1="1" edges="!7732 1247[7732 1272 7714 1289[7697 1307 7672 1307[7647 1307 7629 1289[7612 1272 7612 1247[7612 1222 7629 1204[7647 1187 7672 1187[7697 1187 7714 1204[7732 1222 7732 1247"/>
+                    <Edge fillStyle1="1" edges="!7294 699[7294 724 7276 742[7258 759 7234 759[7209 759 7191 742[7174 724 7174 699[7174 674 7191 657[7209 639 7234 639[7258 639 7276 657[7294 674 7294 699"/>
+                    <Edge fillStyle1="1" edges="!6685 174[6685 199 6667 217[6650 234 6625 234[6600 234 6582 217[6565 199 6565 174[6565 150 6582 132[6600 114 6625 114[6650 114 6667 132[6685 150 6685 174"/>
+                    <Edge fillStyle1="1" edges="!5985 -250[5985 -225 5967 -208[5950 -190 5925 -190[5900 -190 5883 -208[5865 -225 5865 -250[5865 -275 5883 -292[5900 -310 5925 -310[5950 -310 5967 -292[5985 -275 5985 -250"/>
+                    <Edge fillStyle1="1" edges="!5285 -543[5285 -519 5268 -501[5250 -483 5225 -483[5200 -483 5183 -501[5165 -519 5165 -543[5165 -568 5183 -586[5200 -603 5225 -603[5250 -603 5268 -586[5285 -568 5285 -543"/>
+                    <Edge fillStyle1="1" edges="!4676 -736[4676 -712 4659 -694[4641 -676 4616 -676[4592 -676 4574 -694[4556 -712 4556 -736[4556 -761 4574 -779[4592 -796 4616 -796[4641 -796 4659 -779[4676 -761 4676 -736"/>
+                    <Edge fillStyle1="1" edges="!4238 -907[4238 -882 4221 -864[4203 -847 4178 -847[4153 -847 4136 -864[4118 -882 4118 -907[4118 -932 4136 -949[4153 -967 4178 -967[4203 -967 4221 -949[4238 -932 4238 -907"/>
+                    <Edge fillStyle1="1" edges="!4030 -1142[4030 -1118 4012 -1100[3994 -1082 3970 -1082[3945 -1082 3927 -1100[3910 -1118 3910 -1142[3910 -1167 3927 -1185[3945 -1202 3970 -1202[3994 -1202 4012 -1185[4030 -1167 4030 -1142"/>
+                    <Edge fillStyle1="1" edges="!4082 -1501[4082 -1476 4065 -1459[4047 -1441 4022 -1441[3997 -1441 3980 -1459[3962 -1476 3962 -1501[3962 -1526 3980 -1544[3997 -1561 4022 -1561[4047 -1561 4065 -1544[4082 -1526 4082 -1501"/>
+                    <Edge fillStyle1="1" edges="!4396 -1983[4396 -1958 4379 -1941[4361 -1923 4336 -1923[4312 -1923 4294 -1941[4276 -1958 4276 -1983[4276 -2008 4294 -2026[4312 -2043 4336 -2043[4361 -2043 4379 -2026[4396 -2008 4396 -1983"/>
+                    <Edge fillStyle1="1" edges="!4940 -2531[4940 -2506 4923 -2488[4905 -2471 4880 -2471[4855 -2471 4838 -2488[4820 -2506 4820 -2531[4820 -2556 4838 -2573[4855 -2591 4880 -2591[4905 -2591 4923 -2573[4940 -2556 4940 -2531"/>
+                    <Edge fillStyle1="1" edges="!5655 -3056[5655 -3031 5637 -3013[5620 -2996 5595 -2996[5570 -2996 5552 -3013[5535 -3031 5535 -3056[5535 -3080 5552 -3098[5570 -3116 5595 -3116[5620 -3116 5637 -3098[5655 -3080 5655 -3056"/>
+                    <Edge fillStyle1="1" edges="!6460 -3480[6460 -3455 6442 -3438[6425 -3420 6400 -3420[6375 -3420 6358 -3438[6340 -3455 6340 -3480[6340 -3505 6358 -3522[6375 -3540 6400 -3540[6425 -3540 6442 -3522[6460 -3505 6460 -3480"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Guide: Arc Path" color="#FF2D95" layerType="guide" locked="true">
+          <frames>
+            <DOMFrame index="0" duration="145" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <strokes><StrokeStyle index="1"><SolidStroke scaleMode="normal" weight="1.5"><fill><SolidColor color="#FF2D95"/></fill></SolidStroke></StrokeStyle></strokes>
+                  <edges>
+                    <Edge strokeStyle="1" edges="!4500 9440|4705 9355|4908 9277|5109 9208|5305 9147|5496 9091|5679 9042|5854 8996|6020 8954|6174 8912|6317 8871|6447 8829|6564 8783|6665 8734|6752 8678|6823 8617|6878 8548|6916 8470|6938 8385|6942 8291|6930 8189|6902 8078|6858 7961|6797 7836|6722 7707|6632 7573|6528 7436|6412 7298|6284 7159|6145 7022|5996 6888|5839 6759|5675 6634|5505 6517|5331 6406|5154 6304|4975 6210|4796 6125|4619 6047|4445 5978|4275 5917|4111 5861|3954 5812|3805 5766|3666 5724|3538 5682|3422 5641|3318 5599|3228 5553|3153 5504|3092 5448|3048 5387|3020 5318|3008 5240|3012 5155|3034 5061|3072 4959|3127 4848|3198 4731|3285 4606|3386 4477|3503 4343|3633 4206|3776 4068|3930 3929|4096 3792|4271 3658|4454 3529|4645 3404|4841 3287|5042 3176|5245 3074|5450 2980|5655 2895|5858 2817|6059 2748|6255 2687|6446 2631|6629 2582|6804 2536|6970 2494|7124 2452|7267 2411|7397 2369|7514 2323|7615 2274|7702 2218|7773 2157|7828 2088|7866 2010|7888 1925|7892 1831|7880 1729|7852 1618|7808 1501|7747 1376|7672 1247|7582 1113|7478 976|7362 838|7234 699|7095 562|6946 428|6789 299|6625 174|6455 57|6281 -54|6104 -156|5925 -250|5746 -335|5569 -413|5395 -482|5225 -543|5061 -599|4904 -648|4755 -694|4616 -736|4488 -778|4372 -819|4268 -861|4178 -907|4103 -956|4042 -1012|3998 -1073|3970 -1142|3958 -1220|3962 -1305|3984 -1399|4022 -1501|4077 -1612|4148 -1729|4235 -1854|4336 -1983|4453 -2117|4583 -2254|4726 -2392|4880 -2531|5046 -2668|5221 -2802|5404 -2931|5595 -3056|5791 -3173|5992 -3284|6195 -3386|6400 -3480"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Balloon (arcs + tilt)" color="#FF4F4F">
+          <frames>
+            <DOMFrame index="0" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.961806" b="0.273731" c="-0.273731" d="0.961806" tx="225.00" ty="472.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="4" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="4">
+                  <matrix><Matrix a="0.959554" b="0.281524" c="-0.281524" d="0.959554" tx="265.26" ty="457.33"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="8" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="8">
+                  <matrix><Matrix a="0.966057" b="0.258331" c="-0.258331" d="0.966057" tx="300.98" ty="447.68"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="12" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="12">
+                  <matrix><Matrix a="0.978464" b="0.206417" c="-0.206417" d="0.978464" tx="328.18" ty="439.17"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="16" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="16">
+                  <matrix><Matrix a="0.991343" b="0.131295" c="-0.131295" d="0.991343" tx="343.88" ty="427.38"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="20" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="20">
+                  <matrix><Matrix a="0.999127" b="0.041767" c="-0.041767" d="0.999127" tx="346.52" ty="409.43"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="24" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="24">
+                  <matrix><Matrix a="0.998703" b="-0.050913" c="0.050913" d="0.998703" tx="336.10" ty="385.33"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="28" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="28">
+                  <matrix><Matrix a="0.990863" b="-0.134871" c="0.134871" d="0.990863" tx="314.18" ty="357.96"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="32" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="32">
+                  <matrix><Matrix a="0.979849" b="-0.199739" c="0.199739" d="0.979849" tx="283.73" ty="331.72"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="36" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="36">
+                  <matrix><Matrix a="0.971237" b="-0.238115" c="0.238115" d="0.971237" tx="248.75" ty="310.50"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="40" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="40">
+                  <matrix><Matrix a="0.969274" b="-0.245985" c="0.245985" d="0.969274" tx="213.77" ty="295.83"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="44" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="44">
+                  <matrix><Matrix a="0.974917" b="-0.222568" c="0.222568" d="0.974917" tx="183.32" ty="286.18"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="48" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="48">
+                  <matrix><Matrix a="0.985404" b="-0.170233" c="0.170233" d="0.985404" tx="161.40" ty="277.67"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="52" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="52">
+                  <matrix><Matrix a="0.995507" b="-0.094688" c="0.094688" d="0.995507" tx="150.98" ty="265.88"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="56" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="56">
+                  <matrix><Matrix a="0.999988" b="-0.004933" c="0.004933" d="0.999988" tx="153.62" ty="247.93"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="60" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="60">
+                  <matrix><Matrix a="0.996150" b="0.087668" c="-0.087668" d="0.996150" tx="169.32" ty="223.83"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="64" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="64">
+                  <matrix><Matrix a="0.985222" b="0.171280" c="-0.171280" d="0.985222" tx="196.52" ty="196.46"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="68" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="68">
+                  <matrix><Matrix a="0.971826" b="0.235699" c="-0.235699" d="0.971826" tx="232.24" ty="170.22"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="72" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="72">
+                  <matrix><Matrix a="0.961806" b="0.273731" c="-0.273731" d="0.961806" tx="272.50" ty="149.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="76" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="76">
+                  <matrix><Matrix a="0.959554" b="0.281524" c="-0.281524" d="0.959554" tx="312.76" ty="134.33"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="80" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="80">
+                  <matrix><Matrix a="0.966057" b="0.258331" c="-0.258331" d="0.966057" tx="348.48" ty="124.68"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="84" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="84">
+                  <matrix><Matrix a="0.978464" b="0.206417" c="-0.206417" d="0.978464" tx="375.68" ty="116.17"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="88" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="88">
+                  <matrix><Matrix a="0.991343" b="0.131295" c="-0.131295" d="0.991343" tx="391.38" ty="104.38"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="92" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="92">
+                  <matrix><Matrix a="0.999127" b="0.041767" c="-0.041767" d="0.999127" tx="394.02" ty="86.43"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="96" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="96">
+                  <matrix><Matrix a="0.998703" b="-0.050913" c="0.050913" d="0.998703" tx="383.60" ty="62.33"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="100" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="100">
+                  <matrix><Matrix a="0.990863" b="-0.134871" c="0.134871" d="0.990863" tx="361.68" ty="34.96"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="104" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="104">
+                  <matrix><Matrix a="0.979849" b="-0.199739" c="0.199739" d="0.979849" tx="331.23" ty="8.72"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="108" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="108">
+                  <matrix><Matrix a="0.971237" b="-0.238115" c="0.238115" d="0.971237" tx="296.25" ty="-12.50"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="112" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="112">
+                  <matrix><Matrix a="0.969274" b="-0.245985" c="0.245985" d="0.969274" tx="261.27" ty="-27.17"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="116" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="116">
+                  <matrix><Matrix a="0.974917" b="-0.222568" c="0.222568" d="0.974917" tx="230.82" ty="-36.82"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="120" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="120">
+                  <matrix><Matrix a="0.985404" b="-0.170233" c="0.170233" d="0.985404" tx="208.90" ty="-45.33"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="124" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="124">
+                  <matrix><Matrix a="0.995507" b="-0.094688" c="0.094688" d="0.995507" tx="198.48" ty="-57.12"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="128" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="128">
+                  <matrix><Matrix a="0.999988" b="-0.004933" c="0.004933" d="0.999988" tx="201.12" ty="-75.07"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="132" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="132">
+                  <matrix><Matrix a="0.996150" b="0.087668" c="-0.087668" d="0.996150" tx="216.82" ty="-99.17"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="136" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="136">
+                  <matrix><Matrix a="0.985222" b="0.171280" c="-0.171280" d="0.985222" tx="244.02" ty="-126.54"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="140" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="140">
+                  <matrix><Matrix a="0.971826" b="0.235699" c="-0.235699" d="0.971826" tx="279.74" ty="-152.78"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="144" keyMode="9728">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Balloon" symbolType="graphic" loop="loop" firstFrame="144">
+                  <matrix><Matrix a="0.961806" b="0.273731" c="-0.273731" d="0.961806" tx="320.00" ty="-174.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Cloud Front" color="#4FFFFF">
+          <frames>
+            <DOMFrame index="0" duration="72" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Cloud" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="1.000000" b="0.000000" c="-0.000000" d="1.000000" tx="120.00" ty="110.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="72" duration="72" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Cloud" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="1.000000" b="0.000000" c="-0.000000" d="1.000000" tx="140.00" ty="110.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="144" keyMode="9728">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Cloud" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="1.000000" b="0.000000" c="-0.000000" d="1.000000" tx="120.00" ty="110.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Hills Front" color="#00AA00">
+          <frames>
+            <DOMFrame index="0" duration="145" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#6DBB63"/></FillStyle></fills>
+                  <edges>
+                    <Edge fillStyle1="1" edges="!-200 7200[2400 6300 5200 7000[8400 7800 11200 6700|11200 8200|-200 8200|-200 7200"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Hills Back" color="#66CC66">
+          <frames>
+            <DOMFrame index="0" duration="145" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#A3D98F"/></FillStyle></fills>
+                  <edges>
+                    <Edge fillStyle1="1" edges="!-200 6600[1600 5100 3800 6000[6000 6900 8000 5800[9600 4900 11200 6000|11200 8200|-200 8200|-200 6600"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Cloud Back" color="#4F80FF">
+          <frames>
+            <DOMFrame index="0" duration="72" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Cloud" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.600000" b="0.000000" c="-0.000000" d="0.600000" tx="390.00" ty="175.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="72" duration="72" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Cloud" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.600000" b="0.000000" c="-0.000000" d="0.600000" tx="380.00" ty="175.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="144" keyMode="9728">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Cloud" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.600000" b="0.000000" c="-0.000000" d="0.600000" tx="390.00" ty="175.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Sun" color="#FFFF00">
+          <frames>
+            <DOMFrame index="0" duration="145" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#FFE066"/></FillStyle></fills>
+                  <edges>
+                    <Edge fillStyle1="1" edges="!9740 1500[9740 1765 9553 1953[9365 2140 9100 2140[8835 2140 8647 1953[8460 1765 8460 1500[8460 1235 8647 1047[8835 860 9100 860[9365 860 9553 1047[9740 1235 9740 1500"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Sun Glow" color="#FFCC00">
+          <frames>
+            <DOMFrame index="0" duration="145" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><RadialGradient><matrix><Matrix a="0.146484" b="0.000000" c="0.000000" d="0.146484" tx="455.00" ty="75.00"/></matrix><GradientEntry color="#FFF3B0" alpha="0.85" ratio="0"/><GradientEntry color="#FFF3B0" alpha="0" ratio="1"/></RadialGradient></FillStyle></fills>
+                  <edges>
+                    <Edge fillStyle1="1" edges="!11500 1500[11500 2494 10797 3197[10094 3900 9100 3900[8106 3900 7403 3197[6700 2494 6700 1500[6700 506 7403 -197[8106 -900 9100 -900[10094 -900 10797 -197[11500 506 11500 1500"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Sky" color="#0099FF">
+          <frames>
+            <DOMFrame index="0" duration="145" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><LinearGradient><matrix><Matrix a="0.000000" b="0.244141" c="-0.244141" d="0.000000" tx="275.00" ty="200.00"/></matrix><GradientEntry color="#7FB8F0" ratio="0"/><GradientEntry color="#CFE6F7" ratio="0.7"/><GradientEntry color="#FCE3C4" ratio="1"/></LinearGradient></FillStyle></fills>
+                  <edges>
+                    <Edge fillStyle1="1" edges="!0 0|11000 0|11000 8000|0 8000|0 0"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+      </layers>
+    </DOMTimeline>
+  </timelines>
+</DOMDocument>

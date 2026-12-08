@@ -1,0 +1,23 @@
+<DOMSymbolItem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://ns.adobe.com/xfl/2008/" name="Balloon Shine" itemID="6b178dda-00000003" symbolType="graphic" lastModified="1796705754">
+  <timeline>
+    <DOMTimeline name="Balloon Shine">
+      <layers>
+        <DOMLayer name="Shine" color="#4F80FF" current="true" isSelected="true">
+          <frames>
+            <DOMFrame index="0" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#FFFFFF" alpha="0.75"/></FillStyle></fills>
+                  <edges>
+                    <Edge fillStyle1="1" edges="!-279 -465[-345 -341 -433 -275[-521 -209 -580 -240[-638 -271 -633 -381[-627 -491 -561 -615[-495 -739 -407 -805[-319 -871 -260 -840[-202 -809 -207 -699[-213 -589 -279 -465"/>
+                    <Edge fillStyle1="1" edges="!-110 -940[-110 -911 -131 -891[-151 -870 -180 -870[-209 -870 -229 -891[-250 -911 -250 -940[-250 -969 -229 -989[-209 -1010 -180 -1010[-151 -1010 -131 -989[-110 -969 -110 -940"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+      </layers>
+    </DOMTimeline>
+  </timeline>
+</DOMSymbolItem>
