@@ -1,0 +1,450 @@
+<DOMDocument xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://ns.adobe.com/xfl/2008/" width="550" height="400" frameRate="24" currentTimeline="1" xflVersion="2.97" creatorInfo="Adobe Animate" platform="Windows" versionInfo="Saved by Animate Windows 19.0" majorVersion="19" nextSceneIdentifier="2" backgroundColor="#FFFFFF">
+  <symbols>
+    <Include href="Pendulum.xml" itemIcon="1" loadImmediate="false" itemID="6b179266-00000001" lastModified="1796706918"/>
+    <Include href="Pendulum Shadow.xml" itemIcon="1" loadImmediate="false" itemID="6b179266-00000002" lastModified="1796706918"/>
+  </symbols>
+  <timelines>
+    <DOMTimeline name="Scene 1">
+      <layers>
+        <DOMLayer name="Labels" color="#FF0000" current="true" isSelected="true">
+          <frames>
+            <DOMFrame index="0" duration="12" name="Key 1 (slow out)" labelType="name" keyMode="9728">
+              <elements>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="12" duration="12" name="Breakdown (fastest)" labelType="name" keyMode="9728">
+              <elements>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="24" name="Key 2 (slow in)" labelType="name" keyMode="9728">
+              <elements>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="25" duration="12" name="Key 2 (slow out)" labelType="name" keyMode="9728">
+              <elements>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="37" duration="12" name="Breakdown (fastest)" labelType="name" keyMode="9728">
+              <elements>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="49" name="Key 1 (slow in)" labelType="name" keyMode="9728">
+              <elements>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Guide: Timing Chart Labels" color="#2B6CB0" layerType="guide" locked="true">
+          <frames>
+            <DOMFrame index="0" duration="50" keyMode="9728">
+              <elements>
+                <DOMStaticText width="78.40" height="11.50" autoExpand="true" isSelectable="false">
+                  <matrix><Matrix tx="18.00" ty="70.00"/></matrix>
+                  <textRuns><DOMTextRun><characters>TIMING CHART</characters>
+                    <textAttrs><DOMTextAttrs aliasText="false" size="10" bitmapSize="200" face="Arial-BoldMT" fillColor="#2B6CB0"/></textAttrs>
+                  </DOMTextRun></textRuns>
+                </DOMStaticText>
+                <DOMStaticText width="9.60" height="11.50" autoExpand="true" isSelectable="false">
+                  <matrix><Matrix tx="19.00" ty="115.00"/></matrix>
+                  <textRuns><DOMTextRun><characters>1</characters>
+                    <textAttrs><DOMTextAttrs aliasText="false" size="10" bitmapSize="200" face="ArialMT" fillColor="#2B6CB0"/></textAttrs>
+                  </DOMTextRun></textRuns>
+                </DOMStaticText>
+                <DOMStaticText width="15.20" height="11.50" autoExpand="true" isSelectable="false">
+                  <matrix><Matrix tx="86.00" ty="115.00"/></matrix>
+                  <textRuns><DOMTextRun><characters>13</characters>
+                    <textAttrs><DOMTextAttrs aliasText="false" size="10" bitmapSize="200" face="ArialMT" fillColor="#2B6CB0"/></textAttrs>
+                  </DOMTextRun></textRuns>
+                </DOMStaticText>
+                <DOMStaticText width="15.20" height="11.50" autoExpand="true" isSelectable="false">
+                  <matrix><Matrix tx="155.00" ty="115.00"/></matrix>
+                  <textRuns><DOMTextRun><characters>25</characters>
+                    <textAttrs><DOMTextAttrs aliasText="false" size="10" bitmapSize="200" face="ArialMT" fillColor="#2B6CB0"/></textAttrs>
+                  </DOMTextRun></textRuns>
+                </DOMStaticText>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Guide: Timing Chart" color="#2B6CB0" layerType="guide" locked="true">
+          <frames>
+            <DOMFrame index="0" duration="50" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <strokes><StrokeStyle index="1"><SolidStroke scaleMode="normal" weight="1.5"><fill><SolidColor color="#2B6CB0"/></fill></SolidStroke></StrokeStyle></strokes>
+                  <edges>
+                    <Edge strokeStyle="1" edges="!440 2080|3240 2080"/>
+                    <Edge strokeStyle="1" edges="!440 1900|440 2260"/>
+                    <Edge strokeStyle="1" edges="!450 2000|450 2160"/>
+                    <Edge strokeStyle="1" edges="!479 2000|479 2160"/>
+                    <Edge strokeStyle="1" edges="!528 2000|528 2160"/>
+                    <Edge strokeStyle="1" edges="!596 2000|596 2160"/>
+                    <Edge strokeStyle="1" edges="!683 2000|683 2160"/>
+                    <Edge strokeStyle="1" edges="!790 2000|790 2160"/>
+                    <Edge strokeStyle="1" edges="!916 2000|916 2160"/>
+                    <Edge strokeStyle="1" edges="!1062 2000|1062 2160"/>
+                    <Edge strokeStyle="1" edges="!1228 2000|1228 2160"/>
+                    <Edge strokeStyle="1" edges="!1412 2000|1412 2160"/>
+                    <Edge strokeStyle="1" edges="!1616 2000|1616 2160"/>
+                    <Edge strokeStyle="1" edges="!1840 1940|1840 2220"/>
+                    <Edge strokeStyle="1" edges="!2064 2000|2064 2160"/>
+                    <Edge strokeStyle="1" edges="!2268 2000|2268 2160"/>
+                    <Edge strokeStyle="1" edges="!2452 2000|2452 2160"/>
+                    <Edge strokeStyle="1" edges="!2618 2000|2618 2160"/>
+                    <Edge strokeStyle="1" edges="!2764 2000|2764 2160"/>
+                    <Edge strokeStyle="1" edges="!2890 2000|2890 2160"/>
+                    <Edge strokeStyle="1" edges="!2997 2000|2997 2160"/>
+                    <Edge strokeStyle="1" edges="!3084 2000|3084 2160"/>
+                    <Edge strokeStyle="1" edges="!3152 2000|3152 2160"/>
+                    <Edge strokeStyle="1" edges="!3201 2000|3201 2160"/>
+                    <Edge strokeStyle="1" edges="!3230 2000|3230 2160"/>
+                    <Edge strokeStyle="1" edges="!3240 1900|3240 2260"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Title" color="#FF4FFF">
+          <frames>
+            <DOMFrame index="0" duration="50" keyMode="9728">
+              <elements>
+                <DOMStaticText width="204.88" height="20.70" autoExpand="true" isSelectable="false">
+                  <matrix><Matrix tx="20.00" ty="349.00"/></matrix>
+                  <textRuns><DOMTextRun><characters>SLOW IN &amp; SLOW OUT</characters>
+                    <textAttrs><DOMTextAttrs aliasText="false" size="18" bitmapSize="360" face="Arial-BoldMT" fillColor="#FFF3E0"/></textAttrs>
+                  </DOMTextRun></textRuns>
+                </DOMStaticText>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Caption" color="#FF4FFF">
+          <frames>
+            <DOMFrame index="0" duration="50" keyMode="9728">
+              <elements>
+                <DOMStaticText width="330.48" height="12.65" autoExpand="true" isSelectable="false">
+                  <matrix><Matrix tx="20.00" ty="374.00"/></matrix>
+                  <textRuns><DOMTextRun><characters>Close spacing at the ends, wide spacing at the bottom</characters>
+                    <textAttrs><DOMTextAttrs aliasText="false" size="11" bitmapSize="220" face="ArialMT" fillColor="#F3DFC6"/></textAttrs>
+                  </DOMTextRun></textRuns>
+                </DOMStaticText>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Spacing Labels" color="#E4572E">
+          <frames>
+            <DOMFrame index="0" duration="50" keyMode="9728">
+              <elements>
+                <DOMStaticText width="56.08" height="13.80" autoExpand="true" isSelectable="false">
+                  <matrix><Matrix tx="25.08" ty="204.40"/></matrix>
+                  <textRuns><DOMTextRun><characters>slow in</characters>
+                    <textAttrs><DOMTextAttrs aliasText="false" size="12" bitmapSize="240" face="Arial-BoldMT" fillColor="#E4572E"/></textAttrs>
+                  </DOMTextRun></textRuns>
+                </DOMStaticText>
+                <DOMStaticText width="63.52" height="13.80" autoExpand="true" isSelectable="false">
+                  <matrix><Matrix tx="25.08" ty="219.40"/></matrix>
+                  <textRuns><DOMTextRun><characters>slow out</characters>
+                    <textAttrs><DOMTextAttrs aliasText="false" size="12" bitmapSize="240" face="Arial-BoldMT" fillColor="#E4572E"/></textAttrs>
+                  </DOMTextRun></textRuns>
+                </DOMStaticText>
+                <DOMStaticText width="56.08" height="13.80" autoExpand="true" isSelectable="false">
+                  <matrix><Matrix tx="446.92" ty="204.40"/></matrix>
+                  <textRuns><DOMTextRun><characters>slow in</characters>
+                    <textAttrs><DOMTextAttrs aliasText="false" size="12" bitmapSize="240" face="Arial-BoldMT" fillColor="#E4572E"/></textAttrs>
+                  </DOMTextRun></textRuns>
+                </DOMStaticText>
+                <DOMStaticText width="63.52" height="13.80" autoExpand="true" isSelectable="false">
+                  <matrix><Matrix tx="446.92" ty="219.40"/></matrix>
+                  <textRuns><DOMTextRun><characters>slow out</characters>
+                    <textAttrs><DOMTextAttrs aliasText="false" size="12" bitmapSize="240" face="Arial-BoldMT" fillColor="#E4572E"/></textAttrs>
+                  </DOMTextRun></textRuns>
+                </DOMStaticText>
+                <DOMStaticText width="56.08" height="13.80" autoExpand="true" isSelectable="false">
+                  <matrix><Matrix tx="254.00" ty="316.00"/></matrix>
+                  <textRuns><DOMTextRun><characters>fastest</characters>
+                    <textAttrs><DOMTextAttrs aliasText="false" size="12" bitmapSize="240" face="Arial-BoldMT" fillColor="#E4572E"/></textAttrs>
+                  </DOMTextRun></textRuns>
+                </DOMStaticText>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Pivot Bolt" color="#808080">
+          <frames>
+            <DOMFrame index="0" duration="50" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#4A4A4A"/></FillStyle></fills>
+                  <strokes><StrokeStyle index="1"><SolidStroke scaleMode="normal" weight="1"><fill><SolidColor color="#222222"/></fill></SolidStroke></StrokeStyle></strokes>
+                  <edges>
+                    <Edge fillStyle1="1" strokeStyle="1" edges="!5600 1120[5600 1161 5571 1191[5541 1220 5500 1220[5459 1220 5429 1191[5400 1161 5400 1120[5400 1079 5429 1049[5459 1020 5500 1020[5541 1020 5571 1049[5600 1079 5600 1120"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Pendulum (eased swing)" color="#FFCC00">
+          <frames>
+            <DOMFrame index="0" duration="12" tweenType="motion" motionTweenSnap="true" keyMode="22017" acceleration="-100">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Pendulum" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.819152" b="0.573576" c="-0.573576" d="0.819152" tx="275.00" ty="56.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="12" duration="12" tweenType="motion" motionTweenSnap="true" keyMode="22017" acceleration="100">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Pendulum" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="1.000000" b="0.000000" c="-0.000000" d="1.000000" tx="275.00" ty="56.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="24" keyMode="9728">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Pendulum" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.819152" b="-0.573576" c="0.573576" d="0.819152" tx="275.00" ty="56.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="25" duration="12" tweenType="motion" motionTweenSnap="true" keyMode="22017" acceleration="-100">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Pendulum" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.819152" b="-0.573576" c="0.573576" d="0.819152" tx="275.00" ty="56.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="37" duration="12" tweenType="motion" motionTweenSnap="true" keyMode="22017" acceleration="100">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Pendulum" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="1.000000" b="0.000000" c="-0.000000" d="1.000000" tx="275.00" ty="56.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="49" keyMode="9728">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Pendulum" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.819152" b="0.573576" c="-0.573576" d="0.819152" tx="275.00" ty="56.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Pendulum Shadow" color="#999999">
+          <frames>
+            <DOMFrame index="0" duration="12" tweenType="motion" motionTweenSnap="true" keyMode="22017" acceleration="-100">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Pendulum Shadow" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.819152" b="0.573576" c="-0.573576" d="0.819152" tx="285.00" ty="68.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="12" duration="12" tweenType="motion" motionTweenSnap="true" keyMode="22017" acceleration="100">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Pendulum Shadow" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="1.000000" b="0.000000" c="-0.000000" d="1.000000" tx="285.00" ty="68.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="24" keyMode="9728">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Pendulum Shadow" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.819152" b="-0.573576" c="0.573576" d="0.819152" tx="285.00" ty="68.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="25" duration="12" tweenType="motion" motionTweenSnap="true" keyMode="22017" acceleration="-100">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Pendulum Shadow" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.819152" b="-0.573576" c="0.573576" d="0.819152" tx="285.00" ty="68.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="37" duration="12" tweenType="motion" motionTweenSnap="true" keyMode="22017" acceleration="100">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Pendulum Shadow" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="1.000000" b="0.000000" c="-0.000000" d="1.000000" tx="285.00" ty="68.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="49" keyMode="9728">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Pendulum Shadow" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.819152" b="0.573576" c="-0.573576" d="0.819152" tx="285.00" ty="68.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Spacing: Keys &amp; Breakdown" color="#E4572E">
+          <frames>
+            <DOMFrame index="0" duration="50" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#E4572E" alpha="0.85"/></FillStyle></fills>
+                  <edges>
+                    <Edge fillStyle1="1" edges="!2982 4888[2982 4938 2946 4973[2911 5008 2862 5008[2812 5008 2777 4973[2742 4938 2742 4888[2742 4838 2777 4803[2812 4768 2862 4768[2911 4768 2946 4803[2982 4838 2982 4888"/>
+                    <Edge fillStyle1="1" edges="!5620 5720[5620 5770 5585 5805[5550 5840 5500 5840[5450 5840 5415 5805[5380 5770 5380 5720[5380 5670 5415 5635[5450 5600 5500 5600[5550 5600 5585 5635[5620 5670 5620 5720"/>
+                    <Edge fillStyle1="1" edges="!8258 4888[8258 4938 8223 4973[8188 5008 8138 5008[8089 5008 8054 4973[8018 4938 8018 4888[8018 4838 8054 4803[8089 4768 8138 4768[8188 4768 8223 4803[8258 4838 8258 4888"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Spacing: In-betweens" color="#E4572E">
+          <frames>
+            <DOMFrame index="0" duration="50" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#E4572E" alpha="0.6"/></FillStyle></fills>
+                  <edges>
+                    <Edge fillStyle1="1" edges="!2938 4899[2938 4924 2920 4942[2902 4959 2878 4959[2853 4959 2835 4942[2818 4924 2818 4899[2818 4874 2835 4857[2853 4839 2878 4839[2902 4839 2920 4857[2938 4874 2938 4899"/>
+                    <Edge fillStyle1="1" edges="!2986 4932[2986 4957 2968 4975[2951 4992 2926 4992[2901 4992 2883 4975[2866 4957 2866 4932[2866 4907 2883 4890[2901 4872 2926 4872[2951 4872 2968 4890[2986 4907 2986 4932"/>
+                    <Edge fillStyle1="1" edges="!3067 4986[3067 5011 3050 5028[3032 5046 3007 5046[2982 5046 2965 5028[2947 5011 2947 4986[2947 4961 2965 4944[2982 4926 3007 4926[3032 4926 3050 4944[3067 4961 3067 4986"/>
+                    <Edge fillStyle1="1" edges="!3183 5058[3183 5083 3166 5101[3148 5118 3123 5118[3098 5118 3081 5101[3063 5083 3063 5058[3063 5034 3081 5016[3098 4998 3123 4998[3148 4998 3166 5016[3183 5034 3183 5058"/>
+                    <Edge fillStyle1="1" edges="!3335 5146[3335 5171 3318 5189[3300 5206 3275 5206[3250 5206 3233 5189[3215 5171 3215 5146[3215 5121 3233 5104[3250 5086 3275 5086[3300 5086 3318 5104[3335 5121 3335 5146"/>
+                    <Edge fillStyle1="1" edges="!3525 5246[3525 5270 3508 5288[3490 5306 3465 5306[3441 5306 3423 5288[3405 5270 3405 5246[3405 5221 3423 5203[3441 5186 3465 5186[3490 5186 3508 5203[3525 5221 3525 5246"/>
+                    <Edge fillStyle1="1" edges="!3756 5351[3756 5376 3738 5394[3721 5411 3696 5411[3671 5411 3654 5394[3636 5376 3636 5351[3636 5327 3654 5309[3671 5291 3696 5291[3721 5291 3738 5309[3756 5327 3756 5351"/>
+                    <Edge fillStyle1="1" edges="!4029 5458[4029 5482 4011 5500[3994 5518 3969 5518[3944 5518 3926 5500[3909 5482 3909 5458[3909 5433 3926 5415[3944 5398 3969 5398[3994 5398 4011 5415[4029 5433 4029 5458"/>
+                    <Edge fillStyle1="1" edges="!4345 5557[4345 5582 4328 5599[4310 5617 4285 5617[4260 5617 4243 5599[4225 5582 4225 5557[4225 5532 4243 5514[4260 5497 4285 5497[4310 5497 4328 5514[4345 5532 4345 5557"/>
+                    <Edge fillStyle1="1" edges="!4706 5640[4706 5665 4689 5683[4671 5700 4646 5700[4622 5700 4604 5683[4586 5665 4586 5640[4586 5615 4604 5598[4622 5580 4646 5580[4671 5580 4689 5598[4706 5615 4706 5640"/>
+                    <Edge fillStyle1="1" edges="!5112 5698[5112 5723 5094 5741[5077 5758 5052 5758[5027 5758 5009 5741[4992 5723 4992 5698[4992 5673 5009 5656[5027 5638 5052 5638[5077 5638 5094 5656[5112 5673 5112 5698"/>
+                    <Edge fillStyle1="1" edges="!6008 5698[6008 5723 5991 5741[5973 5758 5948 5758[5923 5758 5906 5741[5888 5723 5888 5698[5888 5673 5906 5656[5923 5638 5948 5638[5973 5638 5991 5656[6008 5673 6008 5698"/>
+                    <Edge fillStyle1="1" edges="!6414 5640[6414 5665 6396 5683[6378 5700 6354 5700[6329 5700 6311 5683[6294 5665 6294 5640[6294 5615 6311 5598[6329 5580 6354 5580[6378 5580 6396 5598[6414 5615 6414 5640"/>
+                    <Edge fillStyle1="1" edges="!6775 5557[6775 5582 6757 5599[6740 5617 6715 5617[6690 5617 6672 5599[6655 5582 6655 5557[6655 5532 6672 5514[6690 5497 6715 5497[6740 5497 6757 5514[6775 5532 6775 5557"/>
+                    <Edge fillStyle1="1" edges="!7091 5458[7091 5482 7074 5500[7056 5518 7031 5518[7006 5518 6989 5500[6971 5482 6971 5458[6971 5433 6989 5415[7006 5398 7031 5398[7056 5398 7074 5415[7091 5433 7091 5458"/>
+                    <Edge fillStyle1="1" edges="!7364 5351[7364 5376 7346 5394[7329 5411 7304 5411[7279 5411 7262 5394[7244 5376 7244 5351[7244 5327 7262 5309[7279 5291 7304 5291[7329 5291 7346 5309[7364 5327 7364 5351"/>
+                    <Edge fillStyle1="1" edges="!7595 5246[7595 5270 7577 5288[7559 5306 7535 5306[7510 5306 7492 5288[7475 5270 7475 5246[7475 5221 7492 5203[7510 5186 7535 5186[7559 5186 7577 5203[7595 5221 7595 5246"/>
+                    <Edge fillStyle1="1" edges="!7785 5146[7785 5171 7767 5189[7750 5206 7725 5206[7700 5206 7682 5189[7665 5171 7665 5146[7665 5121 7682 5104[7700 5086 7725 5086[7750 5086 7767 5104[7785 5121 7785 5146"/>
+                    <Edge fillStyle1="1" edges="!7937 5058[7937 5083 7919 5101[7902 5118 7877 5118[7852 5118 7834 5101[7817 5083 7817 5058[7817 5034 7834 5016[7852 4998 7877 4998[7902 4998 7919 5016[7937 5034 7937 5058"/>
+                    <Edge fillStyle1="1" edges="!8053 4986[8053 5011 8035 5028[8018 5046 7993 5046[7968 5046 7950 5028[7933 5011 7933 4986[7933 4961 7950 4944[7968 4926 7993 4926[8018 4926 8035 4944[8053 4961 8053 4986"/>
+                    <Edge fillStyle1="1" edges="!8134 4932[8134 4957 8117 4975[8099 4992 8074 4992[8049 4992 8032 4975[8014 4957 8014 4932[8014 4907 8032 4890[8049 4872 8074 4872[8099 4872 8117 4890[8134 4907 8134 4932"/>
+                    <Edge fillStyle1="1" edges="!8182 4899[8182 4924 8165 4942[8147 4959 8122 4959[8098 4959 8080 4942[8062 4924 8062 4899[8062 4874 8080 4857[8098 4839 8122 4839[8147 4839 8165 4857[8182 4874 8182 4899"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Swing Arc" color="#C9A98A">
+          <frames>
+            <DOMFrame index="0" duration="50" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <strokes><StrokeStyle index="1"><SolidStroke scaleMode="normal" weight="1.5"><fill><SolidColor color="#C9A98A"/></fill></SolidStroke></StrokeStyle></strokes>
+                  <edges>
+                    <Edge strokeStyle="1" edges="!2862 4888[3442 5294 4117 5507[4792 5720 5500 5720[6208 5720 6883 5507[7558 5294 8138 4888"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Beam" color="#996633">
+          <frames>
+            <DOMFrame index="0" duration="50" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#7A4E2D"/></FillStyle></fills>
+                  <strokes><StrokeStyle index="1"><SolidStroke scaleMode="normal" weight="2"><fill><SolidColor color="#4A2E18"/></fill></SolidStroke></StrokeStyle></strokes>
+                  <edges>
+                    <Edge fillStyle1="1" strokeStyle="1" edges="!3300 680|7700 680|7700 1160|3300 1160|3300 680"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Beam Shadow" color="#999999">
+          <frames>
+            <DOMFrame index="0" duration="50" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#3B2A1A" alpha="0.12"/></FillStyle></fills>
+                  <edges>
+                    <Edge fillStyle1="1" edges="!3420 800|7820 800|7820 1320|3420 1320|3420 800"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Floor Lines" color="#663300">
+          <frames>
+            <DOMFrame index="0" duration="50" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <strokes><StrokeStyle index="1"><SolidStroke scaleMode="normal" weight="1.5"><fill><SolidColor color="#8C5D38"/></fill></SolidStroke></StrokeStyle></strokes>
+                  <edges>
+                    <Edge strokeStyle="1" edges="!0 7240|11000 7240"/>
+                    <Edge strokeStyle="1" edges="!0 7640|11000 7640"/>
+                    <Edge strokeStyle="1" edges="!2800 6840|2800 7240"/>
+                    <Edge strokeStyle="1" edges="!7800 7240|7800 7640"/>
+                    <Edge strokeStyle="1" edges="!5000 7640|5000 8000"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Floor" color="#996633">
+          <frames>
+            <DOMFrame index="0" duration="50" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#A9744A"/></FillStyle></fills>
+                  <edges>
+                    <Edge fillStyle1="1" edges="!0 6840|11000 6840|11000 8000|0 8000|0 6840"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Baseboard" color="#663300">
+          <frames>
+            <DOMFrame index="0" duration="50" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#8A6440"/></FillStyle></fills>
+                  <edges>
+                    <Edge fillStyle1="1" edges="!0 6640|11000 6640|11000 6840|0 6840|0 6640"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Wall" color="#FFE0B2">
+          <frames>
+            <DOMFrame index="0" duration="50" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><LinearGradient><matrix><Matrix a="0.000000" b="0.208740" c="-0.208740" d="0.000000" tx="275.00" ty="171.00"/></matrix><GradientEntry color="#F7EDE0" ratio="0"/><GradientEntry color="#E6D1B5" ratio="1"/></LinearGradient></FillStyle></fills>
+                  <edges>
+                    <Edge fillStyle1="1" edges="!0 0|11000 0|11000 6840|0 6840|0 0"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+      </layers>
+    </DOMTimeline>
+  </timelines>
+</DOMDocument>

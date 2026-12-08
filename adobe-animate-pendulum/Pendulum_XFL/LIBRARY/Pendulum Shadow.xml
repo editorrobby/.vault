@@ -1,0 +1,22 @@
+<DOMSymbolItem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://ns.adobe.com/xfl/2008/" name="Pendulum Shadow" itemID="6b179266-00000002" symbolType="graphic" lastModified="1796706918">
+  <timeline>
+    <DOMTimeline name="Pendulum Shadow">
+      <layers>
+        <DOMLayer name="Shadow" color="#4F80FF" current="true" isSelected="true">
+          <frames>
+            <DOMFrame index="0" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#3B2A1A" alpha="0.13"/></FillStyle></fills>
+                  <edges>
+                    <Edge fillStyle1="1" edges="!70 0|70 4044[295 4073 437 4250[579 4427 558 4653[536 4878 364 5026[191 5173 -35 5159[-261 5145 -414 4977[-567 4809 -560 4582[-553 4356 -390 4198[-227 4040 0 4040[227 4040 390 4198[553 4356 560 4582[567 4809 414 4977[261 5145 35 5159[-191 5173 -364 5026[-536 4878 -558 4653[-579 4427 -437 4250[-295 4073 -70 4044|-70 0[-70 -29 -49 -49[-29 -70 0 -70[29 -70 49 -49[70 -29 70 0"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+      </layers>
+    </DOMTimeline>
+  </timeline>
+</DOMSymbolItem>

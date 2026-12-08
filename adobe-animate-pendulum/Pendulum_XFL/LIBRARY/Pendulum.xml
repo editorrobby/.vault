@@ -1,0 +1,82 @@
+<DOMSymbolItem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://ns.adobe.com/xfl/2008/" name="Pendulum" itemID="6b179266-00000001" symbolType="graphic" lastModified="1796706918">
+  <timeline>
+    <DOMTimeline name="Pendulum">
+      <layers>
+        <DOMLayer name="Bob Shine" color="#FFFFFF" current="true" isSelected="true">
+          <frames>
+            <DOMFrame index="0" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#FFFFFF" alpha="0.7"/></FillStyle></fills>
+                  <edges>
+                    <Edge fillStyle1="1" edges="!-102 4469[-149 4537 -212 4565[-274 4592 -315 4564[-355 4535 -351 4467[-346 4399 -298 4331[-251 4263 -188 4235[-126 4208 -85 4236[-45 4265 -49 4333[-54 4401 -102 4469"/>
+                    <Edge fillStyle1="1" edges="!-276 4660[-276 4678 -289 4691[-302 4704 -320 4704[-338 4704 -351 4691[-364 4678 -364 4660[-364 4642 -351 4629[-338 4616 -320 4616[-302 4616 -289 4629[-276 4642 -276 4660"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Bob Ring" color="#FF800A">
+          <frames>
+            <DOMFrame index="0" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <strokes><StrokeStyle index="1"><SolidStroke scaleMode="normal" weight="2"><fill><SolidColor color="#A9801F"/></fill></SolidStroke></StrokeStyle></strokes>
+                  <edges>
+                    <Edge strokeStyle="1" edges="!380 4600[380 4757 269 4869[157 4980 0 4980[-157 4980 -269 4869[-380 4757 -380 4600[-380 4443 -269 4331[-157 4220 0 4220[157 4220 269 4331[380 4443 380 4600"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Bob" color="#FFCC00">
+          <frames>
+            <DOMFrame index="0" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#D9A93A"/></FillStyle></fills>
+                  <strokes><StrokeStyle index="1"><SolidStroke scaleMode="normal" weight="2.5"><fill><SolidColor color="#6B4E12"/></fill></SolidStroke></StrokeStyle></strokes>
+                  <edges>
+                    <Edge fillStyle1="1" strokeStyle="1" edges="!560 4600[560 4832 396 4996[232 5160 0 5160[-232 5160 -396 4996[-560 4832 -560 4600[-560 4368 -396 4204[-232 4040 0 4040[232 4040 396 4204[560 4368 560 4600"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Top Ring" color="#9933CC">
+          <frames>
+            <DOMFrame index="0" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#D9A93A"/></FillStyle></fills>
+                  <strokes><StrokeStyle index="1"><SolidStroke scaleMode="normal" weight="2"><fill><SolidColor color="#6B4E12"/></fill></SolidStroke></StrokeStyle></strokes>
+                  <edges>
+                    <Edge fillStyle1="1" strokeStyle="1" edges="!180 0[180 75 127 127[75 180 0 180[-75 180 -127 127[-180 75 -180 0[-180 -75 -127 -127[-75 -180 0 -180[75 -180 127 -127[180 -75 180 0"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Rod" color="#4FFF4F">
+          <frames>
+            <DOMFrame index="0" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#B8913F"/></FillStyle></fills>
+                  <strokes><StrokeStyle index="1"><SolidStroke scaleMode="normal" weight="1.5"><fill><SolidColor color="#6B4E12"/></fill></SolidStroke></StrokeStyle></strokes>
+                  <edges>
+                    <Edge fillStyle1="1" strokeStyle="1" edges="!70 0|70 4600[70 4629 49 4649[29 4670 0 4670[-29 4670 -49 4649[-70 4629 -70 4600|-70 0[-70 -29 -49 -49[-29 -70 0 -70[29 -70 49 -49[70 -29 70 0"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+      </layers>
+    </DOMTimeline>
+  </timeline>
+</DOMSymbolItem>
