@@ -1,0 +1,131 @@
+<DOMSymbolItem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://ns.adobe.com/xfl/2008/" name="Heavy Ball Bounce" itemID="6b1794d1-00000006" symbolType="graphic" lastModified="1796707537">
+  <timeline>
+    <DOMTimeline name="Heavy Ball Bounce">
+      <layers>
+        <DOMLayer name="Ball (bounce, squash &amp; stretch)" color="#4F80FF" current="true" isSelected="true">
+          <frames>
+            <DOMFrame index="0" duration="11" tweenType="motion" motionTweenSnap="true" keyMode="22017" acceleration="-100">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Heavy Ball" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="1.000000" b="0.000000" c="0.000000" d="1.000000" tx="0.00" ty="-265.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="11" duration="3" tweenType="motion" motionTweenSnap="true" keyMode="22017" acceleration="100">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Heavy Ball" symbolType="graphic" loop="loop" firstFrame="11">
+                  <matrix><Matrix a="1.060000" b="0.000000" c="0.000000" d="0.940000" tx="0.00" ty="0.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="14" duration="3" tweenType="motion" motionTweenSnap="true" keyMode="22017" acceleration="-100">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Heavy Ball" symbolType="graphic" loop="loop" firstFrame="14">
+                  <matrix><Matrix a="1.000000" b="0.000000" c="0.000000" d="1.000000" tx="0.00" ty="-19.71"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="17" tweenType="motion" motionTweenSnap="true" keyMode="22017" acceleration="100">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Heavy Ball" symbolType="graphic" loop="loop" firstFrame="17">
+                  <matrix><Matrix a="1.016364" b="0.000000" c="0.000000" d="0.983636" tx="0.00" ty="0.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="18" tweenType="motion" motionTweenSnap="true" keyMode="22017" acceleration="-100">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Heavy Ball" symbolType="graphic" loop="loop" firstFrame="18">
+                  <matrix><Matrix a="1.000000" b="0.000000" c="0.000000" d="1.000000" tx="0.00" ty="-2.19"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="19" keyMode="9728">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Heavy Ball" symbolType="graphic" loop="loop" firstFrame="19">
+                  <matrix><Matrix a="1.005455" b="0.000000" c="0.000000" d="0.994545" tx="0.00" ty="0.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="20" duration="100" keyMode="9728">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Heavy Ball" symbolType="graphic" loop="loop" firstFrame="20">
+                  <matrix><Matrix a="1.000000" b="0.000000" c="0.000000" d="1.000000" tx="0.00" ty="0.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Shadow" color="#808080">
+          <frames>
+            <DOMFrame index="0" duration="11" tweenType="motion" motionTweenSnap="true" keyMode="22017" acceleration="-100">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Shadow" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.450000" b="0.000000" c="0.000000" d="0.450000" tx="0.00" ty="0.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                  <color><Color alphaMultiplier="0.642"/></color>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="11" duration="3" tweenType="motion" motionTweenSnap="true" keyMode="22017" acceleration="100">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Shadow" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="1.060000" b="0.000000" c="0.000000" d="1.000000" tx="0.00" ty="0.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="14" duration="3" tweenType="motion" motionTweenSnap="true" keyMode="22017" acceleration="-100">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Shadow" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.959091" b="0.000000" c="0.000000" d="0.959091" tx="0.00" ty="0.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                  <color><Color alphaMultiplier="0.973"/></color>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="17" tweenType="motion" motionTweenSnap="true" keyMode="22017" acceleration="100">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Shadow" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="1.016364" b="0.000000" c="0.000000" d="1.000000" tx="0.00" ty="0.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="18" tweenType="motion" motionTweenSnap="true" keyMode="22017" acceleration="-100">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Shadow" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.995455" b="0.000000" c="0.000000" d="0.995455" tx="0.00" ty="0.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                  <color><Color alphaMultiplier="0.997"/></color>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="19" keyMode="9728">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Shadow" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="1.005455" b="0.000000" c="0.000000" d="1.000000" tx="0.00" ty="0.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="20" duration="100" keyMode="9728">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Shadow" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="1.000000" b="0.000000" c="0.000000" d="1.000000" tx="0.00" ty="0.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+      </layers>
+    </DOMTimeline>
+  </timeline>
+</DOMSymbolItem>

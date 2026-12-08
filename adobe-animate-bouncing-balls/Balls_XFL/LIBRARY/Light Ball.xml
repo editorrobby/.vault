@@ -1,0 +1,242 @@
+<DOMSymbolItem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://ns.adobe.com/xfl/2008/" name="Light Ball" itemID="6b1794d1-00000002" symbolType="graphic" lastModified="1796707537">
+  <timeline>
+    <DOMTimeline name="Light Ball">
+      <layers>
+        <DOMLayer name="Shine" color="#FFFFFF" current="true" isSelected="true">
+          <frames>
+            <DOMFrame index="0" duration="120" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#FFFFFF" alpha="0.75"/></FillStyle></fills>
+                  <edges>
+                    <Edge fillStyle1="1" edges="!-140 -796[-194 -733 -260 -713[-327 -692 -369 -727[-410 -761 -401 -831[-393 -900 -340 -964[-286 -1027 -220 -1047[-153 -1068 -111 -1033[-70 -999 -79 -929[-87 -860 -140 -796"/>
+                    <Edge fillStyle1="1" edges="!-356 -660[-356 -642 -369 -629[-382 -616 -400 -616[-418 -616 -431 -629[-444 -642 -444 -660[-444 -678 -431 -691[-418 -704 -400 -704[-382 -704 -369 -691[-356 -678 -356 -660"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Star (spin)" color="#FFCC00">
+          <frames>
+            <DOMFrame index="0" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Star" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="1.000000" b="0.000000" c="0.000000" d="1.000000" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="4" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Star" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.943585" b="0.331129" c="-0.331129" d="0.943585" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="8" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Star" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.780707" b="0.624897" c="-0.624897" d="0.780707" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="12" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Star" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.529742" b="0.848159" c="-0.848159" d="0.529742" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="16" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Star" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.219007" b="0.975723" c="-0.975723" d="0.219007" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="20" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Star" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="-0.116439" b="0.993198" c="-0.993198" d="-0.116439" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="24" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Star" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="-0.438747" b="0.898611" c="-0.898611" d="-0.438747" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="28" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Star" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="-0.711551" b="0.702634" c="-0.702634" d="-0.711551" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="32" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Star" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="-0.904072" b="0.427380" c="-0.427380" d="-0.904072" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="36" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Star" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="-0.994587" b="0.103905" c="-0.103905" d="-0.994587" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="40" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Star" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="-0.972884" b="-0.231294" c="0.231294" d="-0.972884" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="44" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Star" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="-0.841411" b="-0.540396" c="0.540396" d="-0.841411" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="48" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Star" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="-0.615002" b="-0.788525" c="0.788525" d="-0.615002" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="52" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Star" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="-0.319204" b="-0.947686" c="0.947686" d="-0.319204" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="56" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Star" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.012611" b="-0.999920" c="0.999920" d="0.012611" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="60" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Star" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.343002" b="-0.939335" c="0.939335" d="0.343002" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="64" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Star" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.634693" b="-0.772764" c="0.772764" d="0.634693" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="68" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Star" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.854772" b="-0.519004" c="0.519004" d="0.854772" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="72" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Star" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.978408" b="-0.206685" c="0.206685" d="0.978408" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="76" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Star" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.991651" b="0.128955" c="-0.128955" d="0.991651" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="80" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Star" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.893006" b="0.450044" c="-0.450044" d="0.893006" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="84" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Star" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.696133" b="0.717913" c="-0.717913" d="0.696133" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="88" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Star" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.494163" b="0.869369" c="-0.869369" d="0.494163" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="92" duration="3" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Star" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.367433" b="0.930050" c="-0.930050" d="0.367433" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="95" duration="25" keyMode="9728">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Star" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.337826" b="0.941208" c="-0.941208" d="0.337826" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Ball" color="#FF4F4F">
+          <frames>
+            <DOMFrame index="0" duration="120" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#FF5D73"/></FillStyle></fills>
+                  <strokes><StrokeStyle index="1"><SolidStroke scaleMode="normal" weight="2.5"><fill><SolidColor color="#9E2235"/></fill></SolidStroke></StrokeStyle></strokes>
+                  <edges>
+                    <Edge fillStyle1="1" strokeStyle="1" edges="!640 -640[640 -375 453 -187[265 0 0 0[-265 0 -453 -187[-640 -375 -640 -640[-640 -905 -453 -1093[-265 -1280 0 -1280[265 -1280 453 -1093[640 -905 640 -640"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+      </layers>
+    </DOMTimeline>
+  </timeline>
+</DOMSymbolItem>

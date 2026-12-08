@@ -1,0 +1,24 @@
+<DOMSymbolItem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://ns.adobe.com/xfl/2008/" name="Finger Holes" itemID="6b1794d1-00000004" symbolType="graphic" lastModified="1796707537">
+  <timeline>
+    <DOMTimeline name="Finger Holes">
+      <layers>
+        <DOMLayer name="Holes" color="#4F80FF" current="true" isSelected="true">
+          <frames>
+            <DOMFrame index="0" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#0B0C10"/></FillStyle></fills>
+                  <edges>
+                    <Edge fillStyle1="1" edges="!-46 -260[-46 -225 -71 -201[-95 -176 -130 -176[-165 -176 -189 -201[-214 -225 -214 -260[-214 -295 -189 -319[-165 -344 -130 -344[-95 -344 -71 -319[-46 -295 -46 -260"/>
+                    <Edge fillStyle1="1" edges="!214 -260[214 -225 189 -201[165 -176 130 -176[95 -176 71 -201[46 -225 46 -260[46 -295 71 -319[95 -344 130 -344[165 -344 189 -319[214 -295 214 -260"/>
+                    <Edge fillStyle1="1" edges="!100 60[100 101 71 131[41 160 0 160[-41 160 -71 131[-100 101 -100 60[-100 19 -71 -11[-41 -40 0 -40[41 -40 71 -11[100 19 100 60"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+      </layers>
+    </DOMTimeline>
+  </timeline>
+</DOMSymbolItem>

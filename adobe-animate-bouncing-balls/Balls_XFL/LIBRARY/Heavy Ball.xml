@@ -1,0 +1,234 @@
+<DOMSymbolItem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://ns.adobe.com/xfl/2008/" name="Heavy Ball" itemID="6b1794d1-00000005" symbolType="graphic" lastModified="1796707537">
+  <timeline>
+    <DOMTimeline name="Heavy Ball">
+      <layers>
+        <DOMLayer name="Shine" color="#FFFFFF" current="true" isSelected="true">
+          <frames>
+            <DOMFrame index="0" duration="120" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#FFFFFF" alpha="0.35"/></FillStyle></fills>
+                  <edges>
+                    <Edge fillStyle1="1" edges="!-82 -784[-157 -695 -250 -667[-343 -638 -400 -686[-457 -733 -445 -830[-432 -927 -358 -1016[-283 -1105 -190 -1133[-97 -1162 -40 -1114[17 -1067 5 -970[-8 -873 -82 -784"/>
+                    <Edge fillStyle1="1" edges="!-350 -620[-350 -599 -365 -585[-379 -570 -400 -570[-421 -570 -435 -585[-450 -599 -450 -620[-450 -641 -435 -655[-421 -670 -400 -670[-379 -670 -365 -655[-350 -641 -350 -620"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Finger Holes (spin)" color="#9933CC">
+          <frames>
+            <DOMFrame index="0" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Finger Holes" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.906308" b="-0.422618" c="0.422618" d="0.906308" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="4" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Finger Holes" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.996072" b="0.088552" c="-0.088552" d="0.996072" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="8" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Finger Holes" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.817541" b="0.575870" c="-0.575870" d="0.817541" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="12" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Finger Holes" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.418805" b="0.908076" c="-0.908076" d="0.418805" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="16" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Finger Holes" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="-0.092738" b="0.995691" c="-0.995691" d="-0.092738" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="20" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Finger Holes" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="-0.578548" b="0.815649" c="-0.815649" d="-0.578548" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="24" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Finger Holes" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="-0.899998" b="0.435895" c="-0.435895" d="-0.899998" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="28" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Finger Holes" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="-0.999753" b="-0.022205" c="0.022205" d="-0.999753" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="32" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Finger Holes" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="-0.893432" b="-0.449199" c="0.449199" d="-0.893432" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="36" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Finger Holes" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="-0.637187" b="-0.770709" c="0.770709" d="-0.637187" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="40" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Finger Holes" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="-0.301567" b="-0.953445" c="0.953445" d="-0.301567" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="44" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Finger Holes" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.048575" b="-0.998820" c="0.998820" d="0.048575" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="48" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Finger Holes" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.365292" b="-0.930893" c="0.930893" d="0.365292" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="52" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Finger Holes" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.620767" b="-0.783995" c="0.783995" d="0.620767" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="56" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Finger Holes" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.805144" b="-0.593080" c="0.593080" d="0.805144" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="60" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Finger Holes" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.921738" b="-0.387814" c="0.387814" d="0.921738" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="64" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Finger Holes" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.981774" b="-0.190053" c="0.190053" d="0.981774" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="68" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Finger Holes" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.999905" b="-0.013751" c="0.013751" d="0.999905" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="72" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Finger Holes" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.991017" b="0.133734" c="-0.133734" d="0.991017" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="76" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Finger Holes" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.968305" b="0.249773" c="-0.249773" d="0.968305" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="80" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Finger Holes" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.942361" b="0.334597" c="-0.334597" d="0.942361" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="84" duration="4" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Finger Holes" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.920931" b="0.389725" c="-0.389725" d="0.920931" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="88" duration="2" tweenType="motion" motionTweenSnap="true" keyMode="22017">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Finger Holes" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.909003" b="0.416789" c="-0.416789" d="0.909003" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="90" duration="30" keyMode="9728">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Finger Holes" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.907456" b="0.420147" c="-0.420147" d="0.907456" tx="0.00" ty="-32.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Ball" color="#4F80FF">
+          <frames>
+            <DOMFrame index="0" duration="120" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#2E3350"/></FillStyle></fills>
+                  <strokes><StrokeStyle index="1"><SolidStroke scaleMode="normal" weight="2.5"><fill><SolidColor color="#11131F"/></fill></SolidStroke></StrokeStyle></strokes>
+                  <edges>
+                    <Edge fillStyle1="1" strokeStyle="1" edges="!640 -640[640 -375 453 -187[265 0 0 0[-265 0 -453 -187[-640 -375 -640 -640[-640 -905 -453 -1093[-265 -1280 0 -1280[265 -1280 453 -1093[640 -905 640 -640"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+      </layers>
+    </DOMTimeline>
+  </timeline>
+</DOMSymbolItem>
