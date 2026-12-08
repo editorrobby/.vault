@@ -1,0 +1,38 @@
+<DOMSymbolItem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://ns.adobe.com/xfl/2008/" name="Leg" itemID="6b178abf-00000002" symbolType="graphic" lastModified="1796704959">
+  <timeline>
+    <DOMTimeline name="Leg">
+      <layers>
+        <DOMLayer name="Foot" color="#4F80FF" current="true" isSelected="true">
+          <frames>
+            <DOMFrame index="0" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#5A3E2B"/></FillStyle></fills>
+                  <strokes><StrokeStyle index="1"><SolidStroke scaleMode="normal" weight="3"><fill><SolidColor color="#3A2A1A"/></fill></SolidStroke></StrokeStyle></strokes>
+                  <edges>
+                    <Edge fillStyle1="1" strokeStyle="1" edges="!320 680[320 746 226 793[133 840 0 840[-133 840 -226 793[-320 746 -320 680[-320 614 -226 567[-133 520 0 520[133 520 226 567[320 614 320 680"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Leg" color="#4F80FF">
+          <frames>
+            <DOMFrame index="0" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#FF9F43"/></FillStyle></fills>
+                  <strokes><StrokeStyle index="1"><SolidStroke scaleMode="normal" weight="3"><fill><SolidColor color="#3A2A1A"/></fill></SolidStroke></StrokeStyle></strokes>
+                  <edges>
+                    <Edge fillStyle1="1" strokeStyle="1" edges="!140 0|140 600[140 658 99 699[58 740 0 740[-58 740 -99 699[-140 658 -140 600|-140 0[-140 -58 -99 -99[-58 -140 0 -140[58 -140 99 -99[140 -58 140 0"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+      </layers>
+    </DOMTimeline>
+  </timeline>
+</DOMSymbolItem>

@@ -1,0 +1,159 @@
+<DOMDocument xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://ns.adobe.com/xfl/2008/" width="550" height="400" frameRate="24" currentTimeline="1" xflVersion="2.97" creatorInfo="Adobe Animate" platform="Windows" versionInfo="Saved by Animate Windows 19.0" majorVersion="19" nextSceneIdentifier="2" backgroundColor="#FFFFFF">
+  <symbols>
+    <Include href="Arm.xml" itemIcon="1" loadImmediate="false" itemID="6b178abf-00000001" lastModified="1796704959"/>
+    <Include href="Leg.xml" itemIcon="1" loadImmediate="false" itemID="6b178abf-00000002" lastModified="1796704959"/>
+    <Include href="Body.xml" itemIcon="1" loadImmediate="false" itemID="6b178abf-00000003" lastModified="1796704959"/>
+    <Include href="Shadow.xml" itemIcon="1" loadImmediate="false" itemID="6b178abf-00000004" lastModified="1796704959"/>
+    <Include href="Character.xml" itemIcon="1" loadImmediate="false" itemID="6b178abf-00000005" lastModified="1796704959"/>
+  </symbols>
+  <timelines>
+    <DOMTimeline name="Scene 1">
+      <layers>
+        <DOMLayer name="Character" color="#FF4F4F" current="true" isSelected="true">
+          <frames>
+            <DOMFrame index="0" duration="6" tweenType="motion" motionTweenSnap="true" keyMode="22017" acceleration="80">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Character" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="1.100000" b="0.000000" c="-0.000000" d="0.900000" tx="275.00" ty="312.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="6" duration="6" tweenType="motion" motionTweenSnap="true" keyMode="22017" acceleration="-80">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Character" symbolType="graphic" loop="loop" firstFrame="6">
+                  <matrix><Matrix a="0.950000" b="0.000000" c="-0.000000" d="1.070000" tx="275.00" ty="242.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="12" duration="6" tweenType="motion" motionTweenSnap="true" keyMode="22017" acceleration="80">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Character" symbolType="graphic" loop="loop" firstFrame="12">
+                  <matrix><Matrix a="1.100000" b="0.000000" c="-0.000000" d="0.900000" tx="275.00" ty="312.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="18" duration="6" tweenType="motion" motionTweenSnap="true" keyMode="22017" acceleration="-80">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Character" symbolType="graphic" loop="loop" firstFrame="18">
+                  <matrix><Matrix a="0.950000" b="0.000000" c="-0.000000" d="1.070000" tx="275.00" ty="242.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="24" keyMode="9728">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Character" symbolType="graphic" loop="loop" firstFrame="24">
+                  <matrix><Matrix a="1.100000" b="0.000000" c="-0.000000" d="0.900000" tx="275.00" ty="312.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Shadow" color="#808080">
+          <frames>
+            <DOMFrame index="0" duration="6" tweenType="motion" motionTweenSnap="true" keyMode="22017" acceleration="80">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Shadow" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="1.000000" b="0.000000" c="-0.000000" d="1.000000" tx="275.00" ty="314.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="6" duration="6" tweenType="motion" motionTweenSnap="true" keyMode="22017" acceleration="-80">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Shadow" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.600000" b="0.000000" c="-0.000000" d="0.600000" tx="275.00" ty="314.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="12" duration="6" tweenType="motion" motionTweenSnap="true" keyMode="22017" acceleration="80">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Shadow" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="1.000000" b="0.000000" c="-0.000000" d="1.000000" tx="275.00" ty="314.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="18" duration="6" tweenType="motion" motionTweenSnap="true" keyMode="22017" acceleration="-80">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Shadow" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="0.600000" b="0.000000" c="-0.000000" d="0.600000" tx="275.00" ty="314.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+            <DOMFrame index="24" keyMode="9728">
+              <elements>
+                <DOMSymbolInstance libraryItemName="Shadow" symbolType="graphic" loop="loop" firstFrame="0">
+                  <matrix><Matrix a="1.000000" b="0.000000" c="-0.000000" d="1.000000" tx="275.00" ty="314.00"/></matrix>
+                  <transformationPoint><Point x="0" y="0"/></transformationPoint>
+                </DOMSymbolInstance>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Ground" color="#4F80FF">
+          <frames>
+            <DOMFrame index="0" duration="25" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#7BC86C"/></FillStyle></fills>
+                  <edges>
+                    <Edge fillStyle1="1" edges="!0 6200|11000 6200|11000 8000|0 8000|0 6200"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Hill" color="#4F80FF">
+          <frames>
+            <DOMFrame index="0" duration="25" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#A8DF8E"/></FillStyle></fills>
+                  <edges>
+                    <Edge fillStyle1="1" edges="!-800 6240[-800 5660 137 5250[1075 4840 2400 4840[3725 4840 4663 5250[5600 5660 5600 6240|-800 6240"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Sun" color="#4F80FF">
+          <frames>
+            <DOMFrame index="0" duration="25" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#FFE066"/></FillStyle></fills>
+                  <edges>
+                    <Edge fillStyle1="1" edges="!10080 1400[10080 1682 9881 1881[9682 2080 9400 2080[9118 2080 8919 1881[8720 1682 8720 1400[8720 1118 8919 919[9118 720 9400 720[9682 720 9881 919[10080 1118 10080 1400"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Sky" color="#4F80FF">
+          <frames>
+            <DOMFrame index="0" duration="25" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#BDE6FF"/></FillStyle></fills>
+                  <edges>
+                    <Edge fillStyle1="1" edges="!0 0|11000 0|11000 6200|0 6200|0 0"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+      </layers>
+    </DOMTimeline>
+  </timelines>
+</DOMDocument>

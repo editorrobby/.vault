@@ -1,0 +1,38 @@
+<DOMSymbolItem xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://ns.adobe.com/xfl/2008/" name="Arm" itemID="6b178abf-00000001" symbolType="graphic" lastModified="1796704959">
+  <timeline>
+    <DOMTimeline name="Arm">
+      <layers>
+        <DOMLayer name="Hand" color="#4F80FF" current="true" isSelected="true">
+          <frames>
+            <DOMFrame index="0" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#FF9F43"/></FillStyle></fills>
+                  <strokes><StrokeStyle index="1"><SolidStroke scaleMode="normal" weight="3"><fill><SolidColor color="#3A2A1A"/></fill></SolidStroke></StrokeStyle></strokes>
+                  <edges>
+                    <Edge fillStyle1="1" strokeStyle="1" edges="!220 1000[220 1091 156 1156[91 1220 0 1220[-91 1220 -156 1156[-220 1091 -220 1000[-220 909 -156 844[-91 780 0 780[91 780 156 844[220 909 220 1000"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+        <DOMLayer name="Arm" color="#4F80FF">
+          <frames>
+            <DOMFrame index="0" keyMode="9728">
+              <elements>
+                <DOMShape>
+                  <fills><FillStyle index="1"><SolidColor color="#FF9F43"/></FillStyle></fills>
+                  <strokes><StrokeStyle index="1"><SolidStroke scaleMode="normal" weight="3"><fill><SolidColor color="#3A2A1A"/></fill></SolidStroke></StrokeStyle></strokes>
+                  <edges>
+                    <Edge fillStyle1="1" strokeStyle="1" edges="!140 0|140 900[140 958 99 999[58 1040 0 1040[-58 1040 -99 999[-140 958 -140 900|-140 0[-140 -58 -99 -99[-58 -140 0 -140[58 -140 99 -99[140 -58 140 0"/>
+                  </edges>
+                </DOMShape>
+              </elements>
+            </DOMFrame>
+          </frames>
+        </DOMLayer>
+      </layers>
+    </DOMTimeline>
+  </timeline>
+</DOMSymbolItem>
