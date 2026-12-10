@@ -1,0 +1,3 @@
+Inter / Inter Display - by Rasmus Andersson - SIL Open Font License 1.1 (free for commercial use)
+Instrument Serif Italic - by Instrument - SIL Open Font License 1.1 (free for commercial use)
+Install all 7 files (double-click > Install) BEFORE running the build script.
