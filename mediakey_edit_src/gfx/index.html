@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+:root{--or:#FF6A1F;--am:#FFB240;--cr:#F6EEE3;--mu:#8C847C;--bg:#07070A}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#000;overflow:hidden}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--bg);font-family:'Inter Display','Inter',sans-serif;color:var(--cr)}
+.abs{position:absolute;left:0;top:0}
+.full{position:absolute;inset:0}
+.glow{filter:drop-shadow(0 0 6px rgba(255,106,31,.95)) drop-shadow(0 0 26px rgba(255,106,31,.6)) drop-shadow(0 0 70px rgba(255,80,10,.35))}
+.tglow{text-shadow:0 0 8px rgba(255,120,40,.9),0 0 30px rgba(255,106,31,.65),0 0 80px rgba(255,80,10,.45)}
+.mono{font-family:'JetBrains Mono',monospace}
+.serif{font-family:'Caladea',serif;font-style:italic}
+#bg{background:radial-gradient(circle at 50% 42%,#2b1407 0%,#120906 32%,#070607 62%,#040405 100%)}
+#dots{background-image:radial-gradient(rgba(255,255,255,.07) 1.6px,transparent 1.8px);background-size:48px 48px;mask-image:radial-gradient(circle at 50% 45%,#000 0%,transparent 75%);-webkit-mask-image:radial-gradient(circle at 50% 45%,#000 0%,transparent 75%)}
+#footWrap{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;transform-origin:540px 600px}
+#foot{width:1080px;height:1920px;display:block}
+#bezel{position:absolute;border:14px solid #1c1816;border-radius:78px;box-shadow:inset 0 0 0 2px #3a322c,0 0 0 2px #2a2420,0 0 60px rgba(255,106,31,.35)}
+#island{position:absolute;width:150px;height:40px;border-radius:20px;background:#000}
+.pill{position:absolute;display:flex;align-items:center;gap:18px;border-radius:999px;white-space:nowrap}
+#caps{position:absolute;left:60px;right:60px;text-align:center;font-weight:800;font-size:76px;line-height:1.05;letter-spacing:-1.5px}
+#caps span{display:inline-block;margin:0 12px;text-shadow:0 4px 24px rgba(0,0,0,.65)}
+#caps span.em{color:var(--or);text-shadow:0 0 8px rgba(255,120,40,.9),0 0 30px rgba(255,106,31,.6),0 0 70px rgba(255,80,10,.4)}
+#caps span.it{font-family:'Caladea',serif;font-style:italic;font-weight:700;font-size:88px;letter-spacing:0}
+.tag{position:absolute;left:70px;top:110px;display:flex;align-items:center;gap:22px}
+.tag .n{font-weight:900;font-size:132px;letter-spacing:-6px;color:var(--or);line-height:1}
+.tag .l{display:flex;flex-direction:column;gap:2px}
+.tag .l div{font-weight:800;font-size:50px;line-height:1;letter-spacing:-1px;overflow:hidden}
+.tag .l div span{display:inline-block}
+.tag .k{font-family:'JetBrains Mono';font-size:22px;letter-spacing:6px;color:var(--am);margin-bottom:6px}
+.card{position:absolute;border-radius:40px;overflow:hidden}
+.bar{position:absolute;bottom:0;border-radius:14px 14px 6px 6px;background:linear-gradient(180deg,#FFB240,#FF6A1F 60%,#B83A08);transform-origin:50% 100%}
+.gridl{position:absolute;background:rgba(255,255,255,.07)}
+.word{position:absolute;left:0;width:1080px;text-align:center;white-space:nowrap}
+</style></head>
+<body>
+<div id="stage">
+  <div id="bg" class="full"></div>
+  <div id="dots" class="full"></div>
+  <div id="bgGlow" class="abs" style="width:900px;height:900px;border-radius:50%;background:radial-gradient(circle,rgba(255,106,31,.45),rgba(255,106,31,0) 65%);left:90px;top:400px"></div>
+  <div id="grid" class="full"></div>
+
+  <!-- project cards behind footage (T15) -->
+  <div id="projCards" class="full"></div>
+
+  <div id="footWrap"><img id="foot"></div>
+  <div id="bezel"><div id="island"></div></div>
+
+  <!-- HOOK -->
+  <div id="hook" class="full">
+    <svg id="ring" class="abs glow" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <circle id="ringC" cx="540" cy="900" r="330" fill="none" stroke="#FF6A1F" stroke-width="7" stroke-linecap="round" transform="rotate(-90 540 900)"/>
+      <g id="orb"><circle cx="540" cy="570" r="11" fill="#F6EEE3"/><circle cx="870" cy="900" r="8" fill="#F6EEE3"/><circle cx="306" cy="1133" r="9" fill="#F6EEE3"/></g>
+    </svg>
+    <div id="wm" class="word" style="top:820px;font-weight:800;font-size:158px;letter-spacing:-6px"></div>
+    <div id="wmSub" class="word mono" style="top:1010px;font-size:30px;letter-spacing:14px;color:var(--am)">CONTENT&nbsp;AGENCY</div>
+  </div>
+
+  <!-- T1 pill -->
+  <div id="p1" class="pill" style="left:0;top:0;padding:22px 40px;background:rgba(14,10,8,.78);border:2px solid rgba(255,140,60,.85);box-shadow:0 0 24px rgba(255,106,31,.55),inset 0 0 18px rgba(255,106,31,.25)">
+    <div style="width:16px;height:16px;border-radius:50%;background:#FF6A1F;box-shadow:0 0 14px #FF6A1F"></div>
+    <div class="mono" style="font-size:30px;letter-spacing:6px;font-weight:700">#1 CONTENT AGENCY</div>
+  </div>
+
+  <!-- T2 chart -->
+  <div id="chart" class="abs" style="left:240px;top:1290px;width:600px;height:250px">
+    <svg id="arrow" class="abs glow" width="600" height="250" viewBox="0 0 600 250" style="overflow:visible"><path id="arrowP" d="M10 230 C 180 210, 320 150, 560 10" fill="none" stroke="#FFE2C4" stroke-width="5" stroke-linecap="round"/><path id="arrowH" d="M520 8 L562 8 L556 50" fill="none" stroke="#FFE2C4" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </div>
+
+  <!-- T3 search -->
+  <div id="search" class="abs" style="top:160px;height:124px;border-radius:62px;padding:3px;overflow:hidden">
+    <div id="searchBorder" class="abs" style="left:-400px;top:-400px;width:1800px;height:924px;background:conic-gradient(from 0deg,#FF6A1F,#FFB240,#F6EEE3,#FF6A1F,#7a2a05,#FF6A1F)"></div>
+    <div style="position:relative;height:118px;border-radius:59px;background:#0D0A09;display:flex;align-items:center;gap:26px;padding:0 44px;overflow:hidden">
+      <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#FFB240" stroke-width="2.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg>
+      <div id="sText" style="font-size:46px;font-weight:600;white-space:nowrap"></div>
+    </div>
+  </div>
+
+  <!-- T4 BEST -->
+  <div id="best" class="full"></div>
+
+  <!-- T5 bubble -->
+  <div id="bubble" class="abs" style="left:60px;top:120px;width:600px;transform-origin:0 100%">
+    <div style="display:flex;align-items:center;gap:14px;margin:0 0 12px 8px"><div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#FFB240,#FF6A1F)"></div><div class="mono" style="font-size:24px;color:#cfc6bc">new_editor · now</div></div>
+    <div style="background:#F6EEE3;color:#120A05;border-radius:36px 36px 36px 10px;padding:30px 38px;font-size:46px;font-weight:700;letter-spacing:-.5px;box-shadow:0 0 40px rgba(255,106,31,.35)">
+      <div id="bDots" style="display:flex;gap:10px;height:56px;align-items:center"><i></i><i></i><i></i></div>
+      <div id="bText">so… how much do you pay? 👀</div>
+    </div>
+  </div>
+
+  <!-- T7 money -->
+  <div id="money" class="full">
+    <div id="mLabel" class="word mono" style="top:600px;font-size:34px;letter-spacing:14px;color:var(--am)">MONTHLY&nbsp;PAY</div>
+    <div id="mNum" class="word" style="top:690px;font-weight:900;font-size:250px;letter-spacing:-10px;font-variant-numeric:tabular-nums"></div>
+    <div id="mPer" class="word" style="top:960px;font-weight:600;font-size:52px;color:var(--mu)">per month</div>
+    <div id="track" class="abs" style="left:160px;top:1150px;width:760px;height:16px;border-radius:8px;background:#2a2320"></div>
+    <div id="fill" class="abs glow" style="top:1150px;height:16px;border-radius:8px;background:linear-gradient(90deg,#FF6A1F,#FFB240)"></div>
+    <div id="k1" class="abs" style="top:1130px;width:56px;height:56px;border-radius:50%;background:#F6EEE3;box-shadow:0 0 0 8px rgba(255,106,31,.35),0 0 30px #FF6A1F"></div>
+    <div id="k2" class="abs" style="top:1130px;width:56px;height:56px;border-radius:50%;background:#F6EEE3;box-shadow:0 0 0 8px rgba(255,106,31,.35),0 0 30px #FF6A1F"></div>
+    <div id="l1" class="abs mono" style="top:1220px;font-size:32px;color:var(--cr)">$500</div>
+    <div id="l2" class="abs mono" style="top:1220px;font-size:32px;color:var(--cr)">$2,000</div>
+  </div>
+
+  <!-- T8 pills -->
+  <div id="pills" class="abs" style="left:0;top:150px;width:1080px;display:flex;justify-content:center;gap:20px"></div>
+
+  <!-- T9 title -->
+  <div id="title" class="full">
+    <div id="tTag" class="word mono" style="top:560px;font-size:30px;letter-spacing:14px;color:var(--am)">THE&nbsp;CHECKLIST</div>
+    <div id="tKey" class="word tglow" style="top:610px;font-weight:900;font-size:330px;letter-spacing:-14px;color:var(--or);line-height:1.1">KEY</div>
+    <div id="tResp" class="word" style="top:975px;font-weight:900;font-size:112px;letter-spacing:-4px;overflow:hidden;height:140px"><span style="display:inline-block">RESPONSIBILITIES</span></div>
+    <div id="tQual" class="word" style="top:1120px;font-weight:900;font-size:104px;letter-spacing:-3px;color:transparent;-webkit-text-stroke:2.5px #F6EEE3">&amp; QUALIFICATIONS</div>
+  </div>
+
+  <!-- T10 avatars -->
+  <div id="avs" class="abs" style="left:0;top:150px;width:1080px;display:flex;justify-content:center"></div>
+
+  <!-- tags -->
+  <div id="tags"></div>
+
+  <!-- T12 timecode -->
+  <div id="tc" class="full">
+    <div id="tcNum" class="word" style="top:1390px;font-weight:900;font-size:170px;letter-spacing:-6px;font-variant-numeric:tabular-nums"></div>
+    <div id="tcLab" class="word mono" style="top:1610px;font-size:30px;letter-spacing:12px;color:var(--am)">REEL&nbsp;LENGTH</div>
+    <div id="prog" class="abs" style="height:10px;border-radius:5px;background:linear-gradient(90deg,#FF6A1F,#FFB240);box-shadow:0 0 18px #FF6A1F"></div>
+  </div>
+
+  <!-- T13 timer -->
+  <div id="timer" class="abs" style="left:790px;top:110px;width:220px;height:220px">
+    <svg width="220" height="220" viewBox="0 0 220 220" class="glow"><circle cx="110" cy="110" r="92" fill="rgba(12,9,8,.75)" stroke="#2b2420" stroke-width="12"/><circle id="tmC" cx="110" cy="110" r="92" fill="none" stroke="#FF6A1F" stroke-width="12" stroke-linecap="round" transform="rotate(-90 110 110)"/></svg>
+    <div id="tmN" class="abs" style="width:220px;top:62px;text-align:center;font-weight:900;font-size:80px;font-variant-numeric:tabular-nums"></div>
+  </div>
+
+  <!-- T14 styles -->
+  <div id="styles" class="full">
+    <div id="stTop" class="word mono" style="top:700px;font-size:32px;letter-spacing:12px;color:var(--am)">ADAPT&nbsp;TO&nbsp;EVERY</div>
+    <div id="stWord" class="word" style="top:780px;height:300px;display:flex;align-items:center;justify-content:center"></div>
+    <div id="stBot" class="word" style="top:1110px;font-weight:600;font-size:44px;color:var(--mu)">multiple · different · formats</div>
+  </div>
+
+  <!-- T16 icons -->
+  <div id="icons" class="abs" style="left:0;top:860px;width:1080px;display:flex;justify-content:center;gap:40px"></div>
+
+  <!-- T17 design -->
+  <div id="design" class="full">
+    <div id="dGraphic" class="word" style="top:700px;font-weight:900;font-size:176px;letter-spacing:-7px">GRAPHIC</div>
+    <div id="dDesign" class="word tglow" style="top:870px;font-weight:900;font-size:176px;letter-spacing:-7px;color:var(--or)">DESIGN</div>
+    <div id="dBox" class="abs" style="border:2px solid #FFB240"></div>
+    <div id="dAmp" class="word serif" style="top:1070px;font-size:110px;color:var(--am)">&amp;</div>
+    <div id="dStory" class="word serif tglow" style="top:1190px;font-size:160px;font-weight:700">storytelling</div>
+    <svg id="cursor" class="abs" width="70" height="80" viewBox="0 0 24 28"><path d="M2 2 L2 22 L7.5 17 L11 25 L14.5 23.5 L11 16 L18 16 Z" fill="#F6EEE3" stroke="#120A05" stroke-width="1.4" stroke-linejoin="round"/></svg>
+  </div>
+
+  <!-- T19 amazing -->
+  <div id="amaze" class="full">
+    <div id="amW" class="word tglow" style="top:900px;font-weight:900;font-size:186px;letter-spacing:-7px;color:var(--cr)">AMAZING</div>
+  </div>
+
+  <!-- END -->
+  <div id="endc" class="full">
+    <div id="eHire" class="pill" style="left:0;top:1300px;padding:24px 44px;background:#FF6A1F;color:#120A05;box-shadow:0 0 40px rgba(255,106,31,.7)">
+      <div class="mono" style="font-size:32px;letter-spacing:6px;font-weight:800">NOW HIRING · EDITORS</div>
+    </div>
+  </div>
+
+  <div id="caps"></div>
+  <div id="flash" class="full" style="mix-blend-mode:screen;background:radial-gradient(circle at 80% 15%,rgba(255,150,60,.95),rgba(255,90,20,.5) 35%,rgba(255,60,0,0) 70%)"></div>
+  <div id="grain" class="full" style="opacity:.07;mix-blend-mode:overlay;background-size:540px 960px"></div>
+  <div id="vig" class="full" style="background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)"></div>
+</div>
+<script src="data.js"></script>
+<script src="scenes.js"></script>
+</body></html>
