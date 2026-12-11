@@ -231,8 +231,8 @@ s = sfx("02_lights_out_thump"); place(s, thump(.7), 1.35, .9); place(s, thump(1.
 
 # engine: idle -> rev on "limit" (SH02); launch + wheelspin on the drop (SH07)
 s = sfx("03_engine")
-n = sec(2.6); rpm = ramp(n, [(0, 4200), (1.9, 5200), (2.15, 11500), (2.6, 12000)])
-e = engine(rpm) * ramp(n, [(0, 0), (.15, .35), (1.9, .4), (2.2, .7), (2.45, .5), (2.6, 0)])
+n = sec(2.6); rpm = ramp(n, [(0, 9000), (.68, 12000), (.72, 10300), (1.48, 12000), (1.52, 10500), (2.1, 12000), (2.14, 10700), (2.6, 12200)])   # gear shifts at 2.2 / 3.0 / 3.62 s
+e = engine(rpm) * ramp(n, [(0, 0), (.15, .45), (2.0, .5), (2.2, .75), (2.45, .55), (2.6, 0)])
 place(s, e, 1.5, .3)
 n = sec(1.4); rpm = ramp(n, [(0, 7000), (.12, 12500), (.5, 9500), (.6, 12000), (1.4, 12600)])
 e = engine(rpm) * ramp(n, [(0, 0), (.03, 1), (1.0, .7), (1.4, 0)])
@@ -245,10 +245,11 @@ for i in range(18):
     n = sec(.012); place(s, bp(noise(n), 2500, 8000) * env_exp(n, .003), 4.64 + i * (5.35 - 4.64) / 18, .5)
 
 # water drips (SH03)
-s = sfx("05_drips")
-for d0 in (4.6, 4.85, 5.1, 5.35, 5.6, 5.85, 6.1, 6.35):
-    n = sec(.15); t = tt(n); f = 900 + 1400 * np.exp(-t / .02)
-    place(s, np.sin(2 * np.pi * np.cumsum(f) / SR) * env_exp(n, .04), d0, .25)
+s = sfx("05_scan_blips")   # body scan: soft scanner tone during the sweep + a blip per callout / footage box
+n = sec(1.2); t = tt(n)
+place(s, (np.sin(2 * np.pi * 220 * t) + .3 * np.sin(2 * np.pi * 440 * t)) * (1 + .3 * np.sin(2 * np.pi * 12 * t)) * ramp(n, [(0, 0), (.1, 1), (1.05, 1), (1.2, 0)]) * .12, 4.2)
+for b0, f in ((4.45, 1320), (4.7, 1480), (5.68, 1760), (6.1, 1180)):
+    n = sec(.09); place(s, np.sin(2 * np.pi * f * tt(n)) * env_exp(n, .025), b0, .3)
 
 # heartbeat (SH03 end)
 s = sfx("06_heartbeat")
