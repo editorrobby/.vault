@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Exo2;src:url(../fonts/Exo2-900italic.ttf);font-weight:900;font-style:italic}
+@font-face{font-family:Tit;src:url(../fonts/TitilliumWeb-400normal.ttf);font-weight:400}
+@font-face{font-family:Tit;src:url(../fonts/TitilliumWeb-600normal.ttf);font-weight:600}
+@font-face{font-family:Tit;src:url(../fonts/TitilliumWeb-700normal.ttf);font-weight:700}
+@font-face{font-family:Mono;src:url(../fonts/JetBrainsMono-400normal.ttf);font-weight:400}
+@font-face{font-family:Mono;src:url(../fonts/JetBrainsMono-700normal.ttf);font-weight:700}
+@page{size:1920px 1080px;margin:0}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Tit;color:#e9e9ec;background:#0A0A0C}
+.pg{width:1920px;height:1080px;position:relative;overflow:hidden;background:#0A0A0C;page-break-after:always;padding:60px 70px}
+.hd{display:flex;align-items:baseline;gap:28px;border-bottom:2px solid #2A2C33;padding-bottom:14px;margin-bottom:26px}
+.sh{font-family:Exo2;font-weight:900;font-style:italic;font-size:54px;color:#D2FF00;line-height:1}
+.tt{font-family:Exo2;font-weight:900;font-style:italic;font-size:40px;text-transform:uppercase}
+.tc{font-family:Mono;font-size:20px;color:#8A8D96;margin-left:auto}
+.cols{display:flex;gap:44px}
+.img{width:1100px;flex:none}
+.img img{width:1100px;border:1.5px solid #2A2C33;border-radius:10px;display:block}
+.side{flex:1;font-size:21px;line-height:1.38}
+h4{font-family:Mono;font-size:15px;letter-spacing:3px;color:#D2FF00;margin:16px 0 6px;font-weight:700}
+h4:first-child{margin-top:0}
+.vo{font-size:25px;font-weight:600;color:#fff;border-left:5px solid #E10600;padding-left:14px}
+ul{padding-left:22px} li{margin:2px 0}
+.mono{font-family:Mono;font-size:17px}
+.foot{position:absolute;left:70px;right:70px;bottom:28px;font-family:Mono;font-size:14px;color:#55585f;display:flex;justify-content:space-between}
+.under{margin-top:18px;font-size:19px;line-height:1.38;display:grid;grid-template-columns:1fr 1fr;gap:30px;width:1100px}
+.ph{color:#D2FF00}
+table{border-collapse:collapse;width:100%;font-size:19px}
+td,th{border-bottom:1px solid #2A2C33;padding:8px 10px;text-align:left;vertical-align:top}
+th{font-family:Mono;font-size:14px;letter-spacing:2px;color:#D2FF00}
+.sw{display:inline-block;width:150px;height:90px;border-radius:8px;margin-right:16px;border:1px solid #333;vertical-align:top}
+.big{font-family:Exo2;font-weight:900;font-style:italic;text-transform:uppercase}
+</style></head><body>
+<div id="doc"></div>
+<script>
+const S=[
+{n:'01',t:'Cold open',tc:'0.00 – 1.50 s',f:'0–45',img:'F01',vo:'(no voiceover — VO starts at 1.50s)',
+ txt:['"THE F1 BOOM" on the gantry board (white + F1 red)'],
+ anim:['Clip plays; title Opacity 0→100 (2 kf) at f6','Lights go OUT at f45 → hard cut','Title Scale 100→104 over shot (2 kf)'],
+ ph:'—',
+ aud:['SFX: one start-light beep (f6) · deep "lights out" thump (f45)','MUSIC: low synth drone fades in (Cue M1)'],
+ lay:'Your clip "start lights" (time-stretched 125%) · Board cover solid · Title text · Vignette adj.'},
+{n:'02',t:'To the limit',tc:'1.50 – 4.10 s',f:'45–123',img:'F02',vo:'"F1 drivers push their bodies to the limit,"',
+ txt:['TO THE LIMIT — neon, Exo 2 Black Italic, in on "limit" (f109)','Underline bar'],
+ anim:['Footage slow push: Scale 100→108 (2 kf)','Keyword: Position Y +60→0 & Opacity 0→100 (2 kf each)','Underline: Scale X 0→100 (2 kf)','Frame border + chapter bar fade in (2 kf)'],
+ ph:'<span class="ph">DRIVER ONBOARD / HELMET CLOSE-UP</span> — any 2023 race onboard, F1 official YouTube ("F1 onboard 2023").',
+ aud:['SFX: engine idle → rev (car)','MUSIC: M1 pulse kick starts (128 BPM)'],
+ lay:'PLACEHOLDER footage layer · Keyword text · Underline shape · HUD frame (shape) · Chapter bar (shapes + 6 text layers)'},
+{n:'03',t:'Minus three kilos',tc:'4.10 – 7.30 s',f:'123–219',img:'F03',vo:'"losing over three kilograms in sweat during a single race."',
+ txt:['−3 KG (counter) · "SWEAT LOST · ONE RACE"','Callouts: DEHYDRATION · HEAT · G-FORCE'],
+ anim:['Counter: Slider 0.0→3.0 (2 kf) on "three" (f139→f160), text driven by expression','Sweat drops: Position Y fall (2 kf each)','Callout lines: Trim Paths End 0→100 (2 kf)','PiP frame Scale 90→100 + bracket corners in on "sweat" (f170)'],
+ ph:'<span class="ph">QATAR GP 2023 HEAT</span> — drivers exhausted post-race (Ocon sick in helmet, Sargeant retired, Albon to medical centre). Search "Qatar GP 2023 heat drivers" (F1 / Sky Sports F1 YouTube).',
+ aud:['SFX: counter ticks · water drip plinks · heartbeat thump','MUSIC: M1 continues, hi-hats enter'],
+ lay:'Driver silhouette (shapes) · Sweat drops (shapes) · Counter text + Slider null · Labels · Callouts · PLACEHOLDER PiP · Brackets'},
+{n:'04',t:'A few years ago',tc:'7.30 – 9.80 s',f:'219–294',img:'F04',vo:'"But just a few years ago, Formula One was being called…"',
+ txt:['"A FEW YEARS AGO…" · 2016 tag'],
+ anim:['Colour drains: Saturation 0→−100 (2 kf) on "But"','Article 1 slams in on "few years ago" (f238): Scale 120→100, Rotation 0→−4 (2 kf)','Article 2 slams on "Formula One" (f266)','Both drift: Position (2 kf)'],
+ ph:'<span class="ph">ARTICLE 1</span> ESPN, Feb 2016 — "F1 \'worse than it has ever been\' – Bernie Ecclestone".<br><span class="ph">ARTICLE 2</span> Autosport — "F1\'s pay TV drive can only shrink its audience". Desaturate both.',
+ aud:['SFX: typewriter key hits + paper stamp on each slam','MUSIC: drops to filtered, dark tension (Cue M2) — bass removed'],
+ lay:'Adjustment (B&W) · 2× PLACEHOLDER article layers · Date tag text · Grain adj.'},
+{n:'05',t:'Dying sport',tc:'9.80 – 11.50 s',f:'294–345',img:'F05',vo:'"…a dying sport."',
+ txt:['DYING SPORT — F1 red, glow'],
+ anim:['ECG line: Trim Paths End 0→100 (2 kf), flattens on "dying" (f309)','Keyword: Scale 110→100 + Opacity (2 kf)','Background clip slow push Scale 100→106 (2 kf)'],
+ ph:'— (uses YOUR game clip: "TERMINAL DAMAGE" screen)',
+ aud:['SFX: monitor beep · beep · long flatline tone','MUSIC: M2 cuts to near-silence on "sport"'],
+ lay:'Your game clip (last 2s) · B&W adj. · ECG shape · Keyword text · Deep Glow 2 (low) on ECG + keyword'},
+{n:'06',t:'Fast forward',tc:'11.50 – 12.32 s',f:'345–370',img:'F06',vo:'"Fast forward to…"',
+ txt:['FAST FORWARD · years 2017 → 2023'],
+ anim:['Year timeline: Position X slides left (2 kf)','Ring: Trim Paths 0→100 (2 kf)','Keyword in (2 kf)'],
+ ph:'—',
+ aud:['SFX: clock/timeline ticks speeding up (pitched synth rise — not a whoosh)','MUSIC: tonal build into drop'],
+ lay:'Timeline (shape + 7 year texts) · Ring shape · Keyword text'},
+{n:'07',t:'2023 — the drop',tc:'12.32 – 13.40 s',f:'370–402',img:'F07',vo:'"…2023,"',
+ txt:['2023 — giant neon'],
+ anim:['DROP at f370: hard cut','2023: Scale 130→100 (2 kf)','Colour returns'],
+ ph:'— (uses YOUR clip: top-down car launch + smoke, cut before its end card)',
+ aud:['SFX: engine launch / wheelspin (car) + impact hit on drop','MUSIC: DROP — driving bass + drums (Cue M3)'],
+ lay:'Your smoke clip · Darken adj. · 2023 text · Deep Glow 2 (low)'},
+{n:'08',t:'Global phenomenon',tc:'13.40 – 16.30 s',f:'402–489',img:'F08',vo:'"and F1 has become a global phenomenon."',
+ txt:['GLOBAL PHENOMENON · race city labels'],
+ anim:['Dotted map Opacity in (2 kf)','City pings: each ring Scale 0→100 (2 kf), staggered','Photo frames pop: Scale 90→100 (2 kf) at f430 / f450','Keyword in on "phenomenon" (f460)'],
+ ph:'<span class="ph">DRIVE TO SURVIVE</span> — Netflix Season 5 official trailer (2023).<br><span class="ph">LAS VEGAS GP 2023</span> — opening ceremony / packed grandstands (F1 YouTube).',
+ aud:['SFX: soft blip per ping · camera shutter per photo','MUSIC: M3 full'],
+ lay:'Dotted map (shape layer) · 9 ping precomps · 9 label texts · 2 PLACEHOLDER frames + brackets · Keyword text'},
+{n:'09',t:'Cash in',tc:'16.30 – 18.90 s',f:'489–567',img:'F09',vo:'"Now, broadcasters are racing to cash in."',
+ txt:['TV RIGHTS · LIVE ORDER (timing tower)','CASH IN $ (slanted neon card)'],
+ anim:['Tower rows in: Position X (2 kf each, staggered)','On "racing" (f526) rows swap places: Position Y (2 kf per move)','TV tilts in: Rotation Y (2 kf)','CASH IN on "cash" (f541): Scale X 0→100 (2 kf)'],
+ ph:'<span class="ph">BROADCASTER LOGOS</span> ×5 — e.g. ESPN, Sky Sports F1, Canal+, Apple TV, Viaplay (download PNG logos).',
+ aud:['SFX: tower click per swap · cash register "ching" on "cash"','MUSIC: M3'],
+ lay:'Tower header + 5 rows (shapes, texts, logo boxes) · TV frame + your game clip · LIVE tag · CASH IN card'},
+{n:'10',t:'ESPN × F1',tc:'18.90 – 20.60 s',f:'567–618',img:'F10',vo:'"ESPN is already looking to…"',
+ txt:['ESPN × F1 · U.S. BROADCAST DEAL · 2023 → 2025'],
+ anim:['Dotted US map in (2 kf)','Logo boxes slide in from sides on "ESPN" (f569): Position X (2 kf)','Contract line: Trim Paths (2 kf)'],
+ ph:'<span class="ph">ESPN LOGO</span> + <span class="ph">F1 LOGO</span> (PNG, transparent).',
+ aud:['SFX: soft data blips · pen-on-paper scratch on contract line','MUSIC: M3'],
+ lay:'US dots (shape) · 2 logo PLACEHOLDERS · × text · Line shape · 2 label texts · Title text'},
+{n:'11',t:'Extend the deal',tc:'20.60 – 23.40 s',f:'618–702',img:'F11',vo:'"…extend its U.S. broadcasting deal with F1."',
+ txt:['EXTEND (neon highlight) on "extend" (f619)','U.S. DEAL on "deal" (f659)'],
+ anim:['Article push-in: Scale 100→110 (2 kf)','Highlight bar: Scale X 0→100 (2 kf)','U.S. DEAL: Position X (2 kf)'],
+ ph:'<span class="ph">NEWS ARTICLE</span> — The Race, Feb 2025: ESPN opened talks to extend into 2026 (Netflix also linked). Backup: ESPN press release, Oct 2022 — deal extended through 2025.',
+ aud:['SFX: news "print" stamp · highlighter swipe (soft, not a whoosh)','MUSIC: M3 → breakdown at f702'],
+ lay:'PLACEHOLDER article · Highlight shape · 2 keyword texts · Label text'},
+{n:'12',t:'Update + lights out',tc:'23.40 – 26.50 s',f:'702–795',img:'F12',vo:'(no voiceover — on-screen update, per your "change script" note)',
+ txt:['UPDATE · OCT 2025','APPLE TV TAKES U.S. RIGHTS · 2026'],
+ anim:['ESPN box: strike line Trim Paths (2 kf), Opacity 100→50','Apple box slides in (2 kf)','Headline in (2 kf)','END: my own 5-light gantry graphic, lights on one by one → all OUT at f780 → black'],
+ ph:'<span class="ph">ARTICLE</span> Oct 17 2025 — "Apple TV wins F1 US broadcast rights" (Autosport / ESPN / Bloomberg).<br><span class="ph">APPLE TV LOGO</span> + <span class="ph">ESPN LOGO</span>.',
+ aud:['SFX: team-radio beep on UPDATE tag · 5 start beeps · lights-out thump','MUSIC: breakdown → final hit at f780 (Cue M4)'],
+ lay:'Update tag · 2 logo PLACEHOLDERS · Strike shape · Arrow · Headline text · PLACEHOLDER article · Lights gantry (shapes)'}
+];
+let h='';
+// cover
+h+=`<div class="pg"><div class="big" style="font-size:150px;line-height:.9;margin-top:40px">THE F1 <span style="color:#E10600">BOOM</span></div>
+<div class="mono" style="font-size:24px;color:#D2FF00;letter-spacing:4px;margin:22px 0 50px">STORYBOARD · v1 · FOR APPROVAL</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:50px;font-size:23px;line-height:1.5">
+<div><h4>SPECS</h4>3840 × 2160 (4K UHD) · 30 fps<br>Length 26.5 s = 795 frames<br>Cold open 1.5 s · your voiceover 1.5 → 23.08 s<br>Update card + ending 23.4 → 26.5 s<br>12 shots · 6 chapters</div>
+<div><h4>FONTS (FREE, INCLUDED IN /fonts)</h4><b>Exo 2 Black Italic</b> — big keywords<br><b>Titillium Web</b> — titles, labels<br><b>JetBrains Mono</b> — numbers, data, tags<br><span style="color:#8A8D96">Install these on your PC before opening the AE project.</span></div>
+<div><h4>DESIGN LANGUAGE</h4>Black HUD frame with rounded corners + neon notch (Austin ref)<br>Chapter bar along the bottom (JTX ref)<br>Bracket corners on photos (globe ref)<br>Broadcast-style timing tower (F1 TV ref)<br>Dotted maps + pings (globe ref)</div></div>
+<h4 style="margin-top:50px">PALETTE</h4>
+<div style="margin-top:12px">${[['#0A0A0C','BLACK'],['#131418','PANEL'],['#2A2C33','LINES'],['#D2FF00','NEON'],['#E10600','F1 RED'],['#F2F2F2','WHITE'],['#8A8D96','GREY']].map(([c,n])=>`<div style="display:inline-block;margin-right:22px"><div class="sw" style="background:${c}"></div><div class="mono" style="margin-top:8px">${n}<br>${c}</div></div>`).join('')}</div>
+<div style="margin-top:46px;font-size:21px;color:#b9bbc2;max-width:1600px"><span style="color:#D2FF00">▶ REAL FOOTAGE</span> boxes = neon dashed frames with a tag telling you exactly what to drop in. White dashed boxes = logos. Grey shapes inside them are only stand-ins. Deep Glow 2 is used only on neon keywords and the ECG line, at low strength.</div>
+<div class="foot"><span>THE F1 BOOM · STORYBOARD v1</span><span>2026-12-11</span></div></div>`;
+for(const s of S){h+=`<div class="pg"><div class="hd"><div class="sh">SH${s.n}</div><div class="tt">${s.t}</div><div class="tc">${s.tc} &nbsp;·&nbsp; frames ${s.f}</div></div>
+<div class="cols"><div class="img"><img src="img/${s.img}.png">
+<div class="under"><div><h4>ANIMATION (2-KEYFRAME MOVES · EASE IN SPEED GRAPH)</h4><ul>${s.anim.map(a=>`<li>${a}</li>`).join('')}</ul></div>
+<div><h4>LAYERS</h4><div>${s.lay}</div></div></div></div>
+<div class="side"><h4>VOICEOVER</h4><div class="vo">${s.vo}</div>
+<h4>ON-SCREEN TEXT</h4><ul>${s.txt.map(a=>`<li>${a}</li>`).join('')}</ul>
+<h4>REAL FOOTAGE TO FIND</h4><div>${s.ph}</div>
+<h4>AUDIO</h4><ul>${s.aud.map(a=>`<li>${a}</li>`).join('')}</ul></div></div>
+<div class="foot"><span>THE F1 BOOM · STORYBOARD v1</span><span>SH${s.n} / 12</span></div></div>`}
+// footage checklist
+const FL=[['SH02','Driver onboard / helmet close-up (any 2023 race)','F1 official YouTube — "F1 onboard 2023"'],
+['SH03','Qatar GP 2023 — drivers exhausted by heat','"Qatar GP 2023 heat drivers" — F1 / Sky Sports F1 YouTube; ESPN article "Qatar GP heat \'crazy\', \'like torture\'"'],
+['SH04','Article: "F1 \'worse than it has ever been\' – Bernie Ecclestone" (Feb 2016)','espn.co.uk / espn.com F1'],
+['SH04','Article: "F1\'s pay TV drive can only shrink its audience"','autosport.com'],
+['SH08','Drive to Survive Season 5 official trailer (2023)','Netflix YouTube'],
+['SH08','Las Vegas GP 2023 opening ceremony / crowd','F1 official YouTube'],
+['SH09','5 broadcaster logos (ESPN, Sky Sports F1, Canal+, Apple TV, Viaplay…)','Official brand pages / Wikimedia Commons (PNG/SVG)'],
+['SH10','ESPN logo + F1 logo','Wikimedia Commons (SVG)'],
+['SH11','Article: The Race, Feb 2025 — "Netflix linked with US F1 rights bid" (mentions ESPN extension talks)','the-race.com · backup: ESPN press release Oct 2022 (espnpressroom.com)'],
+['SH12','Article: "Apple TV wins F1\'s US broadcast rights" (Oct 17 2025)','autosport.com / espn.com / bloomberg.com'],
+['SH12','Apple TV logo','Wikimedia Commons (SVG)']];
+h+=`<div class="pg"><div class="hd"><div class="sh">LIST</div><div class="tt">Footage & logos you need to find</div></div>
+<table><tr><th>SHOT</th><th>WHAT</th><th>WHERE / SEARCH</th></tr>${FL.map(r=>`<tr><td class="mono">${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</table>
+<div style="margin-top:24px;font-size:20px;color:#b9bbc2">Your own clips used: start lights (SH01) · game onboard (SH09 TV feed) · game "TERMINAL DAMAGE" screen (SH05) · top-down smoke launch (SH07).</div>
+<div class="foot"><span>THE F1 BOOM · STORYBOARD v1</span><span>FOOTAGE</span></div></div>`;
+// audio
+h+=`<div class="pg"><div class="hd"><div class="sh">AUDIO</div><div class="tt">Music & SFX plan — all made by me, no whooshes</div></div>
+<div class="cols"><div style="flex:1"><h4>MUSIC (128 BPM · drop locked to "2023" at 12.32 s)</h4>
+<table><tr><th>CUE</th><th>TIME</th><th>FEEL</th></tr>
+<tr><td class="mono">M1</td><td>0 – 7.3 s</td><td>Low synth drone → pulsing kick, engine-like bass hum, building</td></tr>
+<tr><td class="mono">M2</td><td>7.3 – 11.5 s</td><td>Dark, filtered, bass removed, heartbeat kick; near-silence on "sport"</td></tr>
+<tr><td class="mono">BUILD</td><td>11.5 – 12.3 s</td><td>Tonal synth pitch-rise + ticking (no noise whoosh)</td></tr>
+<tr><td class="mono">M3</td><td>12.3 – 23.4 s</td><td>DROP: driving bass, punchy drums, gritty saw lead that sounds like engine revs</td></tr>
+<tr><td class="mono">M4</td><td>23.4 – 26.5 s</td><td>Breakdown under update card → final hit on lights out</td></tr></table>
+<h4 style="margin-top:26px">AUDIO LAYERS IN AE</h4><ul><li>A1 — your voiceover (untouched, 1 layer)</li><li>A2 — music stem: drums</li><li>A3 — music stem: bass</li><li>A4 — music stem: synths/lead</li><li>A5… — every SFX as its own layer</li></ul></div>
+<div style="flex:1"><h4>SFX</h4><ul>
+<li>Start-light beeps ×6 · lights-out thump ×2</li><li>Engine idle → rev (SH02) · launch + wheelspin (SH07)</li><li>Counter ticks · water drips · heartbeat (SH03)</li><li>Typewriter hits + paper stamp (SH04)</li><li>ECG beeps + flatline (SH05)</li><li>Timeline clock ticks (SH06) · impact hit (drop)</li><li>Map ping blips · camera shutters (SH08)</li><li>Timing-tower clicks · cash register "ching" (SH09)</li><li>Pen scratch · print stamp · soft highlighter (SH10–11)</li><li>Team-radio beep (SH12)</li></ul>
+<div style="margin-top:20px;font-size:19px;color:#b9bbc2">Music ducks about 6 dB under your voice. I'll synthesize everything here, so it's royalty-free and yours.</div></div></div>
+<div class="foot"><span>THE F1 BOOM · STORYBOARD v1</span><span>AUDIO</span></div></div>`;
+// script note
+h+=`<div class="pg"><div class="hd"><div class="sh">SCRIPT</div><div class="tt">About "change script"</div></div>
+<div style="font-size:24px;line-height:1.5;max-width:1650px">
+<p>Your recording says ESPN is <i>looking to extend</i>. That was true until <b>Oct 17 2025</b>, when <b>Apple TV</b> won F1's US rights from 2026 (5-year deal) and ESPN stepped away. I can't change your recorded voice, so <b>this storyboard keeps your audio as-is and fixes the story on screen</b> with the UPDATE card in SH12.</p>
+<h4 style="margin-top:34px">OPTION B — if you'd rather re-record, here's an updated script (similar length):</h4>
+<div class="vo" style="font-size:28px;line-height:1.5;margin-top:10px">"F1 drivers push their bodies to the limit, losing up to three kilograms in sweat in a single race. But not long ago, Formula One was being called a dying sport. Fast forward to 2023, and F1 had become a global phenomenon. Broadcasters raced to cash in — and in 2025, Apple outbid ESPN for the U.S. rights."</div>
+<p style="margin-top:30px;color:#b9bbc2">If you re-record, send the new audio and I'll re-time every shot to it. Shot designs stay the same; SH12 then becomes part of the voiceover.</p></div>
+<div class="foot"><span>THE F1 BOOM · STORYBOARD v1</span><span>SCRIPT</span></div></div>`;
+document.getElementById('doc').innerHTML=h; document.fonts.ready.then(()=>document.title='ready');
+</script></body></html>

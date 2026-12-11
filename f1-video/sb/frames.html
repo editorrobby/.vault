@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Exo2;src:url(../fonts/Exo2-900italic.ttf);font-weight:900;font-style:italic}
+@font-face{font-family:Exo2;src:url(../fonts/Exo2-800italic.ttf);font-weight:800;font-style:italic}
+@font-face{font-family:Tit;src:url(../fonts/TitilliumWeb-400normal.ttf);font-weight:400}
+@font-face{font-family:Tit;src:url(../fonts/TitilliumWeb-600normal.ttf);font-weight:600}
+@font-face{font-family:Tit;src:url(../fonts/TitilliumWeb-700normal.ttf);font-weight:700}
+@font-face{font-family:Tit;src:url(../fonts/TitilliumWeb-900normal.ttf);font-weight:900}
+@font-face{font-family:Mono;src:url(../fonts/JetBrainsMono-400normal.ttf);font-weight:400}
+@font-face{font-family:Mono;src:url(../fonts/JetBrainsMono-700normal.ttf);font-weight:700}
+:root{--bg:#0A0A0C;--panel:#131418;--line:#2A2C33;--neon:#D2FF00;--red:#E10600;--white:#F2F2F2;--grey:#8A8D96}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#000;width:1920px;height:1080px;overflow:hidden}
+.f{position:relative;width:1920px;height:1080px;background:var(--bg);overflow:hidden;font-family:Tit;color:var(--white)}
+.abs{position:absolute}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:120px 120px}
+.border{position:absolute;left:40px;top:40px;right:40px;bottom:96px;border:1.5px solid var(--line);border-radius:28px;pointer-events:none}
+.notch{position:absolute;width:26px;height:26px;border-color:var(--neon);border-style:solid}
+.mono{font-family:Mono}
+.key{font-family:Exo2;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-1px;line-height:.9}
+.chap{position:absolute;left:72px;right:72px;bottom:34px;height:40px;font-family:Mono;font-size:15px;color:#5d6069;letter-spacing:2px}
+.chap .lab{position:absolute;top:14px}
+.chap .rail{position:absolute;left:0;right:0;top:0;height:2px;background:#26282e}
+.chap .prog{position:absolute;left:0;top:0;height:2px;background:var(--neon)}
+.meta{position:absolute;top:66px;font-family:Mono;font-size:16px;letter-spacing:2px;color:var(--grey)}
+.ph{position:absolute;border:3px dashed var(--neon);overflow:hidden;background:#1a1c22}
+.ph .tag{position:absolute;left:0;top:0;background:var(--neon);color:#000;font-family:Mono;font-weight:700;font-size:18px;padding:8px 14px;letter-spacing:1px;max-width:100%}
+.ph .tag2{position:absolute;left:0;bottom:0;right:0;background:#000c;color:var(--neon);font-family:Mono;font-size:15px;padding:8px 14px;line-height:1.35}
+.logo{position:absolute;border:2.5px dashed #ffffffaa;display:flex;align-items:center;justify-content:center;font-family:Mono;font-weight:700;color:#fff;font-size:22px;letter-spacing:2px;text-align:center}
+.brk{position:absolute;width:34px;height:34px;border-color:#fff;border-style:solid}
+.callout{position:absolute;font-family:Mono;font-size:16px;color:var(--grey);letter-spacing:1px}
+.callout b{color:var(--white);font-weight:700}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 45%,#000c 100%)}
+.glow{filter:drop-shadow(0 0 18px #d2ff0066)}
+.rglow{filter:drop-shadow(0 0 22px #e1060077)}
+</style></head><body>
+<div id="root"></div>
+<script>
+const P=new URLSearchParams(location.search); const N=+P.get('f')||1;
+const CH=['01 BODY','02 DECLINE','03 BOOM','04 MONEY','05 ESPN','06 UPDATE'];
+function chrome(ch,prog,meta,tc){
+  let labs=CH.map((c,i)=>`<div class="lab" style="left:${(i*100/6).toFixed(2)}%;color:${i===ch?'#D2FF00':'#5d6069'}">${c}</div>`).join('');
+  return `<div class="border"></div>
+  <div class="notch" style="left:40px;top:40px;border-width:3px 0 0 3px;border-top-left-radius:28px"></div>
+  <div class="notch" style="right:40px;bottom:96px;border-width:0 3px 3px 0;border-bottom-right-radius:28px"></div>
+  <div class="chap"><div class="rail"></div><div class="prog" style="width:${prog}%"></div>${labs}</div>
+  <div class="meta" style="left:86px">${meta}</div>
+  <div class="meta" style="right:86px">TC ${tc}</div>`;
+}
+function brackets(x,y,w,h,c='#fff'){return `<div class="brk" style="left:${x-14}px;top:${y-14}px;border-width:3px 0 0 3px;border-color:${c}"></div><div class="brk" style="left:${x+w-20}px;top:${y-14}px;border-width:3px 3px 0 0;border-color:${c}"></div><div class="brk" style="left:${x-14}px;top:${y+h-20}px;border-width:0 0 3px 3px;border-color:${c}"></div><div class="brk" style="left:${x+w-20}px;top:${y+h-20}px;border-width:0 3px 3px 0;border-color:${c}"></div>`}
+function ph(x,y,w,h,tag,desc,inner=''){return `<div class="ph" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px">${inner}<div class="tag">▶ REAL FOOTAGE · ${tag}</div><div class="tag2">${desc}</div></div>`}
+const helmet=`<svg viewBox="0 0 800 500" style="position:absolute;inset:0;width:100%;height:100%" preserveAspectRatio="xMidYMid slice">
+ <rect width="800" height="500" fill="#1d2633"/><rect y="300" width="800" height="200" fill="#151b24"/>
+ <path d="M0 330 L800 300 L800 500 L0 500Z" fill="#11161d"/>
+ <path d="M210 470 C200 300 260 150 420 140 C560 135 640 230 640 360 L640 470Z" fill="#2f3d52"/>
+ <path d="M240 300 C250 230 320 200 420 200 C520 200 600 230 610 300 C560 320 300 320 240 300Z" fill="#0d1118"/>
+ <path d="M260 290 C300 250 520 245 590 285" stroke="#E10600" stroke-width="8" fill="none"/>
+ <rect x="300" y="380" width="250" height="20" rx="8" fill="#E10600"/>
+ <path d="M0 470 L800 470 L800 500 L0 500Z" fill="#0a0d12"/></svg>`;
+const F={
+1:()=>`<img src="img/lights_on.jpg" class="abs" style="inset:0;width:100%;height:100%;object-fit:cover">
+  <div class="abs" style="left:124px;top:60px;width:1672px;height:268px;background:#0c0f1a"></div>
+  <div class="abs key" style="left:0;right:0;top:120px;text-align:center;font-size:120px;color:#fff">THE F1 <span style="color:var(--red)">BOOM</span></div>
+  <div class="vig"></div>
+  <div class="abs mono" style="left:86px;bottom:60px;font-size:18px;color:#fff;letter-spacing:3px;background:#000a;padding:8px 14px">YOUR CLIP · start-lights (1.2s, stretched to 1.5s) · burned-in text covered by my board solid</div>`,
+2:()=>ph(80,80,1760,824,'DRIVER ONBOARD / HELMET CLOSE-UP','Search: "F1 onboard helmet cam" · F1 official YouTube · any 2023 race onboard (e.g. "Verstappen onboard 2023"). Full-screen, 2.5s.',helmet)+
+  `<div class="vig"></div>
+  <div class="abs key glow" style="left:140px;bottom:210px;font-size:190px;color:var(--neon)">TO THE<br>LIMIT</div>
+  <div class="abs" style="left:150px;bottom:180px;width:620px;height:6px;background:var(--neon)"></div>`+chrome(0,8,'01 / BODY','00:01:15'),
+3:()=>`<div class="grid"></div>
+  <svg class="abs" style="left:150px;top:170px" width="560" height="730" viewBox="0 0 560 730">
+   <defs><linearGradient id="hg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E10600"/><stop offset=".6" stop-color="#E10600" stop-opacity=".4"/><stop offset="1" stop-color="#D2FF00" stop-opacity=".12"/></linearGradient></defs>
+   <circle cx="280" cy="170" r="120" fill="url(#hg)"/>
+   <rect x="235" y="275" width="90" height="80" fill="#B80500"/>
+   <path d="M30 730 L30 520 C30 420 110 360 210 350 L350 350 C450 360 530 420 530 520 L530 730Z" fill="url(#hg)"/>
+   ${[[150,250],[400,230],[120,470],[440,500],[280,560],[330,120]].map(([x,y])=>`<path d="M${x} ${y} q14 26 0 38 q-14 -12 0 -38z" fill="#D2FF00"/>`).join('')}
+  </svg>
+  <div class="callout" style="left:610px;top:250px">———— <b>DEHYDRATION</b></div>
+  <div class="callout" style="left:610px;top:430px">———— <b>HEAT · G-FORCE</b></div>
+  <div class="abs mono" style="left:900px;top:220px;font-size:22px;color:var(--grey);letter-spacing:4px">SWEAT LOST · ONE RACE</div>
+  <div class="abs key glow" style="left:880px;top:250px;font-size:330px;color:var(--neon)">−3<span style="font-size:170px"> KG</span></div>
+  <div class="abs mono" style="left:905px;top:560px;font-size:20px;color:var(--grey)">counter 0.0 → 3.0 · tick SFX</div>`+
+  ph(1240,600,560,300,'QATAR GP 2023','Drivers exhausted post-race (Ocon, Sargeant, Albon). Search: "Qatar GP 2023 heat drivers" · F1 / Sky Sports YouTube',`<div class="abs" style="inset:0;background:linear-gradient(#2a2f3a,#3a2a1a)"></div>`)+brackets(1240,600,560,300)+chrome(0,18,'01 / BODY','00:04:20'),
+4:()=>`<div class="grid" style="opacity:.5"></div>
+  <div class="abs" style="inset:0;background:#101012"></div>
+  <div class="abs" style="left:180px;top:170px;transform:rotate(-4deg)">${ph(0,0,760,470,'ARTICLE SCREENSHOT','ESPN, Feb 2016: "F1 \'worse than it has ever been\' – Bernie Ecclestone". Search that headline on espn.co.uk. Desaturate.',`<div class="abs" style="inset:60px 40px 80px;background:#d9d9d9"><div style="margin:30px;height:26px;background:#999;width:80%"></div><div style="margin:0 30px;height:26px;background:#999;width:60%"></div><div style="margin:30px;height:140px;background:#bbb"></div></div>`)}</div>
+  <div class="abs" style="left:1000px;top:300px;transform:rotate(3deg)">${ph(0,0,740,450,'ARTICLE SCREENSHOT','Autosport: "F1\'s pay TV drive can only shrink its audience". Desaturate. Typewriter/print SFX on each slam-in.',`<div class="abs" style="inset:60px 40px 80px;background:#cfcfcf"><div style="margin:30px;height:26px;background:#999;width:85%"></div><div style="margin:0 30px;height:26px;background:#999;width:50%"></div><div style="margin:30px;height:130px;background:#b5b5b5"></div></div>`)}</div>
+  <div class="abs mono" style="left:180px;top:120px;font-size:22px;color:var(--grey);letter-spacing:4px">"A FEW YEARS AGO…" · 2016</div>`+chrome(1,30,'02 / DECLINE','00:07:15'),
+5:()=>`<img src="img/terminal.jpg" class="abs" style="inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.45)">
+  <svg class="abs" style="left:0;top:120px" width="1920" height="300"><path d="M0 150 L380 150 L420 150 L450 40 L490 260 L520 150 L700 150 L730 90 L760 210 L790 150 L1920 150" stroke="#E10600" stroke-width="6" fill="none" class="rglow"/></svg>
+  <div class="abs key rglow" style="left:0;right:0;top:650px;text-align:center;font-size:200px;color:var(--red)">DYING SPORT</div>
+  <div class="abs mono" style="left:0;right:0;top:420px;text-align:center;font-size:22px;color:#bbb;letter-spacing:4px">BEEP · BEEP · BEEEEEEP (flatline on "dying")</div>
+  <div class="abs mono" style="right:86px;bottom:130px;font-size:16px;color:#aaa;background:#000a;padding:6px 12px">YOUR CLIP · game "TERMINAL DAMAGE" screen (last 2s)</div>`+chrome(1,40,'02 / DECLINE','00:09:20'),
+6:()=>{let yrs=[2017,2018,2019,2020,2021,2022,2023];return `<div class="grid"></div>
+  <svg class="abs" style="left:0;top:0" width="1920" height="1080"><polyline points="${yrs.map((y,i)=>`${140+i*280},${i%2?200:170}`).join(' ')}" stroke="#ffffff55" stroke-width="2" fill="none"/>${yrs.map((y,i)=>`<circle cx="${140+i*280}" cy="${i%2?200:170}" r="${i==6?14:6}" fill="${i==6?'#D2FF00':'#fff'}"/>`).join('')}</svg>
+  ${yrs.map((y,i)=>`<div class="abs mono" style="left:${100+i*280}px;top:${i%2?230:110}px;font-size:30px;color:${i==6?'#D2FF00':'#777'}">${y}</div>`).join('')}
+  <svg class="abs" style="left:660px;top:280px" width="600" height="600"><circle cx="300" cy="300" r="270" stroke="#2a2c33" stroke-width="6" fill="none"/><path d="M300 30 A270 270 0 1 1 30 300" stroke="#D2FF00" stroke-width="6" fill="none" class="glow"/></svg>
+  <div class="abs key" style="left:0;right:0;top:470px;text-align:center;font-size:120px;color:#fff">FAST FORWARD</div>
+  <div class="abs mono" style="left:0;right:0;top:910px;text-align:center;font-size:20px;color:var(--grey);letter-spacing:4px">years slide left · ring draws on</div>`+chrome(2,50,'03 / BOOM','00:11:20')},
+7:()=>`<img src="img/smoke.jpg" class="abs" style="inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55)">
+  <div class="abs key glow" style="left:0;right:0;top:250px;text-align:center;font-size:480px;color:var(--neon)">2023</div>
+  <div class="abs mono" style="left:0;right:0;top:770px;text-align:center;font-size:24px;color:#fff;letter-spacing:6px">MUSIC DROP · ENGINE LAUNCH SFX</div>
+  <div class="abs mono" style="right:86px;bottom:130px;font-size:16px;color:#ddd;background:#000a;padding:6px 12px">YOUR CLIP · top-down launch + smoke (cut before end card)</div>`+chrome(2,56,'03 / BOOM','00:12:10'),
+8:()=>`<div id="map" class="abs" style="inset:0"></div>
+  ${ph(1180,150,560,320,'DRIVE TO SURVIVE','Netflix "Formula 1: Drive to Survive" Season 5 official trailer (2023) · Netflix YouTube',`<div class="abs" style="inset:0;background:linear-gradient(135deg,#3a1010,#111)"></div>`)}${brackets(1180,150,560,320)}
+  ${ph(1180,510,560,320,'LAS VEGAS GP 2023','Opening ceremony / packed grandstands, Nov 2023 · F1 official YouTube',`<div class="abs" style="inset:0;background:linear-gradient(135deg,#1a1440,#111)"></div>`)}${brackets(1180,510,560,320)}
+  <div class="abs key glow" style="left:130px;top:690px;font-size:120px;color:#fff">GLOBAL<br><span style="color:var(--neon)">PHENOMENON</span></div>`+chrome(2,66,'03 / BOOM','00:14:20'),
+9:()=>{let rows=['P1','P2','P3','P4','P5'];return `<div class="grid"></div>
+  <div class="abs" style="left:110px;top:150px;width:520px">
+   <div class="mono" style="background:var(--red);color:#fff;font-weight:700;font-size:22px;padding:12px 20px;letter-spacing:3px">TV RIGHTS · LIVE ORDER</div>
+   ${rows.map((r,i)=>`<div style="display:flex;align-items:center;height:96px;background:${i%2?'#15161b':'#1b1c22'};border-left:6px solid ${['#D2FF00','#E10600','#fff','#8A8D96','#555'][i]}"><div class="mono" style="width:90px;text-align:center;font-size:30px;font-weight:700">${i+1}</div><div class="logo" style="position:relative;width:300px;height:62px;font-size:16px">PUT BROADCASTER LOGO</div><div class="mono" style="margin-left:18px;color:${i==1?'#D2FF00':'#777'};font-size:20px">${i==1?'▲ +2':'—'}</div></div>`).join('')}
+  </div>
+  <div class="abs mono" style="left:110px;top:700px;font-size:18px;color:var(--grey)">rows swap positions = "racing" · position keyframes, 2 per move</div>
+  <div class="abs" style="left:760px;top:150px;width:1040px;height:600px;border-radius:18px;border:10px solid #23252c;overflow:hidden;transform:perspective(1600px) rotateY(-8deg)"><img src="img/onboard.jpg" style="width:100%;height:100%;object-fit:cover"><div class="abs mono" style="left:20px;top:20px;background:var(--red);padding:6px 14px;font-weight:700;font-size:20px">● LIVE</div></div>
+  <div class="abs mono" style="left:780px;top:770px;font-size:16px;color:#ccc">YOUR CLIP · game onboard as the "TV feed"</div>
+  <div class="abs" style="left:1180px;top:690px;transform:skewX(-12deg);background:var(--neon);padding:10px 40px"><div class="key" style="transform:skewX(12deg);font-size:120px;color:#000">CASH IN $</div></div>`+chrome(3,74,'04 / MONEY','00:17:15')},
+10:()=>`<div id="us" class="abs" style="inset:0"></div>
+  <div class="logo" style="left:480px;top:330px;width:380px;height:220px;background:#0a0a0cdd">PUT ESPN LOGO</div>
+  <div class="abs mono" style="left:925px;top:385px;font-size:100px;color:var(--grey)">×</div>
+  <div class="logo" style="left:1040px;top:330px;width:380px;height:220px;background:#0a0a0cdd">PUT F1 LOGO</div>
+  <svg class="abs" style="left:480px;top:600px" width="940" height="60"><line x1="0" y1="30" x2="940" y2="30" stroke="#D2FF00" stroke-width="4" class="glow"/><circle cx="0" cy="30" r="9" fill="#D2FF00"/><circle cx="940" cy="30" r="9" fill="#D2FF00"/></svg>
+  <div class="abs mono" style="left:480px;top:670px;font-size:22px;color:#fff;letter-spacing:3px">U.S. BROADCAST DEAL</div>
+  <div class="abs mono" style="left:1170px;top:670px;font-size:22px;color:var(--neon);letter-spacing:3px">2023 → 2025</div>
+  <div class="abs key" style="left:0;right:0;top:170px;text-align:center;font-size:90px;color:#fff">ESPN <span style="color:var(--neon)">× F1</span></div>`+chrome(4,84,'05 / ESPN','00:19:20'),
+11:()=>`<div class="grid"></div>`+ph(180,140,980,620,'NEWS ARTICLE','The Race, Feb 2025: ESPN opened talks to extend into 2026 (Netflix also linked). Backup: ESPN press release, Oct 2022, deal extended "through 2025". Slow push-in.',`<div class="abs" style="inset:60px 50px 90px;background:#e6e6e6"><div style="margin:34px;height:34px;background:#888;width:85%"></div><div style="margin:0 34px;height:34px;background:#888;width:55%"></div><div style="margin:34px;height:220px;background:#bbb"></div></div>`)+
+  `<div class="abs" style="left:1240px;top:220px"><div class="mono" style="font-size:22px;color:var(--grey);letter-spacing:4px;margin-bottom:20px">KEY WORDS HIGHLIGHT</div>
+   <div class="key" style="font-size:110px;color:#000;background:var(--neon);display:inline-block;padding:4px 24px">EXTEND</div><br><br>
+   <div class="key" style="font-size:110px;color:#fff;border-left:10px solid var(--red);padding-left:24px">U.S. DEAL</div></div>
+  <div class="abs mono" style="left:1240px;top:640px;font-size:18px;color:var(--grey)">highlight bar: Scale X 0 → 100 (2 keyframes)</div>`+chrome(4,92,'05 / ESPN','00:21:15'),
+12:()=>`<div class="grid"></div>
+  <div class="abs mono" style="left:120px;top:150px;font-size:26px;background:var(--red);color:#fff;font-weight:700;padding:10px 22px;letter-spacing:4px">UPDATE · OCT 2025</div>
+  <div class="logo" style="left:120px;top:250px;width:340px;height:190px;opacity:.5">PUT ESPN LOGO</div>
+  <svg class="abs" style="left:110px;top:240px" width="360" height="210"><line x1="0" y1="210" x2="360" y2="0" stroke="#E10600" stroke-width="10"/></svg>
+  <div class="abs key" style="left:500px;top:300px;font-size:110px;color:var(--grey)">→</div>
+  <div class="logo" style="left:640px;top:250px;width:340px;height:190px">PUT APPLE TV LOGO</div>
+  <div class="abs key" style="left:120px;top:520px;font-size:120px;color:#fff">APPLE TV TAKES<br><span style="color:var(--neon)">U.S. RIGHTS · 2026</span></div>`+
+  ph(1180,180,620,360,'ARTICLE (OCT 17 2025)','"Apple TV wins F1 US broadcast rights" – Autosport / ESPN / Bloomberg. 5-year deal from 2026.',`<div class="abs" style="inset:50px 40px 80px;background:#e0e0e0"><div style="margin:26px;height:26px;background:#888;width:80%"></div><div style="margin:26px;height:120px;background:#bbb"></div></div>`)+
+  `<div class="abs mono" style="left:120px;top:800px;font-size:18px;color:var(--grey)">NO VOICEOVER here · text-only update card · ends on 5 red lights → OUT → black</div>`+chrome(5,100,'06 / UPDATE','00:24:00')
+};
+document.getElementById('root').innerHTML=`<div class="f" id="f">${F[N]()}</div>`;
+async function dots(id,key,x0,x1,y0,y1,box,r,col,pings){
+  const d=await (await fetch('dots.json')).json(); const el=document.getElementById(id); if(!el)return;
+  const [bx,by,bw,bh]=box; let s=`<svg width="1920" height="1080">`;
+  for(const [lo,la] of d[key]){const X=bx+(lo-x0)/(x1-x0)*bw, Y=by+(y1-la)/(y1-y0)*bh; s+=`<circle cx="${X}" cy="${Y}" r="${r}" fill="${col}"/>`}
+  for(const [n,lo,la] of pings){const X=bx+(lo-x0)/(x1-x0)*bw, Y=by+(y1-la)/(y1-y0)*bh; s+=`<circle cx="${X}" cy="${Y}" r="20" stroke="#D2FF00" stroke-width="3" fill="none" class="glow"/><circle cx="${X}" cy="${Y}" r="7" fill="#D2FF00"/><text x="${X+28}" y="${Y+6}" font-family="Mono" font-size="17" fill="#fff" letter-spacing="2">${n}</text>`}
+  el.innerHTML=s+'</svg>';
+}
+if(N===8) dots('map','world',-170,190,-56,78,[60,110,1080,520],3.6,'#D2FF0055',[['MIAMI',-80.2,25.8],['LAS VEGAS',-115.2,36.1],['AUSTIN',-97.7,30.3],['SILVERSTONE',-1,52.1],['MONZA',9.3,45.6],['SUZUKA',136.5,34.8],['MELBOURNE',145,-37.8],['SINGAPORE',103.9,1.3],['SÃO PAULO',-46.7,-23.7]]).then(()=>document.title='ready');
+else if(N===10) dots('us','us',-125,-66,24,50,[260,150,1400,700],4,'#ffffff22',[]).then(()=>document.title='ready');
+else document.title='ready';
+</script></body></html>
