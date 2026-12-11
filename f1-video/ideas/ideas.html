@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Exo2;src:url(../fonts/Exo2-900italic.ttf);font-weight:900;font-style:italic}
+@font-face{font-family:Tit;src:url(../fonts/TitilliumWeb-400normal.ttf);font-weight:400}
+@font-face{font-family:Tit;src:url(../fonts/TitilliumWeb-600normal.ttf);font-weight:600}
+@font-face{font-family:Tit;src:url(../fonts/TitilliumWeb-700normal.ttf);font-weight:700}
+@font-face{font-family:Mono;src:url(../fonts/JetBrainsMono-400normal.ttf);font-weight:400}
+@font-face{font-family:Mono;src:url(../fonts/JetBrainsMono-700normal.ttf);font-weight:700}
+:root{--bg:#0A0A0C;--line:#2A2C33;--neon:#D2FF00;--red:#E10600;--white:#F2F2F2;--grey:#8A8D96}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1920px;height:1080px;overflow:hidden;background:#000}
+.f{position:relative;width:1920px;height:1080px;background:var(--bg);overflow:hidden;font-family:Tit;color:var(--white)}
+.a{position:absolute}.mono{font-family:Mono}
+.key{font-family:Exo2;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-1px;line-height:.88;white-space:nowrap}
+.glow{filter:drop-shadow(0 0 14px #d2ff0060)}.rglow{filter:drop-shadow(0 0 18px #e1060070)}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:120px 120px}
+.phz{position:absolute;background:repeating-linear-gradient(135deg,#16181d 0 16px,#121418 16px 32px);border:2px dashed #D2FF0099;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;overflow:hidden}
+.phz .l1{font-family:Mono;font-weight:700;font-size:16px;letter-spacing:3px;color:var(--neon)}
+.phz .l2{font-family:Tit;font-weight:700;font-size:26px;color:#fff;text-transform:uppercase;letter-spacing:1px}
+.phz .l3{font-family:Mono;font-size:14px;color:#8a8d96;max-width:80%;line-height:1.4}
+.card{position:absolute;background:linear-gradient(160deg,#1c1d22ee,#121317ee);border:1px solid #2c2e35;border-radius:26px;padding:28px 32px}
+.lab{font-family:Mono;font-size:16px;letter-spacing:3px;color:var(--grey)}
+.chap{position:absolute;left:72px;right:72px;bottom:34px;height:40px;font-family:Mono;font-size:15px;letter-spacing:2px}
+.grain{position:absolute;inset:0;background:url(../video/grain.png);opacity:.09;mix-blend-mode:overlay}
+.vig{position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 50%,#000b 100%)}
+.optag{position:absolute;right:86px;top:62px;font-family:Mono;font-weight:700;font-size:20px;background:#fff;color:#000;padding:6px 14px;letter-spacing:2px}
+</style></head><body><div id="root"></div>
+<script>
+const O=new URLSearchParams(location.search).get('o');
+const CH=['01 BODY','02 DECLINE','03 BOOM','04 MONEY','05 ESPN','06 UPDATE'];
+const chrome=(p)=>`<div class="a" style="left:40px;top:40px;right:40px;bottom:96px;border:1.5px solid var(--line);border-radius:28px"></div>
+<div class="a" style="left:40px;top:40px;width:26px;height:26px;border:solid var(--neon);border-width:3px 0 0 3px;border-top-left-radius:28px"></div>
+<div class="a" style="right:40px;bottom:96px;width:26px;height:26px;border:solid var(--neon);border-width:0 3px 3px 0;border-bottom-right-radius:28px"></div>
+<div class="chap"><div class="a" style="left:0;right:0;top:0;height:2px;background:#26282e"></div><div class="a" style="left:0;top:0;height:2px;width:${p}%;background:var(--neon)"></div>${CH.map((c,i)=>`<div class="a" style="top:14px;left:${(i*100/6).toFixed(2)}%;color:${i?'#5d6069':'#D2FF00'}">${c}</div>`).join('')}</div>
+<div class="a mono" style="left:86px;top:66px;font-size:16px;letter-spacing:2px;color:var(--grey)">01 / BODY</div>`;
+const tag=t=>`<div class="optag">${t}</div>`;
+const phz=(x,y,w,h,t,d,extra='')=>`<div class="phz" style="left:${x}px;top:${y}px;width:${w}px;height:${h}px;${extra}"><div class="l1">▶ REAL FOOTAGE</div><div class="l2">${t}</div><div class="l3">${d}</div></div>`;
+const brk=(x,y,w,h,c='#fff',s=30)=>[[0,0,'3px 0 0 3px'],[1,0,'3px 3px 0 0'],[0,1,'0 0 3px 3px'],[1,1,'0 3px 3px 0']].map(([i,j,b])=>`<div class="a" style="left:${x+i*(w-s)+(i?14:-14)}px;top:${y+j*(h-s)+(j?14:-14)}px;width:${s}px;height:${s}px;border:solid ${c};border-width:${b}"></div>`).join('');
+// line-art driver (front view): helmet, visor, HANS, shoulders, suit
+const driver=(stroke,fill)=>`<svg viewBox="0 0 600 760" width="600" height="760">
+ <defs><linearGradient id="th" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E10600" stop-opacity=".75"/><stop offset=".45" stop-color="#ff5a00" stop-opacity=".45"/><stop offset="1" stop-color="#D2FF00" stop-opacity=".08"/></linearGradient></defs>
+ <g fill="${fill}" stroke="${stroke}" stroke-width="3" stroke-linejoin="round">
+  <path d="M60 760 L70 560 C80 470 150 420 230 405 L370 405 C450 420 520 470 530 560 L540 760Z"/>
+  <path d="M190 400 C190 360 220 345 300 345 C380 345 410 360 410 400 L395 430 L205 430Z"/>
+  <path d="M170 210 C170 110 230 60 300 60 C370 60 430 110 430 210 C430 300 400 360 300 362 C200 360 170 300 170 210Z"/>
+ </g>
+ <path d="M190 190 C220 160 380 160 410 190 L405 235 C370 222 230 222 195 235Z" fill="#0A0A0C" stroke="${stroke}" stroke-width="3"/>
+ <g stroke="${stroke}" stroke-width="2" fill="none" opacity=".8">
+  <path d="M300 430 L300 760"/><path d="M180 470 C220 520 230 600 225 760"/><path d="M420 470 C380 520 370 600 375 760"/>
+  <path d="M175 140 C240 110 360 110 425 140"/><path d="M245 300 L355 300"/>
+ </g></svg>`;
+const F={
+'2A':()=>`${phz(0,0,1920,1080,'Driver onboard / helmet cam — full screen','Search "F1 onboard 2023" · F1 official YouTube. Keep the telemetry graphics on top.','border:none')}
+ <div class="a" style="inset:0;background:linear-gradient(90deg,#000c 0%,#0006 40%,transparent 60%),linear-gradient(0deg,#000d 0%,transparent 45%)"></div>
+ <div class="grid" style="opacity:.6"></div>
+ ${brk(700,250,520,400,'#ffffff66',40)}
+ <div class="a mono" style="left:720px;top:670px;font-size:15px;color:#ffffffaa;letter-spacing:3px">TRACKING · DRIVER</div>
+ <div class="card" style="left:1420px;top:150px;width:400px;height:250px">
+  <div class="lab">G-FORCE · PEAK</div>
+  <svg class="a" style="left:28px;top:70px" width="160" height="160"><circle cx="80" cy="80" r="64" stroke="#2a2c33" stroke-width="12" fill="none"/><circle class="glow" cx="80" cy="80" r="64" stroke="#D2FF00" stroke-width="12" fill="none" stroke-dasharray="402" stroke-dashoffset="80" transform="rotate(-90 80 80)" stroke-linecap="round"/></svg>
+  <div class="a key" style="left:215px;top:105px;font-size:96px;color:#fff">5<span style="font-size:52px;color:var(--neon)">G</span></div>
+  <div class="a mono" style="left:215px;top:200px;font-size:15px;color:var(--grey)">UNDER BRAKING</div></div>
+ <div class="card" style="left:1420px;top:430px;width:400px;height:210px">
+  <div class="lab">HEART RATE</div>
+  <svg class="a" style="left:28px;top:70px" width="340" height="60"><path d="M0 30 L90 30 L105 30 L118 6 L132 54 L145 30 L230 30 L243 10 L256 50 L268 30 L340 30" stroke="#E10600" stroke-width="3.5" fill="none" class="rglow"/></svg>
+  <div class="a key" style="left:32px;top:130px;font-size:64px;color:#fff">170 <span style="font-size:30px;color:var(--grey)">BPM</span></div></div>
+ <div class="a" style="left:110px;top:640px">
+  <div style="display:flex;align-items:stretch"><div style="width:12px;background:var(--red)"></div>
+   <div style="background:#0d0e12ee;padding:22px 40px 26px 30px;transform:skewX(-10deg);transform-origin:0 100%">
+    <div class="mono" style="font-size:18px;letter-spacing:4px;color:var(--grey);transform:skewX(10deg)">DRIVER LOAD</div>
+    <div class="key" style="font-size:150px;transform:skewX(10deg);margin-top:10px">TO THE <span class="glow" style="color:var(--neon)">LIMIT</span></div></div></div></div>
+ <div class="vig"></div>${chrome(9)}${tag('2A · TELEMETRY')}`,
+
+'2B':()=>`<svg class="a" style="inset:0" width="1920" height="1080" viewBox="0 0 1920 1080">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050507"/><stop offset=".55" stop-color="#2a0705"/><stop offset=".62" stop-color="#E10600"/></linearGradient>
+  <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1c21"/><stop offset="1" stop-color="#0c0c0f"/></linearGradient></defs>
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <circle cx="960" cy="610" r="150" fill="#E10600" opacity=".55"/>
+  <rect y="610" width="1920" height="470" fill="url(#road)"/>
+  ${[...Array(26)].map((_,i)=>{const a=-Math.PI+i*Math.PI/25;return `<line x1="${960+Math.cos(a)*170}" y1="${610+Math.sin(a)*170}" x2="${960+Math.cos(a)*1500}" y2="${610+Math.sin(a)*1500}" stroke="${i%3?'#ffffff':'#D2FF00'}" stroke-opacity="${i%3?.10:.35}" stroke-width="${i%3?2:4}"/>`}).join('')}
+  ${[...Array(9)].map((_,i)=>{const y0=620+i*i*6,y1=620+(i+1)*(i+1)*6;const xl=(y)=>960-(y-610)*2.1,xr=(y)=>960+(y-610)*2.1;return `<polygon points="${xl(y0)},${y0} ${xl(y0)-22-i*14},${y0} ${xl(y1)-22-(i+1)*14},${y1} ${xl(y1)},${y1}" fill="${i%2?'#fff':'#E10600'}"/><polygon points="${xr(y0)},${y0} ${xr(y0)+22+i*14},${y0} ${xr(y1)+22+(i+1)*14},${y1} ${xr(y1)},${y1}" fill="${i%2?'#fff':'#E10600'}"/>`}).join('')}
+  <path d="M-40 1080 L-40 760 C60 700 300 690 520 720 L760 760 L1160 760 L1400 720 C1620 690 1860 700 1960 760 L1960 1080Z" fill="#101114"/>
+  <path d="M120 1080 C140 600 420 260 960 250 C1500 260 1780 600 1800 1080" stroke="#17181c" stroke-width="120" fill="none"/>
+  <path d="M120 1080 C140 600 420 260 960 250 C1500 260 1780 600 1800 1080" stroke="#4a4d57" stroke-width="5" fill="none" transform="translate(0,-58)"/><path d="M120 1080 C140 600 420 260 960 250 C1500 260 1780 600 1800 1080" stroke="#2e3038" stroke-width="4" fill="none" transform="translate(0,58)"/>
+  <rect x="922" y="250" width="76" height="560" fill="#17181c"/><rect x="935" y="250" width="8" height="560" fill="#4a4d57"/>
+  <g transform="translate(960,930)"><rect x="-330" y="-110" width="660" height="230" rx="60" fill="#0b0b0d" stroke="#2a2c33" stroke-width="4"/>
+   <rect x="-120" y="-80" width="240" height="110" rx="10" fill="#050506" stroke="#D2FF00" stroke-width="2"/>
+   <text x="0" y="-10" text-anchor="middle" font-family="Mono" font-weight="700" font-size="52" fill="#D2FF00">7</text><text x="0" y="20" text-anchor="middle" font-family="Mono" font-size="16" fill="#8A8D96" letter-spacing="3">GEAR</text>
+   ${[...Array(10)].map((_,i)=>`<circle cx="${-108+i*24}" cy="-96" r="7" fill="${i<4?'#D2FF00':i<8?'#E10600':'#3a7bff'}"/>`).join('')}
+   <rect x="-380" y="-90" width="90" height="220" rx="40" fill="#1b1c21"/><rect x="290" y="-90" width="90" height="220" rx="40" fill="#1b1c21"/></g>
+ </svg>
+ <div class="a key glow" style="left:0;right:0;top:120px;text-align:center;font-size:170px;color:#fff">TO THE <span style="color:var(--neon)">LIMIT</span></div>
+ <div class="a mono" style="left:0;right:0;top:300px;text-align:center;font-size:18px;letter-spacing:5px;color:#ffffffaa">ILLUSTRATED HALO POV · NO FOOTAGE NEEDED</div>
+ <div class="grain"></div><div class="vig"></div>${chrome(9)}${tag('2B · HALO POV')}`,
+
+'2C':()=>`<div class="grid"></div>
+ <div class="a key" style="left:-40px;top:250px;font-size:620px;color:transparent;-webkit-text-stroke:3px #ffffff12">LIMIT</div>
+ ${[0,1,2].map(i=>`<div class="a" style="left:${830+i*70}px;top:-200px;width:34px;height:1600px;background:${i==1?'#D2FF00':'#E10600'};transform:rotate(28deg);opacity:${i==1?.9:.85}"></div>`).join('')}
+ <div class="a" style="left:820px;top:180px;width:1000px;height:600px;clip-path:polygon(9% 0,100% 0,91% 100%,0 100%);background:#000">${phz(0,0,1000,600,'Driver onboard / helmet close-up','Search "F1 onboard 2023" · F1 official YouTube','border:none')}</div>
+ <svg class="a" style="left:820px;top:180px" width="1000" height="600"><polygon points="90,2 998,2 910,598 2,598" fill="none" stroke="#D2FF00" stroke-width="3" stroke-dasharray="14 10"/></svg>
+ <div class="a" style="left:130px;top:220px">
+  <div class="key" style="font-size:120px;color:#fff">PUSH</div>
+  <div class="key" style="font-size:78px;color:var(--grey);margin-top:14px">THEIR BODIES</div>
+  <div class="key" style="font-size:120px;color:#fff;margin-top:22px">TO THE</div>
+  <div class="key glow" style="font-size:210px;color:var(--neon);margin-top:8px">LIMIT</div></div>
+ <div class="a mono" style="left:136px;top:860px;font-size:15px;color:var(--grey);letter-spacing:3px">WORDS LAND ONE BY ONE WITH THE VOICEOVER</div>
+ <div class="vig"></div>${chrome(9)}${tag('2C · KINETIC TYPE')}`,
+
+'3A':()=>`<div class="grid"></div>
+ <div class="a" style="left:170px;top:150px;opacity:.95">${driver('#D2FF00','url(#th)')}</div>
+ <div class="a" style="left:120px;top:520px;width:700px;height:3px;background:var(--neon);box-shadow:0 0 24px #D2FF00"></div>
+ <div class="a" style="left:120px;top:150px;width:700px;height:370px;background:linear-gradient(transparent,#D2FF0018)"></div>
+ ${[[470,260,860,250,'COCKPIT','50°C+'],[540,470,860,420,'HEART RATE','~170 BPM'],[590,640,860,590,'SWEAT','LOSING…']].map(([x1,y1,x2,y2,a,b])=>`<svg class="a" style="left:0;top:0" width="1920" height="1080"><polyline points="${x1},${y1} ${x2-60},${y2} ${x2},${y2}" stroke="#ffffff88" stroke-width="2" fill="none"/><circle cx="${x1}" cy="${y1}" r="7" fill="#D2FF00"/></svg><div class="a" style="left:${x2+8}px;top:${y2-22}px;border:1px solid #ffffff44;padding:6px 14px;background:#0a0a0ccc"><span class="mono" style="font-size:14px;color:var(--grey);letter-spacing:2px">${a}</span> <span class="mono" style="font-size:20px;font-weight:700;color:#fff;margin-left:8px">${b}</span></div>`).join('')}
+ <div class="a" style="left:1180px;top:180px"><div class="lab">SWEAT LOST · ONE RACE</div>
+  <div class="key glow" style="font-size:300px;color:var(--neon);margin-top:16px">−3<span style="font-size:130px"> KG</span></div>
+  <div style="position:relative;width:600px;height:12px;background:#22242a;margin-top:30px"><div style="position:absolute;left:0;top:0;height:12px;width:100%;background:linear-gradient(90deg,#D2FF00,#E10600)"></div></div>
+  <div class="mono" style="display:flex;justify-content:space-between;width:600px;margin-top:10px;font-size:16px;color:var(--grey)"><span>0</span><span>1</span><span>2</span><span>3 KG</span></div></div>
+ ${phz(1180,640,620,300,'Qatar GP 2023 — post-race','Drivers exhausted by the heat (Ocon, Sargeant, Albon) · F1 / Sky Sports F1 YouTube')}${brk(1180,640,620,300)}
+ <div class="vig"></div>${chrome(18)}${tag('3A · BODY SCAN')}`,
+
+'3B':()=>`<div class="grid"></div>
+ <div class="card" style="left:110px;top:140px;width:620px;height:760px">
+  <div class="lab">SWEAT LOST</div>
+  <div class="key rglow" style="font-size:330px;color:var(--red);margin-top:50px">3<span style="font-size:120px"> KG</span></div>
+  <div class="mono" style="font-size:22px;color:#fff;letter-spacing:3px;margin-top:30px">IN A SINGLE RACE</div>
+  <div style="height:2px;background:#2c2e35;margin:46px 0 30px"></div>
+  <div class="lab">THAT'S ROUGHLY</div>
+  <div style="display:flex;gap:26px;margin-top:22px;align-items:flex-end">${[0,1,2].map(()=>`<svg width="70" height="100"><path d="M35 4 C55 40 66 58 66 70 A31 31 0 0 1 4 70 C4 58 15 40 35 4Z" fill="#D2FF00"/></svg>`).join('')}<div class="key" style="font-size:72px;color:#fff;margin-left:10px">3 L</div></div>
+  <div class="mono" style="font-size:15px;color:var(--grey);margin-top:10px">OF WATER</div></div>
+ <div class="card" style="left:770px;top:140px;width:1040px;height:330px">
+  <div class="lab">DRIVER BODY WEIGHT</div>
+  <div class="mono" style="position:absolute;left:32px;top:100px;font-size:18px;color:#fff;letter-spacing:2px">LIGHTS OUT</div>
+  <div class="a" style="left:260px;top:98px;width:720px;height:30px;background:#E9E9EC;border-radius:4px"></div>
+  <div class="mono" style="position:absolute;left:32px;top:190px;font-size:18px;color:#fff;letter-spacing:2px">CHEQUERED FLAG</div>
+  <div class="a" style="left:260px;top:188px;width:640px;height:30px;background:var(--neon);border-radius:4px" ></div>
+  <div class="a" style="left:900px;top:188px;width:80px;height:30px;border:2px dashed var(--red);border-left:none"></div>
+  <div class="a key" style="left:860px;top:236px;font-size:54px;color:var(--red)">−3 KG</div></div>
+ <div class="card" style="left:770px;top:500px;width:1040px;height:400px;padding:0;overflow:hidden">${phz(0,0,1040,400,'Qatar GP 2023 — post-race','Drivers exhausted by the heat (Ocon, Sargeant, Albon) · F1 / Sky Sports F1 YouTube','border:none')}</div>
+ <div class="vig"></div>${chrome(18)}${tag('3B · DATA CARDS')}`,
+
+'3C':()=>`<div class="a" style="inset:0;background:#E10600"></div>
+ <div class="a" style="left:0;top:0;width:1920px;height:1080px;background:linear-gradient(115deg,transparent 58%,#0A0A0C 58%)"></div>
+ <svg class="a" style="left:150px;top:200px" width="900" height="720">
+  ${[0,1,2].map(i=>{const x=i*290,lvl=[0.05,0.55,1][i];const top=110,h=560,ly=top+h*(1-lvl);return `<g transform="translate(${x},0)">
+   <rect x="90" y="20" width="70" height="60" rx="8" fill="#0A0A0C"/>
+   <path d="M60 110 C60 90 80 80 100 80 L150 80 C170 80 190 90 190 110 L210 160 L210 650 C210 668 196 680 180 680 L70 680 C54 680 40 668 40 650 L40 160Z" fill="#ffffff22" stroke="#fff" stroke-width="5"/>
+   <clipPath id="c${i}"><path d="M60 110 C60 90 80 80 100 80 L150 80 C170 80 190 90 190 110 L210 160 L210 650 C210 668 196 680 180 680 L70 680 C54 680 40 668 40 650 L40 160Z"/></clipPath>
+   <rect clip-path="url(#c${i})" x="30" y="${ly}" width="200" height="${700-ly}" fill="#F2F2F2"/>
+   <text x="125" y="${Math.min(640,ly+60)}" text-anchor="middle" font-family="Mono" font-weight="700" font-size="28" fill="${lvl>0.2?'#0A0A0C':'#fff'}">1 L</text></g>`}).join('')}
+ </svg>
+ <div class="a" style="left:1140px;top:170px">
+  <div class="mono" style="font-size:20px;color:#fff;letter-spacing:4px">SWEAT LOST · ONE RACE</div>
+  <div class="key" style="font-size:280px;color:#fff;margin-top:14px">−3<span style="font-size:120px"> KG</span></div>
+  <div class="key" style="font-size:64px;color:var(--neon);margin-top:22px">≈ 3 LITRES</div></div>
+ ${phz(1140,640,640,300,'Qatar GP 2023 — post-race','Drivers exhausted by the heat · F1 / Sky Sports F1 YouTube')}${brk(1140,640,640,300)}
+ <div class="grain"></div>${chrome(18)}${tag('3C · FLAT POSTER')}`
+};
+document.getElementById('root').innerHTML=`<div class="f">${F[O]()}</div>`;
+document.fonts.ready.then(()=>document.title='ready');
+</script></body></html>
