@@ -1,0 +1,48 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:'Inter';src:url(inter.woff2) format('woff2');font-weight:100 900;}
+@font-face{font-family:'Instrument Serif';font-style:italic;src:url(is_italic.woff2) format('woff2');}
+@font-face{font-family:'Instrument Serif';font-style:normal;src:url(is_regular.woff2) format('woff2');}
+:root{--amber:#F2A54A;--amber2:#FFC98A;--cream:#F6EADB;--muted:#B39A86;--red:#D4553F;}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:Inter,sans-serif;color:var(--cream)}
+.L{position:absolute;inset:0}
+.ab{position:absolute}
+.gbg{position:absolute;inset:-40px;background:
+ radial-gradient(ellipse 900px 620px at 50% 12%,rgba(242,165,74,.33),transparent 70%),
+ radial-gradient(ellipse 900px 900px at 92% 78%,rgba(122,50,34,.50),transparent 70%),
+ radial-gradient(ellipse 700px 700px at 0% 55%,rgba(59,21,18,.75),transparent 70%),#0E0807}
+.dust{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,201,138,.55) 1.6px,transparent 2.4px),radial-gradient(circle,rgba(255,201,138,.25) 1.2px,transparent 2px);background-size:173px 211px,97px 131px;opacity:.5}
+.cap{position:absolute;left:0;right:0;text-align:center;font-weight:600;font-size:60px;letter-spacing:-1px;color:var(--cream);text-shadow:0 4px 30px rgba(0,0,0,.6);white-space:nowrap}
+.cap em,.big em,.serif{font-family:'Instrument Serif';font-style:italic;font-weight:400;color:var(--amber);letter-spacing:0}
+.cap em{font-size:76px}
+.big{position:absolute;left:0;right:0;text-align:center;color:var(--cream);text-shadow:0 8px 50px rgba(0,0,0,.55)}
+.big .l1{font-weight:900;font-size:150px;letter-spacing:-6px;line-height:.95;text-transform:uppercase}
+.big .l2{font-size:96px;line-height:1.1}
+.card{position:absolute;border-radius:40px;background:linear-gradient(180deg,rgba(62,34,25,.86),rgba(26,15,12,.92));border:2px solid rgba(255,214,180,.13);box-shadow:0 40px 100px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,230,200,.10);color:var(--cream);padding:40px 44px}
+.lbl{font-size:30px;color:var(--muted);font-weight:500}
+.ttl{font-size:44px;font-weight:700;letter-spacing:-1px}
+.pill{display:inline-flex;align-items:center;gap:12px;border-radius:999px;padding:12px 26px;font-size:30px;font-weight:600;background:rgba(242,165,74,.16);color:var(--amber2);border:2px solid rgba(242,165,74,.35);white-space:nowrap}
+.pill.red{background:rgba(212,85,63,.16);color:#ff9b86;border-color:rgba(212,85,63,.4)}
+.row{display:flex;align-items:center;gap:26px}
+.ico{width:84px;height:84px;border-radius:24px;background:rgba(242,165,74,.16);border:2px solid rgba(242,165,74,.3);display:flex;align-items:center;justify-content:center;flex:none}
+.ico svg{width:46px;height:46px;stroke:var(--amber2);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bar{height:18px;border-radius:9px;background:rgba(255,230,200,.08);position:relative;overflow:hidden}
+.bar i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--amber)}
+.bar i.m{background:#8a6f5e}
+.skel{height:22px;border-radius:11px;background:rgba(255,230,200,.10)}
+#ftc{position:absolute;left:0;top:0;width:1080px;height:1920px;transform-origin:540px 960px}
+#ft{position:absolute;left:0;top:0;width:1080px;height:1920px}
+.shade{position:absolute;left:0;right:0;bottom:0;height:900px;background:linear-gradient(180deg,transparent,rgba(10,5,4,.75))}
+</style></head><body><div id="stage">
+ <div class="L" id="g2bg"><div class="gbg"></div><div class="dust"></div></div>
+ <div class="L" id="g1"><div class="gbg" id="g1bgimg"></div><div class="dust"></div><div class="L" id="g1in"></div></div>
+ <div class="L" id="g3"><div class="gbg"></div><div class="dust"></div><div class="L" id="g3in"></div></div>
+ <div class="L" id="g2"></div>
+ <div id="ftc"><img id="ft"></div>
+ <div class="L" id="ovl"></div>
+ <div class="L" id="titles"></div>
+ <div class="L" id="caps"></div>
+</div>
+<script src="timeline.js"></script>
+</body></html>
