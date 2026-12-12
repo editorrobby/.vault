@@ -173,8 +173,8 @@ layer({parent:chartB,in:21.0,style:'width:26px;height:26px;border-radius:50%;bac
 // =====================================================================
 const tog=layer({in:22.92,out:24.36,cls:'pill glass',style:'width:720px;height:128px;padding:0 26px 0 40px;gap:30px',x:540,y:1470,...pop(22.92),
   html:`<div style="font:700 36px Inter">Real-time collaboration</div>`});
-const track=layer({parent:tog,style:'width:112px;height:64px;border-radius:32px',x:720-26-56,y:64,bg:K(23.58,[200,197,190,1],23.85,C.cobalt,'io'),
-  fn:(t,o)=>{const u=Math.min(1,Math.max(0,(t-23.6)/.3));o.el.style.boxShadow=`0 0 ${30*u}px rgba(59,139,224,${.8*u})`;}});
+layer({parent:tog,style:'width:112px;height:64px;border-radius:32px;background:#3B8BE0',filter:'blur(12px)',x:720-26-56,y:64,o:K(23.6,0,23.9,.85,'io')});
+const track=layer({parent:tog,style:'width:112px;height:64px;border-radius:32px',x:720-26-56,y:64,bg:K(23.58,[200,197,190,1],23.85,C.cobalt,'io')});
 layer({parent:track,style:'width:52px;height:52px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.2)',x:K(23.58,32,23.85,80,'io'),y:32});
 
 // =====================================================================
@@ -196,9 +196,8 @@ layer({parent:frame,in:27.82,style:'width:400px;height:40px;border-radius:12px;b
 layer({parent:frame,in:28.28,style:'width:470px;height:24px;border-radius:12px;background:#D8D4CB',ax:0,x:40,y:410,sx:K(28.28,0,28.65,1,'out')});
 layer({parent:frame,in:28.28,style:'width:330px;height:24px;border-radius:12px;background:#D8D4CB',ax:0,x:40,y:450,sx:K(28.38,0,28.75,1,'out')});
 layer({parent:frame,in:28.66,cls:'pill',style:'height:72px;padding:0 40px;background:#1F6FC0;color:#fff;font:700 28px Inter',ax:0,x:40,y:550,...pop(28.66,.4),html:'Get started'});
-layer({parent:br,in:27.0,cls:'pill',style:'height:56px',ax:100,x:910,y:42,o:K(27.0,0,27.2,1),
- html:`<div style="display:flex">${AV.slice(0,4).map((a,i)=>`<div class="av" style="width:46px;height:46px;font-size:20px;border-width:3px;background:${a[1]};margin-left:${i?-12:0}px">${a[0]}</div>`).join('')}</div>`,
- fn:(t,o)=>{[...o.el.querySelectorAll('.av')].forEach((a,i)=>{const u=E.back(Math.min(1,Math.max(0,(t-27.0-i*.08)/.35)));a.style.transform=`scale(${u})`;});}});
+const avs=layer({parent:br,in:27.0,style:'width:148px;height:56px',ax:100,x:910,y:42});
+AV.slice(0,4).forEach((a,i)=>layer({parent:avs,cls:'av',style:`width:46px;height:46px;font-size:20px;border-width:3px;background:${a[1]}`,html:a[0],x:23+i*34,y:28,s:K(27.0+i*.08,0,27.35+i*.08,1,'back')}));
 // cursors inside the browser (frame-relative positions -> browser coords: frame origin = 160,190)
 cursor('Maya','#1F6FC0',br,{in:26.75,x:[[26.75,980,'out'],[27.2,640],[27.45,640,'io'],[27.8,560]],y:[[26.75,300,'out'],[27.2,330],[27.45,330,'io'],[27.8,520]]});
 cursor('Leo','#2F9C8F',br,{in:26.85,x:[[26.85,-60,'out'],[27.3,120],[27.82,120,'io'],[28.2,400]],y:[[26.85,600,'out'],[27.3,620],[27.82,620,'io'],[28.2,560]]});
@@ -235,14 +234,14 @@ const tile=layer({in:37.62,out:39.62,style:'width:250px;height:250px;border-radi
  x:540,y:1470,s:K(37.62,.5,38.1,1,'back'),o:K4(37.62,0,37.8,1,39.42,39.58,0,'out','io'),html:ic.pen});
 layer({in:37.75,out:39.5,html:'<div style="font:800 40px Archivo;color:#1B2022;text-shadow:0 0 16px rgba(255,255,255,.9)">Figma</div>',x:540,y:1650,o:K4(37.75,0,38.0,1,39.3,39.45,0),y:K(37.75,1670,38.1,1650,'out')});
 const cutD=layer({in:39.45,out:42.64,x:K(39.45,540,39.9,540,'io'),y:K(39.45,1470,39.9,960,'io'),w:K(39.45,250,39.9,1080,'io'),h:K(39.45,250,39.9,1920,'io'),rad:K(39.45,64,39.9,0,'io'),bg:K(39.45,C.cobalt,39.9,C.cream,'io'),style:'overflow:hidden'});
-layer({parent:cutD,cls:'dots',style:'width:1080px;height:1920px',x:K(39.45,125,39.9,540,'io'),y:K(39.45,125,39.9,960,'io'),o:K(39.6,0,39.9,1)});
+layer({parent:cutD,cls:'dots',style:'width:1080px;height:1920px',x:540,y:960,o:K(39.6,0,39.9,1)});
 // pricing
 [['Free','$0',1],['Professional','',0],['Organization','',0]].forEach((p,i)=>{const t=39.86+i*.12;const y=520+i*200;
- layer({in:t,out:42.64,cls:'solid row',style:`width:840px;height:168px;border-radius:36px;justify-content:space-between;padding:0 44px;${p[2]?'':''}`,x:540,y:K(t,y+60,t+.5,y,'out'),
+ const card=layer({in:t,out:42.64,cls:'solid row',style:`width:840px;height:168px;border-radius:36px;justify-content:space-between;padding:0 44px;${p[2]?'':''}`,x:540,y:K(t,y+60,t+.5,y,'out'),
   o:p[2]?K(t,0,t+.25,1):[[t,0],[t+.25,1],[41.84,1,'io'],[42.1,.45]],s:p[2]?[[t,1],[41.84,1,'back'],[42.25,1.06]]:1,
-  fn:p[2]?((tt,o)=>{const u=Math.min(1,Math.max(0,(tt-41.84)/.3));o.el.style.boxShadow=`0 24px 60px rgba(40,50,60,.12),0 0 0 ${4*u}px #1F6FC0,0 0 ${50*u}px rgba(59,139,224,${.45*u})`;}):null,
   html:`<div><div style="font:800 48px Archivo;letter-spacing:-.02em">${p[0]}</div><div style="font:500 24px Inter;color:var(--grey);margin-top:6px">${p[2]?'Unlimited viewers · core editor':'For growing teams'}</div></div>`+
-   (p[2]?`<div style="display:flex;align-items:center;gap:18px"><div style="background:#E6F0FA;color:#1F6FC0;font:700 22px Inter;padding:8px 16px;border-radius:999px">Start here</div><div style="font:900 72px Archivo;color:#1F6FC0">$0</div></div>`:`<div style="font:600 26px Inter;color:var(--grey);border:2px solid #E5E1D8;padding:10px 20px;border-radius:999px">Upgrade</div>`)});});
+   (p[2]?`<div style="display:flex;align-items:center;gap:18px"><div style="background:#E6F0FA;color:#1F6FC0;font:700 22px Inter;padding:8px 16px;border-radius:999px">Start here</div><div style="font:900 72px Archivo;color:#1F6FC0">$0</div></div>`:`<div style="font:600 26px Inter;color:var(--grey);border:2px solid #E5E1D8;padding:10px 20px;border-radius:999px">Upgrade</div>`)});
+ if(p[2])layer({parent:card,style:'width:848px;height:176px;border-radius:40px;border:4px solid #1F6FC0;box-shadow:0 0 50px rgba(59,139,224,.45)',x:420,y:84,o:K(41.84,0,42.14,1,'io')});});
 
 // =====================================================================
 // SCENE 14  42.64-45.00  team adoption avatars
