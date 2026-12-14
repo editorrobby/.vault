@@ -1,4 +1,4 @@
-/*  THE F1 BOOM  -  After Effects 2026 project builder
+/*  THE F1 BOOM  -  After Effects 2026 project builder  (v3)
     -------------------------------------------------
     File > Scripts > Run Script File...  and pick this file.
     It must sit next to the "assets" folder (keep the folder structure from the zip).
@@ -43,11 +43,13 @@ function K(prop, g0, v0, g1, v1) { // ONE move = TWO keyframes, linear (smooth t
 // then delete the 2 automatic ones (never going to zero keys).
 function REMAP(layer, g0, v0, g1, v1) {
   layer.timeRemapEnabled = true;
-  var tr = layer.property("ADBE Time Remapping"), t0 = fr(g0 - OFF), t1 = fr(g1 - OFF);
-  K(tr, g0, v0, g1, v1);
-  for (var i = tr.numKeys; i >= 1 && tr.numKeys > 2; i--) {
-    var kt = tr.keyTime(i);
-    if (Math.abs(kt - t0) > 0.001 && Math.abs(kt - t1) > 0.001) tr.removeKey(i);
+  var t0 = fr(g0 - OFF), t1 = fr(g1 - OFF);
+  function TR() { return layer.property("ADBE Time Remapping"); }
+  K(TR(), g0, v0, g1, v1);
+  for (var i = TR().numKeys; i >= 1; i--) {
+    if (TR().numKeys <= 2) break;
+    var kt = TR().keyTime(i);
+    if (Math.abs(kt - t0) > 0.001 && Math.abs(kt - t1) > 0.001) TR().removeKey(i);
   }
 }
 function TG(l) { return l.property("ADBE Transform Group"); }
@@ -59,6 +61,9 @@ function P(x, y) { return [x * S, y * S]; }
 function trimLayer(l, g0, g1) { l.inPoint = fr(g0 - OFF); l.outPoint = fr(g1 - OFF); }
 
 // ---------------------------------------------------------------- project / folders
+if (app.project && app.project.numItems > 0) {
+  if (!app.newProject()) { alert("Build cancelled: the script needs a new, empty project (your open project was not touched)."); return; }
+}
 app.beginUndoGroup("Build F1 Boom");
 var proj = app.project;
 var F = {};
@@ -114,37 +119,46 @@ function shapeLayer(comp, name, px, py) {
   var l = comp.layers.addShape(); l.name = name;
   TG(l).property("ADBE Anchor Point").setValue(P(px, py)); PO(l).setValue(P(px, py)); return l;
 }
-function grp(l, name) { var g = l.property("ADBE Root Vectors Group").addProperty("ADBE Vector Group"); g.name = name; return g; }
-function vecs(g) { return g.property("ADBE Vectors Group"); }
+// IMPORTANT (AE rule): adding anything to a layer (shape, fill, effect, text animator...) can invalidate
+// every property object you were holding for that layer. So a shape group is kept as {layer, index}
+// and fetched fresh from the layer every time it is used.
+function grp(l, name) {
+  var g = l.property("ADBE Root Vectors Group").addProperty("ADBE Vector Group");
+  var h = { l: l, i: g.propertyIndex };
+  G(h).name = name; return h;
+}
+function G(h) { return h.l.property("ADBE Root Vectors Group").property(h.i); }
+function vecs(h) { return G(h).property("ADBE Vectors Group"); }
+function GT(h) { return G(h).property("ADBE Vector Transform Group"); }
 function addRect(g, x, y, w, h, r) {
   var p = vecs(g).addProperty("ADBE Vector Shape - Rect");
   p.property("ADBE Vector Rect Size").setValue([w * S, h * S]);
   p.property("ADBE Vector Rect Position").setValue([(x + w / 2) * S, (y + h / 2) * S]);
-  if (r) p.property("ADBE Vector Rect Roundness").setValue(r * S); return p;
+  if (r) p.property("ADBE Vector Rect Roundness").setValue(r * S);
 }
 function addEll(g, cx, cy, rx, ry) {
   var p = vecs(g).addProperty("ADBE Vector Shape - Ellipse");
   p.property("ADBE Vector Ellipse Size").setValue([rx * 2 * S, (ry || rx) * 2 * S]);
-  p.property("ADBE Vector Ellipse Position").setValue([cx * S, cy * S]); return p;
+  p.property("ADBE Vector Ellipse Position").setValue([cx * S, cy * S]);
 }
 function addPath(g, d, dx, dy) {
   var sh = parseD(d, dx, dy);
   for (var i = 0; i < sh.length; i++) { var p = vecs(g).addProperty("ADBE Vector Shape - Group"); p.property("ADBE Vector Shape").setValue(sh[i]); }
 }
 function addStroke(g, col, w, opc, dash, join) {
-  var s = vecs(g).addProperty("ADBE Vector Graphic - Stroke");
-  s.property("ADBE Vector Stroke Color").setValue(col); s.property("ADBE Vector Stroke Width").setValue(w * S);
-  if (opc != null) s.property("ADBE Vector Stroke Opacity").setValue(opc);
-  safe("stroke join", function () { s.property("ADBE Vector Stroke Line Join").setValue(join || 2); });
+  var si = vecs(g).addProperty("ADBE Vector Graphic - Stroke").propertyIndex;
+  function ST() { return vecs(g).property(si); }
+  ST().property("ADBE Vector Stroke Color").setValue(col); ST().property("ADBE Vector Stroke Width").setValue(w * S);
+  if (opc != null) ST().property("ADBE Vector Stroke Opacity").setValue(opc);
+  safe("stroke join", function () { ST().property("ADBE Vector Stroke Line Join").setValue(join || 2); });
   if (dash) safe("dashes", function () {
-    var d = s.property("ADBE Vector Stroke Dashes");
-    d.addProperty("ADBE Vector Stroke Dash 1").setValue(dash[0] * S); d.addProperty("ADBE Vector Stroke Gap 1").setValue(dash[1] * S);
+    ST().property("ADBE Vector Stroke Dashes").addProperty("ADBE Vector Stroke Dash 1").setValue(dash[0] * S);
+    ST().property("ADBE Vector Stroke Dashes").addProperty("ADBE Vector Stroke Gap 1").setValue(dash[1] * S);
   });
-  return s;
 }
 function addFill(g, col, opc) {
   var f = vecs(g).addProperty("ADBE Vector Graphic - Fill");
-  f.property("ADBE Vector Fill Color").setValue(col); if (opc != null) f.property("ADBE Vector Fill Opacity").setValue(opc); return f;
+  f.property("ADBE Vector Fill Color").setValue(col); if (opc != null) f.property("ADBE Vector Fill Opacity").setValue(opc);
 }
 // paint order: stroke above fill
 function paint(g, o) { if (o.stroke) addStroke(g, o.stroke, o.sw || 2, o.so, o.dash, o.join); if (o.fill) addFill(g, o.fill, o.fo); }
@@ -164,52 +178,66 @@ function bg(comp, col) { var l = solid(comp, "BG", col || C.bg, 0, 0, 1920, 1080
 function grid(comp, opc) {   // 120 px grid of hairlines
   var l = shapeLayer(comp, "GRID", 960, 540);
   var gv = grp(l, "vertical"); addRect(gv, 0, 0, 1, 1080); addFill(gv, [1, 1, 1], 3.5);
-  var r = l.property("ADBE Root Vectors Group").property("vertical").property("ADBE Vectors Group").addProperty("ADBE Vector Filter - Repeater");
+  var r = vecs(gv).addProperty("ADBE Vector Filter - Repeater");
   r.property("ADBE Vector Repeater Copies").setValue(17); r.property("ADBE Vector Repeater Transform").property("ADBE Vector Repeater Position").setValue([120 * S, 0]);
   var gh = grp(l, "horizontal"); addRect(gh, 0, 0, 1920, 1); addFill(gh, [1, 1, 1], 3.5);
-  var r2 = l.property("ADBE Root Vectors Group").property("horizontal").property("ADBE Vectors Group").addProperty("ADBE Vector Filter - Repeater");
+  var r2 = vecs(gh).addProperty("ADBE Vector Filter - Repeater");
   r2.property("ADBE Vector Repeater Copies").setValue(10); r2.property("ADBE Vector Repeater Transform").property("ADBE Vector Repeater Position").setValue([0, 120 * S]);
   if (opc != null) OP(l).setValue(opc); return l;
 }
 function vignette(comp) {
   var l = solid(comp, "VIGNETTE", C.black, 0, 0, 1920, 1080);
   safe("vignette mask", function () {
-    var m = l.property("ADBE Mask Parade").addProperty("ADBE Mask Atom"); var k = 0.5523;
+    var mi = l.property("ADBE Mask Parade").addProperty("ADBE Mask Atom").propertyIndex; var k = 0.5523;
+    function M() { return l.property("ADBE Mask Parade").property(mi); }
     var cx = W / 2, cy = H / 2, rx = W * 0.62, ry = H * 0.66; var s = new Shape();
     s.vertices = [[cx, cy - ry], [cx + rx, cy], [cx, cy + ry], [cx - rx, cy]];
     s.inTangents = [[-rx * k, 0], [0, -ry * k], [rx * k, 0], [0, ry * k]];
     s.outTangents = [[rx * k, 0], [0, ry * k], [-rx * k, 0], [0, -ry * k]]; s.closed = true;
-    m.property("ADBE Mask Shape").setValue(s); m.inverted = true; m.property("ADBE Mask Feather").setValue([700, 700]);
+    M().property("ADBE Mask Shape").setValue(s); M().inverted = true; M().property("ADBE Mask Feather").setValue([700, 700]);
   });
   OP(l).setValue(65); return l;
 }
+function FX(l) { return l.property("ADBE Effect Parade"); }
+var GLOW_NAME = null;   // found once: Deep Glow 2's name on this machine
 function glow(l) {   // Deep Glow 2, kept subtle; falls back to AE's Glow
-  var fx = l.property("ADBE Effect Parade"), names = ["Deep Glow 2", "Deep Glow"], i;
+  var names = GLOW_NAME ? [GLOW_NAME] : ["Deep Glow 2", "Deep Glow", "PEDG2", "PEDG"], i;
   for (i = 0; i < names.length; i++) {
-    var e = null; try { e = fx.addProperty(names[i]); } catch (err) { e = null; }
-    if (e) { safe("deep glow exposure", function () { e.property("Exposure").setValue(0.3); }); return e; }
+    var ok = false; try { ok = FX(l).canAddProperty(names[i]); } catch (e0) { ok = false; }
+    if (!ok) continue;
+    var idx = 0; try { idx = FX(l).addProperty(names[i]).propertyIndex; } catch (err) { idx = 0; }
+    if (idx) {
+      GLOW_NAME = names[i];
+      safe("deep glow exposure", function () { FX(l).property(idx).property("Exposure").setValue(0.3); });
+      return true;
+    }
   }
   return safe("glow fallback", function () {
-    var g = fx.addProperty("ADBE Glo2");
-    try { g.property("ADBE Glo2-0003").setValue(30); g.property("ADBE Glo2-0004").setValue(0.6); } catch (e2) {}
-    warn("Deep Glow 2 not found on '" + l.name + "', used AE Glow instead"); return g;
+    var gi = FX(l).addProperty("ADBE Glo2").propertyIndex;
+    try { FX(l).property(gi).property("ADBE Glo2-0003").setValue(30); FX(l).property(gi).property("ADBE Glo2-0004").setValue(0.6); } catch (e2) {}
+    if (!GLOW_NAME) { GLOW_NAME = "ADBE Glo2"; warn("Deep Glow 2 not found, used AE's own Glow instead (swap it for Deep Glow 2)"); }
+    return true;
   });
 }
 function ramp(l, p0, c0, p1, c1) {
   return safe("ramp", function () {
-    var e = l.property("ADBE Effect Parade").addProperty("ADBE Ramp");
+    var e = FX(l).addProperty("ADBE Ramp");
     e.property("ADBE Ramp-0001").setValue(p0); e.property("ADBE Ramp-0002").setValue(c0);
-    e.property("ADBE Ramp-0003").setValue(p1); e.property("ADBE Ramp-0004").setValue(c1); return e;
+    e.property("ADBE Ramp-0003").setValue(p1); e.property("ADBE Ramp-0004").setValue(c1); return true;
   });
 }
-function tint(l) { return safe("tint", function () { var e = l.property("ADBE Effect Parade").addProperty("ADBE Tint"); e.property("ADBE Tint-0003").setValue(100); return e; }); }
+function tint(l) { return safe("tint", function () { var e = FX(l).addProperty("ADBE Tint"); e.property("ADBE Tint-0003").setValue(100); return true; }); }
 
 // ---------------------------------------------------------------- text helpers
+var FONT_BAD = {};
+function setFont(td, font) {
+  try { td.font = font; } catch (e) { if (!FONT_BAD[font]) { FONT_BAD[font] = 1; warn("Font not found: " + font + " (install it from the fonts folder, then pick it in the Character panel)"); } }
+}
 // align: "c" centre, "l" left-middle, "r" right-middle, "tl" top-left, "bl" baseline-left (x,y = baseline)
 function txt(comp, name, str, font, size, col, x, y, align, ls) {
   var l = comp.layers.addText(str); l.name = name;
   var sd = l.property("ADBE Text Properties").property("ADBE Text Document"), td = sd.value;
-  td.resetCharStyle(); td.font = font; td.fontSize = size * S; td.applyFill = true; td.fillColor = col; td.applyStroke = false;
+  td.resetCharStyle(); setFont(td, font); td.fontSize = size * S; td.applyFill = true; td.fillColor = col; td.applyStroke = false;
   td.tracking = Math.round((ls || 0) / size * 1000); td.justification = ParagraphJustification.LEFT_JUSTIFY; sd.setValue(td);
   if (align !== "bl") {
     var r = l.sourceRectAtTime(0, false);
@@ -222,7 +250,7 @@ function txt(comp, name, str, font, size, col, x, y, align, ls) {
 function boxTxt(comp, name, str, font, size, col, x, y, w, h, center, ls) {
   var l = comp.layers.addBoxText([w * S, h * S], str); l.name = name;
   var sd = l.property("ADBE Text Properties").property("ADBE Text Document"), td = sd.value;
-  td.resetCharStyle(); td.font = font; td.fontSize = size * S; td.applyFill = true; td.fillColor = col; td.applyStroke = false;
+  td.resetCharStyle(); setFont(td, font); td.fontSize = size * S; td.applyFill = true; td.fillColor = col; td.applyStroke = false;
   td.tracking = Math.round((ls || 0) / size * 1000);
   td.justification = center ? ParagraphJustification.CENTER_JUSTIFY : ParagraphJustification.LEFT_JUSTIFY; sd.setValue(td);
   var r = l.sourceRectAtTime(0, false);
@@ -230,31 +258,36 @@ function boxTxt(comp, name, str, font, size, col, x, y, w, h, center, ls) {
   PO(l).setValue(P(center ? x + w / 2 : x, y)); return l;
 }
 function widthOf(l) { return l.sourceRectAtTime(0, false).width / S; }
+function ANS(l) { return l.property("ADBE Text Properties").property("ADBE Text Animators"); }
 function colorRange(l, from, to, col) {   // colour characters [from, to) with a text animator
   safe("colour range on " + l.name, function () {
-    var an = l.property("ADBE Text Properties").property("ADBE Text Animators").addProperty("ADBE Text Animator");
-    an.name = "Colour";
-    an.property("ADBE Text Animator Properties").addProperty("ADBE Text Fill Color").setValue(col);
-    var sel = an.property("ADBE Text Selectors").addProperty("ADBE Text Selector");
-    sel.property("ADBE Text Range Advanced").property("ADBE Text Range Units").setValue(2);
-    sel.property("ADBE Text Index Start").setValue(from); sel.property("ADBE Text Index End").setValue(to);
+    var ai = ANS(l).addProperty("ADBE Text Animator").propertyIndex;
+    function AN() { return ANS(l).property(ai); }
+    AN().name = "Colour";
+    AN().property("ADBE Text Animator Properties").addProperty("ADBE Text Fill Color").setValue(col);
+    var si = AN().property("ADBE Text Selectors").addProperty("ADBE Text Selector").propertyIndex;
+    function SEL() { return AN().property("ADBE Text Selectors").property(si); }
+    SEL().property("ADBE Text Range Advanced").property("ADBE Text Range Units").setValue(2);   // 2 = Index
+    SEL().property("ADBE Text Index Start").setValue(from); SEL().property("ADBE Text Index End").setValue(to);
   });
 }
 function typeOn(l, g0, g1) {               // typewriter: Range Start 0 -> 100 (2 keyframes)
   return safe("type on " + l.name, function () {
-    var an = l.property("ADBE Text Properties").property("ADBE Text Animators").addProperty("ADBE Text Animator");
-    an.name = "Type On";
-    an.property("ADBE Text Animator Properties").addProperty("ADBE Text Opacity").setValue(0);
-    var sel = an.property("ADBE Text Selectors").addProperty("ADBE Text Selector");
-    safe("smoothness", function () { sel.property("ADBE Text Range Advanced").property("ADBE Text Selector Smoothness").setValue(0); });
-    K(sel.property("ADBE Text Percent Start"), g0, 0, g1, 100);
+    var ai = ANS(l).addProperty("ADBE Text Animator").propertyIndex;
+    function AN() { return ANS(l).property(ai); }
+    AN().name = "Type On";
+    AN().property("ADBE Text Animator Properties").addProperty("ADBE Text Opacity").setValue(0);
+    var si = AN().property("ADBE Text Selectors").addProperty("ADBE Text Selector").propertyIndex;
+    function SEL() { return AN().property("ADBE Text Selectors").property(si); }
+    safe("smoothness", function () { SEL().property("ADBE Text Range Advanced").property("ADBE Text Selector Smoothness").setValue(0); });
+    K(SEL().property("ADBE Text Percent Start"), g0, 0, g1, 100);
   });
 }
 function wipeIn(l, g0, g1) {               // left-to-right reveal: Linear Wipe completion 100 -> 0
   return safe("wipe " + l.name, function () {
-    var e = l.property("ADBE Effect Parade").addProperty("ADBE Linear Wipe");
-    e.property("ADBE Linear Wipe-0002").setValue(270);
-    K(e.property("ADBE Linear Wipe-0001"), g0, 100, g1, 0);
+    var wi = FX(l).addProperty("ADBE Linear Wipe").propertyIndex;
+    FX(l).property(wi).property("ADBE Linear Wipe-0002").setValue(270);
+    K(FX(l).property(wi).property("ADBE Linear Wipe-0001"), g0, 100, g1, 0);
   });
 }
 function brackets(comp, name, x, y, w, h, col) {   // white corner brackets around a frame
@@ -332,12 +365,16 @@ for (var si = 0; si < SFX.length; si++) A.sfx.push(imp("assets/audio/" + SFX[si]
 
 // shot table (frames): start, end
 var SH = [[0, 45], [45, 123], [123, 219], [219, 294], [294, 345], [345, 370], [370, 402], [402, 489], [489, 567], [567, 618], [618, 702], [702, 795]];
-function shotComp(i, title) { OFF = SH[i][0] / FPS; return mkComp("SH" + (i < 9 ? "0" : "") + (i + 1) + "_" + title, W, H, SH[i][1] - SH[i][0], F.shots); }
 var SHOTS = [];
+function shotComp(i, title) { OFF = SH[i][0] / FPS; var c = mkComp("SH" + (i < 9 ? "0" : "") + (i + 1) + "_" + title, W, H, SH[i][1] - SH[i][0], F.shots); SHOTS[i] = c; return c; }
+// each block is built on its own: if something fails inside one, the rest still builds and the problem is listed at the end
+function build(label, fn) {
+  try { fn(); } catch (e) { warn("PROBLEM in " + label + " (line " + (e.line || "?") + "): " + e.toString()); }
+}
 
 // ================================================================= SH01 cold open (0.00 - 1.50)
-(function () {
-  var c = shotComp(0, "cold_open"); SHOTS.push(c);
+build("SH01 cold open (0.00 - 1.50)", function () {
+  var c = shotComp(0, "cold_open");
   bg(c);
   if (A.lights) {
     var cl = c.layers.add(A.lights); cl.name = "YOUR CLIP start lights"; SC(cl).setValue([200, 200]); PO(cl).setValue([W / 2, H / 2]);
@@ -349,11 +386,11 @@ var SHOTS = [];
   colorRange(t, 7, 11, C.red);
   K(OP(t), 0.2, 0, 0.5, 100); K(SC(t), 0, [100, 100], 1.5, [104, 104]);
   vignette(c);
-})();
+});
 
 // ================================================================= SH02 halo POV (1.50 - 4.10)
-(function () {
-  var c = shotComp(1, "halo_POV"); SHOTS.push(c);
+build("SH02 halo POV (1.50 - 4.10)", function () {
+  var c = shotComp(1, "halo_POV");
   var scene = c.layers.addNull(); scene.name = "NULL scene push (sky, sun, road, rays, kerbs)"; PO(scene).setValue(P(960, 610));
   var sky = solid(c, "SKY", C.black, 0, 0, 1920, 1080);
   ramp(sky, [W / 2, 0], hex("050507"), [W / 2, 610 * S], hex("4F0604"));
@@ -376,10 +413,10 @@ var SHOTS = [];
       var rp = vecs(gs[j]).addProperty("ADBE Vector Filter - Repeater");
       rp.property("ADBE Vector Repeater Copies").setValue(12);
       rp.property("ADBE Vector Repeater Transform").property("ADBE Vector Repeater Position").setValue([0, 240 * S]);
-      K(gs[j].property("ADBE Vector Transform Group").property("ADBE Vector Position"), 1.5, [0, 0], 4.1, [0, 1560 * S]);
+      K(GT(gs[j]).property("ADBE Vector Position"), 1.5, [0, 0], 4.1, [0, 1560 * S]);
     }
     safe("corner pin", function () {
-      var cp = k.property("ADBE Effect Parade").addProperty("ADBE Corner Pin");
+      var cp = FX(k).addProperty("ADBE Corner Pin");
       cp.property("ADBE Corner Pin-0001").setValue(P(ul[0], ul[1])); cp.property("ADBE Corner Pin-0002").setValue(P(ur[0], ur[1]));
       cp.property("ADBE Corner Pin-0003").setValue(P(ll[0], ll[1])); cp.property("ADBE Corner Pin-0004").setValue(P(lr[0], lr[1]));
     });
@@ -425,11 +462,11 @@ var SHOTS = [];
   K(OP(ta), 3.34, 0, 3.5, 100); K(PO(ta), 3.34, P(x0, 157), 3.6, P(x0, 197));
   K(OP(tb), 3.62, 0, 3.72, 100); K(SC(tb), 3.62, [130, 130], 3.9, [100, 100]); glow(tb);
   vignette(c);
-})();
+});
 
 // ================================================================= SH03 body scan (4.10 - 7.30)
-(function () {
-  var c = shotComp(2, "body_scan"); SHOTS.push(c);
+build("SH03 body scan (4.10 - 7.30)", function () {
+  var c = shotComp(2, "body_scan");
   bg(c); grid(c);
   // driver line-art precomp (heat gradient matted to the silhouette)
   var dc = mkComp("PART_driver_lineart", W, H, SH[2][1] - SH[2][0], F.parts);
@@ -480,8 +517,8 @@ var SHOTS = [];
   K(OP(lb), 4.3, 0, 4.6, 100);
   var num = txt(c, "COUNTER  -3.0 (Slider 'Count')", "\u22123.0", EXO, 250, C.neon, 1150, 423, "bl", -1);
   var nw = widthOf(num);
-  var sl = num.property("ADBE Effect Parade").addProperty("ADBE Slider Control"); sl.name = "Count";
-  K(sl.property("ADBE Slider Control-0001"), 4.64, 0, 5.35, 3);
+  var sli = FX(num).addProperty("ADBE Slider Control").propertyIndex; FX(num).property(sli).name = "Count";
+  K(FX(num).property(sli).property("ADBE Slider Control-0001"), 4.64, 0, 5.35, 3);
   num.property("ADBE Text Properties").property("ADBE Text Document").expression = "\"\\u2212\" + effect(\"Count\")(\"Slider\").value.toFixed(1)";
   var kg = txt(c, "COUNTER  KG", "KG", EXO, 110, C.neon, 1150 + nw + 30, 423, "bl", -1);
   K(OP(num), 4.5, 0, 4.64, 100); K(OP(kg), 4.5, 0, 4.64, 100); glow(num); glow(kg);
@@ -499,11 +536,11 @@ var SHOTS = [];
   K(OP(pl), 6.1, 0, 6.25, 100); K(SC(pl), 6.1, [90, 90], 6.4, [100, 100]);
   K(OP(br), 6.1, 0, 6.25, 100); K(SC(br), 6.1, [90, 90], 6.4, [100, 100]);
   vignette(c);
-})();
+});
 
 // ================================================================= SH04 articles (7.30 - 9.80)
-(function () {
-  var c = shotComp(3, "articles_2016"); SHOTS.push(c);
+build("SH04 articles (7.30 - 9.80)", function () {
+  var c = shotComp(3, "articles_2016");
   bg(c, hex("0F0F11")); grid(c, 50);
   var drift = c.layers.addNull(); drift.name = "NULL drift"; PO(drift).setValue(P(960, 540));
   K(PO(drift), 7.3, P(960, 540), 9.8, P(930, 540));
@@ -516,11 +553,11 @@ var SHOTS = [];
   var a2 = place(c, p2, 1000, 320, 740, 450, "PH article 2 Autosport (replace)"); a2.parent = drift;
   K(OP(a2), 8.88, 0, 8.94, 100); K(SC(a2), 8.88, [120, 120], 9.08, [100, 100]); K(RO(a2), 8.88, 0, 9.08, 3);
   var bw = c.layers.addSolid(C.black, "ADJ black & white (desaturates your articles)", W, H, 1); bw.adjustmentLayer = true; tint(bw);
-})();
+});
 
 // ================================================================= SH05 dying sport (9.80 - 11.50)
-(function () {
-  var c = shotComp(4, "dying_sport"); SHOTS.push(c);
+build("SH05 dying sport (9.80 - 11.50)", function () {
+  var c = shotComp(4, "dying_sport");
   bg(c);
   if (A.game) {
     var g = c.layers.add(A.game); g.name = "YOUR CLIP game  TERMINAL DAMAGE"; g.startTime = -68.637; g.inPoint = 0; g.outPoint = (SH[4][1] - SH[4][0]) / FPS;
@@ -532,11 +569,11 @@ var SHOTS = [];
   var k = txt(c, "KEYWORD  DYING SPORT", "DYING SPORT", EXO, 200, C.red, 960, 740, "c", -1);
   K(OP(k), 10.3, 0, 10.45, 100); K(SC(k), 10.3, [110, 110], 10.6, [100, 100]); glow(k);
   vignette(c);
-})();
+});
 
 // ================================================================= SH06 fast forward (11.50 - 12.33)
-(function () {
-  var c = shotComp(5, "fast_forward"); SHOTS.push(c);
+build("SH06 fast forward (11.50 - 12.33)", function () {
+  var c = shotComp(5, "fast_forward");
   bg(c); grid(c);
   var tl = c.layers.addNull(); tl.name = "NULL timeline slide"; PO(tl).setValue(P(960, 150));
   var line = shapeLayer(c, "TIMELINE line + dots", 960, 150), gl = grp(line, "line"), d = "";
@@ -553,11 +590,11 @@ var SHOTS = [];
   K(trim(ring), 11.55, 0, 12.25, 100); glow(ring);
   var k = txt(c, "KEYWORD  FAST FORWARD", "FAST FORWARD", EXO, 120, [1, 1, 1], 960, 524, "c", -1);
   K(OP(k), 11.55, 0, 11.75, 100); K(SC(k), 11.55, [115, 115], 11.85, [100, 100]);
-})();
+});
 
 // ================================================================= SH07 2023 drop (12.33 - 13.40)
-(function () {
-  var c = shotComp(6, "2023_drop"); SHOTS.push(c);
+build("SH07 2023 drop (12.33 - 13.40)", function () {
+  var c = shotComp(6, "2023_drop");
   bg(c);
   if (A.smoke) {
     var s = c.layers.add(A.smoke); s.name = "YOUR CLIP top-down launch"; SC(s).setValue([290, 290]); PO(s).setValue([W / 2, H / 2]);
@@ -569,11 +606,11 @@ var SHOTS = [];
   K(SC(k), 12.333, [130, 130], 12.55, [100, 100]); glow(k);
   var fl = solid(c, "FLASH", C.neon, 0, 0, 1920, 1080); K(OP(fl), 12.333, 55, 12.47, 0);
   vignette(c);
-})();
+});
 
 // ================================================================= SH08 global phenomenon (13.40 - 16.30)
-(function () {
-  var c = shotComp(7, "global_map"); SHOTS.push(c);
+build("SH08 global phenomenon (13.40 - 16.30)", function () {
+  var c = shotComp(7, "global_map");
   bg(c);
   var push = c.layers.addNull(); push.name = "NULL map push"; PO(push).setValue(P(576, 432));
   var map = null;
@@ -584,9 +621,9 @@ var SHOTS = [];
     var p = PIN[i], x = 60 + (p[1] + 170) / 360 * 1080, y = 110 + (78 - p[2]) / 134 * 520, t0 = 13.55 + i * 0.12;
     var pl = shapeLayer(c, "PING " + p[0], x, y);
     var gr = grp(pl, "ring"); addEll(gr, 0, 0, 20); addStroke(gr, C.neon, 3);
-    gr.property("ADBE Vector Transform Group").property("ADBE Vector Position").setValue(P(x, y));
+    GT(gr).property("ADBE Vector Position").setValue(P(x, y));
     var gd = grp(pl, "dot"); addEll(gd, x, y, 7); addFill(gd, C.neon);
-    K(gr.property("ADBE Vector Transform Group").property("ADBE Vector Scale"), t0, [0, 0], t0 + 0.3, [100, 100]);
+    K(GT(gr).property("ADBE Vector Scale"), t0, [0, 0], t0 + 0.3, [100, 100]);
     K(OP(pl), t0, 0, t0 + 0.08, 100); pl.parent = push;
     var lt = txt(c, "PING label " + p[0], p[0], MONO, 17, [1, 1, 1], x + p[3], y + p[4], "bl", 2);
     K(OP(lt), t0, 0, t0 + 0.08, 100); lt.parent = push;
@@ -605,11 +642,11 @@ var SHOTS = [];
   K(OP(k1), 14.96, 0, 15.15, 100); K(PO(k1), 14.96, P(70, 744), 15.25, P(130, 744)); glow(k1);
   var k2 = txt(c, "KEYWORD  PHENOMENON", "PHENOMENON", EXO, 120, C.neon, 130, 852, "l", -1);
   K(OP(k2), 15.32, 0, 15.5, 100); K(PO(k2), 15.32, P(70, 852), 15.6, P(130, 852)); glow(k2);
-})();
+});
 
 // ================================================================= SH09 broadcasters / cash in (16.30 - 18.90)
-(function () {
-  var c = shotComp(8, "cash_in"); SHOTS.push(c);
+build("SH09 broadcasters  cash in (16.30 - 18.90)", function () {
+  var c = shotComp(8, "cash_in");
   var dur = SH[8][1] - SH[8][0];
   bg(c); grid(c);
   // TV screen precomp with your game clip as the "live feed"
@@ -641,14 +678,14 @@ var SHOTS = [];
     var dash = txt(rc, "CHANGE  -", "\u2014", MONO, 20, hex("777777"), 414, 48, "l");
     if (UP[i]) { trimLayer(dash, 16.3, UP[i]); var up = txt(rc, "CHANGE  up 1", "\u25B2 +1", MONO, 20, C.neon, 414, 48, "l"); trimLayer(up, UP[i], 18.9); }
     var rl = place(c, rc, 110, 206 + i * 96, 560, 96, "ROW " + (i + 1) + " (precomp)");
-    var pos = PO(rl); pos.dimensionsSeparated = true;
-    var X = TG(rl).property("ADBE Position_0"), Yp = TG(rl).property("ADBE Position_1"), t0 = 16.4 + i * 0.06;
-    K(X, t0, (390 - 620) * S, t0 + 0.3, 390 * S); K(OP(rl), t0, 0, t0 + 0.1, 100);
+    PO(rl).dimensionsSeparated = true;
+    var t0 = 16.4 + i * 0.06;
+    K(TG(rl).property("ADBE Position_0"), t0, (390 - 620) * S, t0 + 0.3, 390 * S); K(OP(rl), t0, 0, t0 + 0.1, 100);
     var y0 = 254 + i * 96;
-    if (i === 0) K(Yp, 17.52, y0 * S, 17.82, (y0 + 96) * S);
-    if (i === 1) K(Yp, 17.52, y0 * S, 17.82, (y0 - 96) * S);
-    if (i === 3) K(Yp, 17.75, y0 * S, 18.05, (y0 + 96) * S);
-    if (i === 4) K(Yp, 17.75, y0 * S, 18.05, (y0 - 96) * S);
+    if (i === 0) K(TG(rl).property("ADBE Position_1"), 17.52, y0 * S, 17.82, (y0 + 96) * S);
+    if (i === 1) K(TG(rl).property("ADBE Position_1"), 17.52, y0 * S, 17.82, (y0 - 96) * S);
+    if (i === 3) K(TG(rl).property("ADBE Position_1"), 17.75, y0 * S, 18.05, (y0 + 96) * S);
+    if (i === 4) K(TG(rl).property("ADBE Position_1"), 17.75, y0 * S, 18.05, (y0 - 96) * S);
     rows.push(rl);
   }
   rows[1].moveToBeginning(); rows[4].moveToBeginning();
@@ -658,11 +695,11 @@ var SHOTS = [];
   var card = pathL(c, "CASH card (neon, slanted)", "M" + (1180 + sk) + " 690 L" + (1180 + cw + sk) + " 690 L" + (1180 + cw - sk) + " " + (690 + ch) + " L" + (1180 - sk) + " " + (690 + ch) + " Z", { fill: C.neon }, 1180, 754);
   card.moveAfter(ct); ct.parent = card;
   K(SC(card), 18.04, [0, 100], 18.24, [100, 100]);
-})();
+});
 
 // ================================================================= SH10 ESPN x F1 (18.90 - 20.60)
-(function () {
-  var c = shotComp(9, "espn_x_f1"); SHOTS.push(c);
+build("SH10 ESPN x F1 (18.90 - 20.60)", function () {
+  var c = shotComp(9, "espn_x_f1");
   bg(c);
   if (A.us) { var m = c.layers.add(A.us); m.name = "MAP US dots"; PO(m).setValue([W / 2, H / 2]); K(OP(m), 18.9, 0, 19.2, 13); }
   var t = txt(c, "TITLE  ESPN x F1", "ESPN \u00D7 F1", EXO, 90, [1, 1, 1], 960, 210, "c", -1); colorRange(t, 5, 9, C.neon);
@@ -679,11 +716,11 @@ var SHOTS = [];
   K(PO(de), 19.4, P(480, 630), 20.0, P(1420, 630));
   var a = txt(c, "LABEL US broadcast deal", "U.S. BROADCAST DEAL", MONO, 22, [1, 1, 1], 480, 674, "tl", 3); K(OP(a), 19.9, 0, 20.1, 100);
   var b = txt(c, "LABEL 2023-2025", "2023 \u2192 2025", MONO, 22, C.neon, 1240, 674, "tl", 3); K(OP(b), 20.0, 0, 20.2, 100);
-})();
+});
 
 // ================================================================= SH11 extend (20.60 - 23.40)
-(function () {
-  var c = shotComp(10, "extend_deal"); SHOTS.push(c);
+build("SH11 extend (20.60 - 23.40)", function () {
+  var c = shotComp(10, "extend_deal");
   bg(c); grid(c);
   var ph = PH("Article_TheRace_Feb2025_ESPN_talks", 980, 620, "News article", "The Race, Feb 2025: ESPN opened talks to extend into 2026 (Netflix also linked). Backup: ESPN press release, Oct 2022 \u2014 deal extended through 2025.", "tag", [50, 60, 50, 90]);
   var al = place(c, ph, 180, 140, 980, 620, "PH article The Race 2025 (replace)");
@@ -695,11 +732,11 @@ var SHOTS = [];
   var rb = rectL(c, "US DEAL red bar", 1240, 430, 10, 100, { fill: C.red });
   var ut = txt(c, "KEYWORD  U.S. DEAL", "U.S. DEAL", EXO, 110, [1, 1, 1], 1274, 480, "l", -1); ut.parent = rb;
   K(OP(rb), 21.96, 0, 22.15, 100); K(OP(ut), 21.96, 0, 22.15, 100); K(PO(rb), 21.96, P(1165, 480), 22.25, P(1245, 480));
-})();
+});
 
 // ================================================================= SH12 update + lights out (23.40 - 26.50)
-(function () {
-  var c = shotComp(11, "update_lights_out"); SHOTS.push(c);
+build("SH12 update + lights out (23.40 - 26.50)", function () {
+  var c = shotComp(11, "update_lights_out");
   var dur = SH[11][1] - SH[11][0];
   bg(c); grid(c);
   var tt = txt(c, "UPDATE tag text", "UPDATE \u00B7 OCT 2025", MONOB, 26, [1, 1, 1], 142, 176, "l", 4);
@@ -734,11 +771,11 @@ var SHOTS = [];
   }
   var gl = place(c, gc, 0, 0, 1920, 1080, "START LIGHTS gantry (precomp)"); K(OP(gl), 25.3, 0, 25.4, 100);
   var bl = solid(c, "BLACK end", C.black, 0, 0, 1920, 1080); trimLayer(bl, 26.0, 26.5);
-})();
+});
 
 // ================================================================= HUD (frame + chapter bar), full length
 var hud = mkComp("HUD_frame_and_chapters", W, H, TOTAL, F.comps);
-(function () {
+build("HUD frame + chapters", function () {
   OFF = 0; var c = hud;
   rectL(c, "FRAME border", 40, 40, 1840, 944, { stroke: C.line, sw: 1.5, r: 28 });
   pathL(c, "FRAME notch top-left", "M40 68 C40 52.54 52.54 40 68 40", { stroke: C.neon, sw: 3 }, 54, 54);
@@ -753,31 +790,33 @@ var hud = mkComp("HUD_frame_and_chapters", W, H, TOTAL, F.comps);
     var mt = txt(c, "META " + CH[i], CH[i].replace(" ", " / "), MONO, 16, C.grey, 86, 70, "tl", 2); trimLayer(mt, R[i], R[i + 1]);
   }
   txt(c, "META right", "F1 \u00B7 THE BOOM", MONO, 16, C.grey, 1834, 80, "r", 2);
-})();
+});
 
 // ================================================================= MAIN
 var main = mkComp("F1_BOOM_MAIN", W, H, TOTAL, F.comps);
-(function () {
+build("MAIN comp", function () {
   OFF = 0; var c = main;
   // audio (bottom of the stack)
   for (var i = A.sfx.length - 1; i >= 0; i--) if (A.sfx[i]) { var s = c.layers.add(A.sfx[i]); s.name = "A" + (5 + i) + "  " + SFX[i]; }
   for (i = A.music.length - 1; i >= 0; i--) if (A.music[i]) { var m = c.layers.add(A.music[i]); m.name = "A" + (2 + i) + "  " + MUSIC[i]; }
   if (A.vo) { var v = c.layers.add(A.vo); v.name = "A1  VOICEOVER (yours, untouched)"; v.startTime = 1.5; }
   bg(c);
-  for (i = 0; i < SHOTS.length; i++) { var l = c.layers.add(SHOTS[i]); l.startTime = SH[i][0] / FPS; }
+  for (i = 0; i < SH.length; i++) if (SHOTS[i]) { var l = c.layers.add(SHOTS[i]); l.startTime = SH[i][0] / FPS; }
   var h = c.layers.add(hud); h.name = "HUD frame + chapter bar";
   K(OP(h), 1.5, 0, 1.8, 100); K(OP(h), 25.1, 100, 25.35, 0);
   var gr = c.layers.addSolid([0.5, 0.5, 0.5], "GRAIN (overlay 7%)", W, H, 1); gr.blendingMode = BlendingMode.OVERLAY; OP(gr).setValue(7);
   var ok = safe("fractal noise grain", function () {
-    var f = gr.property("ADBE Effect Parade").addProperty("ADBE Fractal Noise");
-    try { f.property("Contrast").setValue(300); } catch (e1) {}
-    try { f.property("Transform").property("Uniform Scaling").setValue(true); f.property("Transform").property("Scale").setValue(18); } catch (e2) {}
-    try { f.property("Evolution").expression = "time*1800"; } catch (e3) {}
-    return f;
+    var fi = FX(gr).addProperty("ADBE Fractal Noise").propertyIndex;
+    function FN() { return FX(gr).property(fi); }
+    try { FN().property("Contrast").setValue(300); } catch (e1) {}
+    try { FN().property("Uniform Scaling").setValue(1); } catch (e2) {}
+    try { FN().property("Scale").setValue(18); } catch (e4) {}
+    try { FN().property("Evolution").expression = "time*1800"; } catch (e3) {}
+    return true;
   });
-  if (!ok) safe("noise grain", function () { gr.property("ADBE Effect Parade").addProperty("ADBE Noise"); });
+  if (!ok) safe("noise grain", function () { FX(gr).addProperty("ADBE Noise"); });
   c.openInViewer();
-})();
+});
 
 app.endUndoGroup();
 var out = new File(BASE.fsName + "/F1_Boom.aep");

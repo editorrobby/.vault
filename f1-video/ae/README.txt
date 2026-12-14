@@ -1,5 +1,5 @@
-THE F1 BOOM - After Effects 2026 project
-=========================================
+THE F1 BOOM - After Effects 2026 project   (v3)
+================================================
 
 1. INSTALL THE FONTS (before anything else)
    /fonts  ->  install all 8 .ttf files (Exo 2, Titillium Web, JetBrains Mono).
@@ -8,8 +8,13 @@ THE F1 BOOM - After Effects 2026 project
 2. BUILD THE PROJECT
    Keep this folder structure exactly as it is (the script finds /assets next to itself).
    After Effects 2026  >  File > Scripts > Run Script File...  >  F1_Boom_build.jsx
-   It takes ~10-30 s, opens F1_BOOM_MAIN and saves F1_Boom.aep in this folder.
-   When it finishes it shows a message; if it lists any "Notes", send them to me.
+   It starts its own new, empty project (if one is open, AE asks whether to save it first),
+   takes ~10-30 s, opens F1_BOOM_MAIN and saves F1_Boom.aep in this folder.
+   When it finishes it shows a message. Each shot is built on its own: if anything goes
+   wrong in one shot, the rest still builds and the message lists it under "Notes".
+   Send me a photo of that message.
+
+   Ran an older version before? Delete any F1_Boom.aep made by it and run this one.
 
 3. WHAT YOU GET
    3840 x 2160, 30 fps, 26.5 s (795 frames)
