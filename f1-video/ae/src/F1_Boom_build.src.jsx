@@ -29,10 +29,26 @@ function fr(t) { return Math.round(t * FPS) / FPS; }
 var OFF = 0;                       // start (s) of the shot being built; keyframes are written in global seconds
 function K(prop, g0, v0, g1, v1) { // ONE move = TWO keyframes, linear (smooth them in the speed graph)
   var t0 = fr(g0 - OFF), t1 = fr(g1 - OFF);
-  prop.setValueAtTime(t0, v0); prop.setValueAtTime(t1, v1);
-  var a = prop.nearestKeyIndex(t0), b = prop.nearestKeyIndex(t1);
-  prop.setInterpolationTypeAtKey(a, KeyframeInterpolationType.LINEAR, KeyframeInterpolationType.LINEAR);
-  prop.setInterpolationTypeAtKey(b, KeyframeInterpolationType.LINEAR, KeyframeInterpolationType.LINEAR);
+  try {
+    prop.setValueAtTime(t0, v0); prop.setValueAtTime(t1, v1);
+    var a = prop.nearestKeyIndex(t0), b = prop.nearestKeyIndex(t1);
+    prop.setInterpolationTypeAtKey(a, KeyframeInterpolationType.LINEAR, KeyframeInterpolationType.LINEAR);
+    prop.setInterpolationTypeAtKey(b, KeyframeInterpolationType.LINEAR, KeyframeInterpolationType.LINEAR);
+  } catch (e) {
+    var who = ""; try { who = prop.propertyGroup(prop.propertyDepth).name + " > " + prop.name; } catch (e2) { who = "property"; }
+    warn("Keyframes not set on " + who + " (" + g0 + "s): " + e.toString());
+  }
+}
+// Time remap: AE turns remapping OFF if its last keyframe is deleted, so set the 2 new keys first,
+// then delete the 2 automatic ones (never going to zero keys).
+function REMAP(layer, g0, v0, g1, v1) {
+  layer.timeRemapEnabled = true;
+  var tr = layer.property("ADBE Time Remapping"), t0 = fr(g0 - OFF), t1 = fr(g1 - OFF);
+  K(tr, g0, v0, g1, v1);
+  for (var i = tr.numKeys; i >= 1 && tr.numKeys > 2; i--) {
+    var kt = tr.keyTime(i);
+    if (Math.abs(kt - t0) > 0.001 && Math.abs(kt - t1) > 0.001) tr.removeKey(i);
+  }
 }
 function TG(l) { return l.property("ADBE Transform Group"); }
 function OP(l) { return TG(l).property("ADBE Opacity"); }
@@ -325,9 +341,7 @@ var SHOTS = [];
   bg(c);
   if (A.lights) {
     var cl = c.layers.add(A.lights); cl.name = "YOUR CLIP start lights"; SC(cl).setValue([200, 200]); PO(cl).setValue([W / 2, H / 2]);
-    cl.timeRemapEnabled = true; var tr = cl.property("ADBE Time Remapping");
-    while (tr.numKeys > 0) tr.removeKey(1);
-    K(tr, 0, 0, 1.35, 1.04);       // lights go out at 1.35 s (source frame 26)
+    REMAP(cl, 0, 0, 1.35, 1.04);   // lights go out at 1.35 s (source frame 26)
     cl.outPoint = SH[0][1] / FPS;
   }
   rectL(c, "BOARD cover (hides burned-in text)", 142, 115, 1663, 415, { fill: hex("0B0B1A") });
@@ -547,8 +561,7 @@ var SHOTS = [];
   bg(c);
   if (A.smoke) {
     var s = c.layers.add(A.smoke); s.name = "YOUR CLIP top-down launch"; SC(s).setValue([290, 290]); PO(s).setValue([W / 2, H / 2]);
-    s.timeRemapEnabled = true; var tr = s.property("ADBE Time Remapping"); while (tr.numKeys > 0) tr.removeKey(1);
-    K(tr, 12.333, 0, 13.4, 1.0344);   // stops before the clip's end card
+    REMAP(s, 12.333, 0, 13.4, 1.0344);   // stops before the clip's end card
     s.outPoint = (SH[6][1] - SH[6][0]) / FPS;
   }
   var dk = solid(c, "DARKEN", C.black, 0, 0, 1920, 1080); OP(dk).setValue(45);
