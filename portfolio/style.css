@@ -559,29 +559,31 @@ header {
 }
 
 .card-play {
+  /* Round play button, always visible in the middle of the thumbnail */
   position: absolute;
   left: 50%;
   top: 50%;
   z-index: 2;
-  display: flex;
-  align-items: center;
-  gap: 0.6em;
-  padding: 0.9em 1.3em;
-  border-radius: 999px;
-  background: #fff;
-  color: #141414;
-  font-size: clamp(11px, 0.85vw, 13px);
-  font-weight: 500;
-  opacity: 0;
-  transform: translate(-50%, -30%) scale(0.8);
-  transition: opacity var(--hover-time), transform 0.5s var(--ease);
+  width: clamp(40px, 3.6vw, 60px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 0.6vh 2.4vh rgba(0, 0, 0, 0.35);
+  color: transparent;            /* the word "Play" is for screen readers only */
+  font-size: 0;
+  transform: translate(-50%, -50%);
+  transition: transform 0.5s var(--ease), background-color var(--hover-time);
+  pointer-events: none;
 }
 
 .card-play::before {
   content: "";
-  border-left: 0.65em solid var(--accent);
-  border-top: 0.4em solid transparent;
-  border-bottom: 0.4em solid transparent;
+  margin-left: 12%;              /* optical centre of the triangle */
+  border-left: clamp(10px, 0.95vw, 15px) solid var(--accent);
+  border-top: clamp(6px, 0.55vw, 9px) solid transparent;
+  border-bottom: clamp(6px, 0.55vw, 9px) solid transparent;
 }
 
 .card-meta {
@@ -617,7 +619,7 @@ header {
 .card:hover .card-thumb::after,
 .card:focus-visible .card-thumb::after { opacity: 1; }
 .card:hover .card-play,
-.card:focus-visible .card-play { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.card:focus-visible .card-play { transform: translate(-50%, -50%) scale(1.12); background: #fff; }
 .card:hover .card-title,
 .card:focus-visible .card-title { color: var(--accent-2); transform: translateX(3%); }
 
