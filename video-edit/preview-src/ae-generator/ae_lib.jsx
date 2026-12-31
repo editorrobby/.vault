@@ -194,7 +194,7 @@ function place(l, s, P0, A0) {
     var tg = l.property("ADBE Transform Group"), a = s.a || {}, st = s.st || {};
     var O = s.origin;
     if (s.centerAnchor) {
-        var r = l.sourceRectAtTime(0, false);
+        var r = l.sourceRectAtTime(l.inPoint, false);
         O = [P0[0] + r.left + r.width / 2, P0[1] + r.top + r.height / 2];
     }
     var anc = A0, pos = P0;
@@ -231,9 +231,15 @@ function shapeAnims(l, s) {
     if (a.fillColor) keys(grpN(l, 1).property("ADBE Vector Graphic - Fill").property("ADBE Vector Fill Color"), a.fillColor, c4);
     if (a.strokeColor) keys(grpN(l, 1).property("ADBE Vector Graphic - Stroke").property("ADBE Vector Stroke Color"), a.strokeColor, c4);
 }
+// layer lives only where it is seen: startTime (for footage / precomps) + trimmed in/out
+function timing(l, s) {
+    if (s.stt !== undefined) l.startTime = s.stt;
+    var outFirst = (s.inp !== undefined && s.inp >= l.outPoint);
+    if (outFirst && s.outp !== undefined) { try { l.outPoint = s.outp; } catch (e) { log("out point " + s.n + ": " + e); } }
+    if (s.inp !== undefined) { try { l.inPoint = s.inp; } catch (e) { log("in point " + s.n + ": " + e); } }
+    if (!outFirst && s.outp !== undefined) { try { l.outPoint = s.outp; } catch (e) { log("out point " + s.n + ": " + e); } }
+}
 function finish(l, s) {
-    if (s.inp !== undefined) l.inPoint = s.inp;
-    if (s.outp !== undefined) l.outPoint = s.outp;
     if (s.shadow) addShadow(l, s.shadow);
     if (s.deepGlow) addDeepGlow(l);
     if (s.blur) { addBlur(l, false).setValue(s.blur); }
@@ -290,12 +296,12 @@ function bText(comp, s) {
     }
     return l;
 }
-function bSolid(comp, name, col) { return comp.layers.addSolid(col, name, W, H, 1, DUR); }
+function bSolid(comp, name, col) { return comp.layers.addSolid(col, name, W, H, 1, comp.duration); }
 function bGapBg(comp, s) {
-    bSolid(comp, "BG_BASE", [14 / 255, 8 / 255, 7 / 255]);
+    timing(bSolid(comp, "BG_BASE", [14 / 255, 8 / 255, 7 / 255]), s);
     var nul = null;
     if (s.scale) {
-        nul = comp.layers.addNull(DUR); nul.name = "BG_SCALE";
+        nul = comp.layers.addNull(comp.duration); nul.name = "BG_SCALE"; timing(nul, s);
         nul.property("ADBE Transform Group").property("ADBE Anchor Point").setValue([0, 0]);
         nul.property("ADBE Transform Group").property("ADBE Position").setValue([540, 960]);
         nul.enabled = false;
@@ -304,13 +310,13 @@ function bGapBg(comp, s) {
                  ["BG_GLOW_RUST", 994, 1498, 1260, 1260, [0.478, 0.196, 0.133], 50],
                  ["BG_GLOW_MAROON", 0, 1056, 980, 980, [0.231, 0.082, 0.071], 75]];
     for (var i = glows.length - 1; i >= 0; i--) {
-        var g = glows[i], l = shapeLayer(comp, g[0]), gi = newGroup(l, "Glow");
+        var g = glows[i], l = shapeLayer(comp, g[0]), gi = newGroup(l, "Glow"); timing(l, s);
         addEllipse(l, gi, g[1], g[2], g[3], g[4]); addFill(l, gi, g[5], g[6]);
         addBlur(l, false).setValue(260);
         if (nul) l.parent = nul;
     }
     // dust: small warm specks that drift upward (2 keyframes)
-    var d = shapeLayer(comp, "DUST"), di = newGroup(d, "Specks"), seed = 7;
+    var d = shapeLayer(comp, "DUST"), di = newGroup(d, "Specks"), seed = 7; timing(d, s);
     function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
     for (var k = 0; k < 70; k++) { var sz = 2.4 + rnd() * 2.4; addEllipse(d, di, rnd() * 1080, rnd() * 2100, sz, sz); }
     addFill(d, di, [1, 0.788, 0.541], 45);
@@ -321,14 +327,14 @@ function bGapBg(comp, s) {
     }
 }
 function bMatte(comp, s) {
-    var l = bSolid(comp, s.n, [1, 1, 1]);
+    var l = bSolid(comp, s.n, [1, 1, 1]); timing(l, s);
     var sh = new Shape(); sh.vertices = [[-100, -200], [1180, -200], [1180, s.y1], [-100, s.y1]]; sh.closed = true;
     addMask(l, sh, [0, s.feather], "Crack line");
     l.enabled = false; MATTES[s.n] = l;
     return l;
 }
 function bFreeze(comp, s) {
-    var l = comp.layers.add(FPRE); l.name = s.n;
+    var l = comp.layers.add(FPRE); l.name = s.n; timing(l, s);
     l.timeRemapEnabled = true;
     var tr = l.property("ADBE Time Remapping");
     for (var k = 1; k <= tr.numKeys; k++) tr.setValueAtKey(k, s.t);
@@ -341,12 +347,12 @@ function bFreeze(comp, s) {
     return l;
 }
 function bFootage(comp, s) {
-    var l = comp.layers.add(FPRE); l.name = s.n;
+    var l = comp.layers.add(FPRE); l.name = s.n; timing(l, s);
     var a = s.a || {}, tg = l.property("ADBE Transform Group");
-    if (s.freezeAt) {
+    if (s.freezeAt) {   // freeze frame: one hold key (time = this comp, value = source time)
         l.timeRemapEnabled = true;
         var tr = l.property("ADBE Time Remapping");
-        tr.setValueAtTime(s.freezeAt, s.freezeAt);
+        tr.setValueAtTime(s.freezeAt, s.freezeV);
         try { tr.setInterpolationTypeAtKey(tr.nearestKeyIndex(s.freezeAt), KIT.LINEAR, KIT.HOLD); } catch (e) { }
     }
     if (a.s) keys(tg.property("ADBE Scale"), a.s, function (v) { return [v, v]; });
@@ -372,12 +378,12 @@ function buildLayer(comp, s) {
         case "path": l = bPath(comp, s); shapeAnims(l, s); break;
         case "text": l = bText(comp, s); P0 = [s.x, s.y]; break;
         case "comp": l = comp.layers.add(COMPS[s.ref]); l.name = s.n; P0 = [540, 960]; A0 = [540, 960]; break;
-        case "null": l = comp.layers.addNull(DUR); l.name = s.n; l.enabled = false; break;
+        case "null": l = comp.layers.addNull(comp.duration); l.name = s.n; l.enabled = false; break;
         case "gapbg": bGapBg(comp, s); return null;
         case "matte": return bMatte(comp, s);
         case "freeze": return bFreeze(comp, s);
-        case "ft": l = bFootage(comp, s); finish(l, s); return l;
-        case "audio": l = comp.layers.add(FOOT); l.name = s.n; l.enabled = false; l.audioEnabled = true; return l;
+        case "ft": l = bFootage(comp, s); finish(l, s); return l;   // timing set inside, before time remap
+        case "audio": l = comp.layers.add(FOOT); l.name = s.n; timing(l, s); l.enabled = false; l.audioEnabled = true; return l;
         case "solid": l = bSolid(comp, s.n, s.color); P0 = [540, 960]; A0 = [540, 960]; break;
         case "shade":
             l = bSolid(comp, s.n, [10 / 255, 5 / 255, 4 / 255]); P0 = [540, 960]; A0 = [540, 960];
@@ -385,6 +391,7 @@ function buildLayer(comp, s) {
             addMask(l, sh, [0, 560], "Bottom fade"); break;
         default: log("Unknown layer kind " + s.k); return null;
     }
+    timing(l, s);
     if (s.k === "null") { var t = l.property("ADBE Transform Group"); t.property("ADBE Anchor Point").setValue([0, 0]); t.property("ADBE Position").setValue([0, 0]); }
     else place(l, s, P0, A0);
     finish(l, s);
@@ -420,18 +427,20 @@ if (!ff) return;
 app.beginUndoGroup("Build Attorney Ad");
 var proj = app.project || app.newProject();
 var top = proj.items.addFolder("ATTORNEY_AD");
-var pre = proj.items.addFolder("_precomps"); pre.parentFolder = top;
-FOOT = proj.importFile(new ImportOptions(ff)); FOOT.parentFolder = top;
+var fScn = proj.items.addFolder("01_SCENES"); fScn.parentFolder = top;
+var pre = proj.items.addFolder("02_PRECOMPS"); pre.parentFolder = top;
+var src = proj.items.addFolder("03_SOURCE"); src.parentFolder = top;
+FOOT = proj.importFile(new ImportOptions(ff)); FOOT.parentFolder = src;
 
-FPRE = proj.items.addComp("FOOTAGE_PRE", W, H, 1, DUR, FPS); FPRE.parentFolder = pre;
+FPRE = proj.items.addComp("FOOTAGE_PRE", W, H, 1, DUR, FPS); FPRE.parentFolder = src;
 var fl = FPRE.layers.add(FOOT); fl.name = "FOOTAGE (upscaled 150%)"; fl.audioEnabled = false;
 fl.property("ADBE Transform Group").property("ADBE Position").setValue([W / 2, H / 2]);
 var up = W / FOOT.width * 100; fl.property("ADBE Transform Group").property("ADBE Scale").setValue([up, up]);
 
 for (var c = 0; c < DATA.comps.length; c++) {
     var cd = DATA.comps[c];
-    var comp = proj.items.addComp(cd.name, W, H, 1, DUR, FPS);
-    comp.parentFolder = (cd.name.indexOf("GAP_") === 0) ? top : pre;
+    var comp = proj.items.addComp(cd.name, W, H, 1, cd.dur, FPS);   // each comp is only as long as it is seen
+    comp.parentFolder = cd.scene ? fScn : pre;
     comp.bgColor = [14 / 255, 8 / 255, 7 / 255];
     COMPS[cd.name] = comp;
     buildComp(comp, cd.layers);
@@ -443,6 +452,7 @@ main.openInViewer();
 app.endUndoGroup();
 
 var msg = "Built ATTORNEY_AD_MAIN (1080x1920, 30 fps, " + DUR.toFixed(2) + " s).";
+msg += "\n7 scene precomps (each with its own audio slice) in 01_SCENES, cards and titles in 02_PRECOMPS.";
 if (DEEP_GLOW_OK === false) msg += "\n\nDeep Glow 2 was not found by name, so a built-in Glow was used in the 5 glow layers (search 'Glow (Deep Glow 2 not found)').";
 if (LOG.length) msg += "\n\nNotes:\n- " + LOG.slice(0, 12).join("\n- ") + (LOG.length > 12 ? "\n(" + (LOG.length - 12) + " more)" : "");
 alert(msg);

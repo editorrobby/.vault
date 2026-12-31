@@ -187,7 +187,7 @@ def lead_card(i, cname):
 
 # --- GAP 1
 G1 = []
-G1.append({'k': 'gapbg', 'n': 'BG', 'scale': [[3.13, 7.90, 100, 105]], 'drift': [3.13, 7.90]})
+G1.append({'k': 'gapbg', 'n': 'BG', 'scale': [[3.13, 7.90, 100, 105]], 'drift': [3.13, 7.90], 'inp': 3.13, 'outp': 7.90})
 G1.append({'k': 'matte', 'n': 'CRACK_MATTE', 'y1': 884, 'feather': 32})
 for i, nm in [(46, 'LEAD_CARD_01 New inquiry'), (47, 'LEAD_CARD_02 Missed call'), (48, 'LEAD_CARD_03 Web form')]:
     cn = lead_card(i, 'G1_' + nm.split(' ')[0])
@@ -215,7 +215,6 @@ for k, i in enumerate(range(52, 57)):
         hl = dict(k='box', n='YOUR FIRM HIGHLIGHT', x=cb['x'], y=cb['y'], w=cb['w'], h=cb['h'], r=cb['r'], fill=None, fop=0, stroke=AMBER, sop=75, sw=2, op=100, shadow='glow', cx=cb['cx'], cy=cb['cy'], _p={})
         anim(hl, 'o', [[6.95, 7.45, 100, 0]]); sp.append(hl)
     G1.append(comp_layer(i, make_comp(f'G1_RESULT_ROW_{k + 1:02d}', sp), f'RESULT_ROW_{k + 1:02d}' + (' (your firm)' if k == 2 else '')))
-make_comp('GAP_1', G1)
 
 # --- VS card (overlay)
 sp = comp_layers(57)
@@ -308,11 +307,10 @@ G2C.append(comp_layer(67, make_comp('G2_CARD_SITE', sp), 'CARD_SITE'))
 s = comp_layers(68)[0]; s['n'] = 'CURSOR'; item_tracks(68, s); G2C.append(s)
 G2C.append(comp_layer(69, make_comp('G2_TOAST_BOOKED', comp_layers(69)), 'TOAST_BOOKED'))
 g2cards = make_comp('GAP_2_CARDS', G2C)
-G2 = [{'k': 'gapbg', 'n': 'BG', 'drift': [20.05, 27.33]}, comp_layer(63, g2cards, 'GAP_2_CARDS (whip out)')]
-make_comp('GAP_2', G2)
+G2 = [{'k': 'gapbg', 'n': 'BG', 'drift': [20.05, 27.33], 'inp': 20.05, 'outp': 27.33}, comp_layer(63, g2cards, 'GAP_2_CARDS (whip out)')]
 
 # --- GAP 3
-G3 = [{'k': 'gapbg', 'n': 'BG', 'drift': [31.80, 40.77]}]
+G3 = [{'k': 'gapbg', 'n': 'BG', 'drift': [31.80, 40.77], 'inp': 31.80, 'outp': 40.77}]
 sp = comp_layers(71)
 ticks = [s for s in sp if s.get('_p', {}).get('cls', '').startswith('tk')]
 rest = [s for s in sp if s not in ticks]
@@ -378,7 +376,6 @@ for k in range(4):
     if k == 3: n['deepGlow'] = True; n.pop('shadow', None)
 G3.append(comp_layer(76, make_comp('G3_CARD_PIPELINE', sp), 'CARD_PIPELINE'))
 G3.append(comp_layer(87, make_comp('G3_CLOSED_ZOOM', comp_layers(87)), 'CLOSED_ZOOM_THROUGH'))
-make_comp('GAP_3', G3)
 
 # --- overlay small comps
 TR1 = comp_layer(45, make_comp('OVL_TR1_CARD', comp_layers(45)), 'TR1_CARD (from palm)')
@@ -441,43 +438,156 @@ for k, (a, b, h) in enumerate(CAPS):
     anim(spec, 'b', [[a, R2(a + .17), 50, 0]])
     CAP_SPECS.append(spec)
 
-# --- main comp
-MAIN = []
-MAIN.append({'k': 'audio', 'n': 'VO_ORIGINAL (audio)'})
-MAIN.append({'k': 'comp', 'ref': 'GAP_1', 'n': 'GAP_1 (leads / follow-up / blends in)', 'inp': 3.13, 'outp': 7.90, 'op': 100})
-MAIN.append({'k': 'comp', 'ref': 'GAP_2', 'n': 'GAP_2 (video / ads / brand / site)', 'inp': 20.05, 'outp': 27.33, 'op': 100})
-MAIN.append({'k': 'comp', 'ref': 'GAP_3', 'n': 'GAP_3 (intake / reply / calendar / pipeline)', 'inp': 31.80, 'outp': 40.77, 'op': 100})
-MAIN.append({'k': 'ft', 'n': 'FOOTAGE_A (hook)', 'inp': 0, 'outp': 3.13, 'a': {'s': [[0, 1.0, 112, 100], [1.0, 3.13, 100, 106]]}})
-MAIN.append({'k': 'ft', 'n': 'FOOTAGE_B (competitors → T2 shrink)', 'inp': 7.90, 'outp': 20.80, 'freezeAt': 20.333,
-             'a': {'s': [[7.90, 8.40, 110, 100], [10.1, 14.4, 100, 106], [20.05, 20.40, 106, 82.22]], 'y': [[20.40, 20.80, 0, -308]]},
-             'maskKeys': [20.05, 20.40, 733.7, 39]})
-MAIN.append({'k': 'ft', 'n': 'FOOTAGE_C (Meta / Google / SEO)', 'inp': 27.33, 'outp': 31.80,
-             'a': {'s': [[27.33, 27.62, 132, 100], [27.62, 31.8, 100, 107]], 'x': [[27.33, 27.62, -160, 0]], 'b': [[27.33, 27.55, 30, 0]]}})
-MAIN.append({'k': 'ft', 'n': 'FOOTAGE_D (manage & scale → end)', 'inp': 40.77, 'outp': DUR, 'a': {'s': [[40.77, 41.2, 115, 100], [41.2, 43.72, 100, 103], [43.72, DUR, 103, 108]]}})
-MAIN.append({'k': 'solid', 'n': 'ADJ_DARKEN (big titles)', 'color': [0, 0, 0], 'op': 0, 'a': {'o': [[17.30, 17.45, 0, 50], [18.35, 18.55, 50, 0], [42.95, 43.10, 0, 50], [43.65, 43.80, 50, 0]]}})
-MAIN.append({'k': 'shade', 'n': 'GRAD_SHADE (title legibility)', 'inp': 1.0, 'outp': 3.13, 'a': {'o': [[1.0, 1.25, 0, 75], [2.85, 3.05, 75, 0]]}})
-MAIN += [TR1, VS] + PILLS + [br, dot, GROWTH] + TITLES + CAP_SPECS
-name_layers(MAIN)
-for s in MAIN: s.pop('_p', None)
-for c in COMPS:
-    for s in c['layers']: s.pop('_p', None)
+# ================================================================== scenes
+FR = 30
+def snap(t): return round(round(t * FR) / FR, 4)
+F1 = round(1 / FR, 4)
 
-def check(specs, where):
-    bad = 0
-    for sp_ in specs:
-        for k, segs in (sp_.get('a') or {}).items():
-            segs.sort(key=lambda q: q[0])
-            for j in range(1, len(segs)):
-                if segs[j][0] < segs[j - 1][1] - 1e-6:
-                    print('OVERLAP (clamped)', where, sp_.get('n'), k, segs[j - 1], segs[j]); bad += 1
-                    segs[j - 1][1] = segs[j][0]
-        if sp_.get('slider'): sp_['slider']['keys'].sort(key=lambda q: q[0])
-    return bad
-nb = sum(check(c['layers'], c['name']) for c in COMPS) + check(MAIN, 'MAIN')
-print('overlaps:', nb)
-DATA = {'dur': DUR, 'comps': COMPS, 'main': MAIN}
+FTA = {'k': 'ft', 'n': 'FOOTAGE_A (hook)', 'inp': 0, 'outp': 3.13, 'a': {'s': [[0, 1.0, 112, 100], [1.0, 3.13, 100, 106]]}}
+FTB = {'k': 'ft', 'n': 'FOOTAGE_B (competitors → T2 shrink)', 'inp': 7.90, 'outp': 20.80, 'freezeAt': 20.333, 'freezeV': 20.3333,
+       'a': {'s': [[7.90, 8.40, 110, 100], [10.1, 14.4, 100, 106], [20.05, 20.40, 106, 82.22]], 'y': [[20.40, 20.80, 0, -308]]},
+       'maskKeys': [20.05, 20.40, 733.7, 39]}
+FTC = {'k': 'ft', 'n': 'FOOTAGE_C (Meta / Google / SEO)', 'inp': 27.33, 'outp': 31.80,
+       'a': {'s': [[27.33, 27.62, 132, 100], [27.62, 31.8, 100, 107]], 'x': [[27.33, 27.62, -160, 0]], 'b': [[27.33, 27.55, 30, 0]]}}
+FTD = {'k': 'ft', 'n': 'FOOTAGE_D (manage & scale → end)', 'inp': 40.77, 'outp': DUR, 'a': {'s': [[40.77, 41.2, 115, 100], [41.2, 43.72, 100, 103], [43.72, DUR, 103, 108]]}}
+DARK1 = {'k': 'solid', 'n': 'ADJ_DARKEN (30 days title)', 'color': [0, 0, 0], 'op': 0, 'a': {'o': [[17.30, 17.45, 0, 50], [18.35, 18.55, 50, 0]]}}
+DARK2 = {'k': 'solid', 'n': 'ADJ_DARKEN (4 months title)', 'color': [0, 0, 0], 'op': 0, 'a': {'o': [[42.95, 43.10, 0, 50], [43.65, 43.80, 50, 0]]}}
+SHADE = {'k': 'shade', 'n': 'GRAD_SHADE (title legibility)', 'inp': 1.0, 'outp': 3.13, 'a': {'o': [[1.0, 1.25, 0, 75], [2.85, 3.05, 75, 0]]}}
+
+# nominal cut points (frames of the original take): audio is split exactly here, so it never doubles
+CUTS = [0, 94 / FR, 237 / FR, 612 / FR, 820 / FR, 954 / FR, 1223 / FR, 1378 / FR]
+SCENES = [
+    ('S01_HOOK  (Attorneys / losing cases)', [], [FTA, SHADE]),
+    ('S02_LEADS_FALL_THROUGH  (motion gfx)', G1, []),
+    ('S03_COMPETITORS  (vs card / 30 days)', [], [FTB, DARK1]),
+    ('S04_REBUILD_FRONT_END  (video / ads / brand / site)', G2, []),
+    ('S05_CAMPAIGNS  (Meta / Google / SEO)', [], [FTC]),
+    ('S06_INTAKE_SYSTEMS  (motion gfx)', G3, []),
+    ('S07_MANAGE_AND_SCALE  (growth / 4 months)', [], [FTD, DARK2]),
+]
+FLOAT = [TR1, VS] + PILLS + [br, dot, GROWTH] + TITLES + CAP_SPECS   # placed into the scene where they first appear
+
+import copy
+CB = {c['name']: c for c in COMPS}
+for c in COMPS: c['layers'] = [copy.deepcopy(x) for x in c['layers']]
+for c in COMPS:
+    for x in c['layers']: x.pop('_p', None)
+
+def seg_lists(s):
+    L = list((s.get('a') or {}).values())
+    if s.get('slider'): L.append(s['slider']['keys'])
+    if s.get('fillFx'): L.append(s['fillFx'])
+    if s['k'] == 'gapbg' and s.get('scale'): L.append(s['scale'])
+    return L
+def map_times(s, f):
+    for L in seg_lists(s):
+        for g in L: g[0] = f(g[0]); g[1] = f(g[1])
+    for k in ('inp', 'outp', 'freezeAt'):
+        if s.get(k) is not None: s[k] = f(s[k])
+    if s.get('maskKeys'): s['maskKeys'][0] = f(s['maskKeys'][0]); s['maskKeys'][1] = f(s['maskKeys'][1])
+    if s.get('drift'): s['drift'] = [f(s['drift'][0]), f(s['drift'][1])]
+def fix_segs(s, where):
+    for L in seg_lists(s):
+        L.sort(key=lambda g: g[0])
+        for j, g in enumerate(L):
+            if j and g[0] < L[j - 1][1] - 1e-6: L[j - 1][1] = g[0]
+            if g[1] <= g[0] + 1e-6: g[1] = snap(g[0] + F1)
+def snap_all(s):
+    map_times(s, snap); fix_segs(s, '')
+
+PASSIVE = ('null', 'matte', 'audio')
+WARN = []
+def win_of(s, lo, hi):
+    """global time range in which layer s can actually be seen"""
+    if s.get('inp') is not None: lo = max(lo, s['inp'])
+    if s.get('outp') is not None: hi = min(hi, s['outp'])
+    a = s.get('a') or {}
+    for k in ('o', 's', 'sx', 'sy', 'trim', 'typeStart'):
+        L = a.get(k)
+        if not L or (k == 'o' and s.get('opExpr')): continue
+        if abs(L[0][2]) < .01: lo = max(lo, L[0][0])
+        if k != 'typeStart' and abs(L[-1][3]) < .01: hi = min(hi, L[-1][1])
+    if s['k'] == 'comp':
+        child = CB[s['ref']]
+        assert 't0' not in child, 'comp used twice: ' + s['ref']
+        ws = [w for w in (win_of(cs, lo, hi) for cs in child['layers'] if cs['k'] not in PASSIVE) if w]
+        if ws: lo, hi = max(lo, min(w[0] for w in ws)), min(hi, max(w[1] for w in ws))
+        child['t0'], child['dur'] = lo, round(hi - lo, 4)
+        for cs in child['layers']:
+            if cs['k'] in PASSIVE: cs['_w'] = (lo, hi)
+            elif cs.get('_w'): cs['_w'] = (max(lo, cs['_w'][0]), min(hi, cs['_w'][1]))
+    if hi - lo < F1 - 1e-6:
+        WARN.append('never visible: ' + s['n']); s['_w'] = None; return None
+    s['_w'] = (lo, hi); return s['_w']
+
+def lerp(g, t):
+    u = (t - g[0]) / (g[1] - g[0])
+    f = lambda a, b: round(a + (b - a) * u, 4)
+    return [f(a, b) for a, b in zip(g[2], g[3])] if isinstance(g[2], list) else f(g[2], g[3])
+
+def localize(layers, t0, dur, where):
+    out = []
+    for s in layers:
+        if s.get('_w') is None: continue
+        lo, hi = s['_w']
+        map_times(s, lambda t: round(t - t0, 4))
+        s['inp'], s['outp'] = round(lo - t0, 4), round(hi - t0, 4)
+        if s['k'] == 'comp':
+            child = CB[s['ref']]; s['stt'] = round(child['t0'] - t0, 4)
+            child['layers'] = localize(child['layers'], child['t0'], child['dur'], child['name'])
+        if s['k'] in ('ft', 'audio'): s['stt'] = round(-t0, 4)
+        for L in seg_lists(s):
+            keep = []
+            for g in L:
+                if g[1] <= 1e-6 or g[0] >= dur - 1e-6:
+                    WARN.append(f'move fully outside comp dropped {where} / {s["n"]}: {g[:2]} (dur {dur})'); continue
+                if g[0] < 0: g[2] = lerp(g, 0); g[0] = 0.0
+                if g[1] > dur: g[3] = lerp(g, dur); g[1] = dur
+                keep.append(g)
+            L[:] = keep
+        s.pop('_w', None); out.append(s)
+    return out
+
+# snap every time to the 30 fps frame grid
+for c in COMPS:
+    for x in c['layers']: snap_all(x)
+SC = []
+for k, (name, gap, own) in enumerate(SCENES):
+    a, b = CUTS[k], CUTS[k + 1]
+    SC.append({'name': name, 'nom': (snap(a), snap(b)), 'layers': [copy.deepcopy(x) for x in gap + own]})
+for x in FLOAT:
+    x = copy.deepcopy(x); x.pop('_p', None); snap_all(x)
+    w = win_of(x, 0, DUR); CB_clear = None
+    k = max(j for j, sc in enumerate(SC) if sc['nom'][0] <= w[0] + 1e-6)
+    SC[k]['layers'].append(x)
+# reset windows computed during assignment (comps are re-evaluated per scene)
+for c in COMPS: c.pop('t0', None); c.pop('dur', None)
+
+MAIN = []
+for sc in SC:
+    for x in sc['layers']: x.pop('_p', None); snap_all(x)
+    ws = [win_of(x, 0, DUR) for x in sc['layers'] if x['k'] not in PASSIVE]
+    ws = [w for w in ws if w]
+    t0, t1 = min(min(w[0] for w in ws), sc['nom'][0]), max(max(w[1] for w in ws), sc['nom'][1])
+    dur = round(t1 - t0, 4)
+    for x in sc['layers']:
+        if x['k'] in PASSIVE: x['_w'] = (t0, t1)
+    aud = {'k': 'audio', 'n': 'VO  (original audio, this scene only)', '_w': sc['nom']}
+    layers = localize([aud] + sc['layers'], t0, dur, sc['name'])
+    name_layers(layers)
+    COMPS.append({'name': sc['name'], 'layers': layers, 't0': t0, 'dur': dur, 'scene': True})
+    MAIN.append({'k': 'comp', 'ref': sc['name'], 'n': sc['name'].split('  ')[0], 'op': 100, 'stt': t0, 'inp': t0, 'outp': t1})
+    print(f'{sc["name"]:52s} {t0:7.3f} → {t1:7.3f}  ({dur:.3f}s)  audio {sc["nom"][0]:.3f}–{sc["nom"][1]:.3f}  layers {len(layers)}')
+MAIN.reverse()   # S01 ends up as the top layer; an exiting scene always sits above the one it hands over to
+
+unused = [c['name'] for c in COMPS if 'dur' not in c]
+assert not unused, unused
+for c in COMPS:
+    if not c.get('scene'): print(f'   precomp {c["name"]:24s} {c["t0"]:7.3f} +{c["dur"]:.3f}s  layers {len(c["layers"])}')
+print('\n'.join(WARN) or 'no warnings')
+DATA = {'dur': DUR, 'comps': [{'name': c['name'], 'dur': c['dur'], 'scene': bool(c.get('scene')), 'layers': c['layers']} for c in COMPS], 'main': MAIN}
 lib = open(os.path.join(HERE, 'ae_lib.jsx')).read()
 out = lib.replace('/*__DATA__*/', 'var DATA = ' + json.dumps(DATA, ensure_ascii=True, separators=(',', ':')) + ';')
 dst = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, 'Build_Attorney_Ad.jsx')
 open(dst, 'w').write(out)
-print('comps', len(COMPS), 'main layers', len(MAIN), 'layers total', sum(len(c['layers']) for c in COMPS) + len(MAIN), 'bytes', len(out))
+print('comps', len(COMPS), 'layers total', sum(len(c['layers']) for c in COMPS) + len(MAIN), 'bytes', len(out))
