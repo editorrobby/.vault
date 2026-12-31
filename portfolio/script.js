@@ -10,6 +10,7 @@
      5. Logo video
      6. Headings (word-by-word animation)
      7. Work filters + card tilt
+     7a. Looping clips (animate in and out as you scroll)
      7b. Beat grid (pads that light up in rhythm)
      8. Video popup
      9. About text (lights up line by line as you scroll)
@@ -32,6 +33,7 @@ const SETTINGS = {
   smoothness: 0.08,              // smooth scrolling: lower = smoother and floatier, 1 = off
   cardStagger: 0.1,              // seconds between cards in the same row fading in
   cardTilt: 5,                   // how much thumbnails tilt toward the mouse, in degrees (0 = off)
+  clipStagger: 0.09,             // seconds between clips in the same row animating
   beatBpm: 118,                  // speed of the beat grid, in beats per minute
   beatColumns: 22,               // pads per row on PC (more = smaller pads)
   beatColumnsPhone: 11,          // pads per row on phones
@@ -313,6 +315,41 @@ function setupCardTilt() {
       thumb.style.setProperty("--tilt-y", "0deg");
     });
   });
+}
+
+
+/* ==============================================================
+   7a. LOOPING CLIPS
+   Each clip animates IN when it scrolls onto the screen and OUT when
+   it's about to leave at the top (and the reverse when scrolling up).
+   Clips loop non-stop while visible, and rest while off screen to
+   save battery.
+   ============================================================== */
+function setupClips() {
+  const clips = $$(".clip");
+  if (!clips.length) return;
+  const videos = clips.map((clip) => $("video", clip));
+
+  function update() {
+    const perRow = innerWidth <= 700 ? 2 : 3;
+    clips.forEach((clip, i) => {
+      clip.style.setProperty("--delay", `${(i % perRow) * SETTINGS.clipStagger}s`);
+      const box = clip.getBoundingClientRect();
+      const past = box.bottom < innerHeight * 0.16;               // nearly gone at the top
+      const isIn = !past && box.top < innerHeight * 0.9;          // has come up from the bottom
+      clip.classList.toggle("is-in", isIn || reduceMotion);
+      clip.classList.toggle("is-past", past && !reduceMotion);
+
+      const near = box.bottom > -innerHeight * 0.3 && box.top < innerHeight * 1.3;
+      const video = videos[i];
+      if (near && video.paused) video.play().catch(() => {});
+      if (!near && !video.paused) video.pause();
+    });
+  }
+
+  onScrollFrame(update);
+  // If the browser paused the clips (e.g. after switching tabs), start them again
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) update(); });
 }
 
 
@@ -1118,6 +1155,7 @@ setupLogo();
 splitWords();
 setupFilters();
 setupCardTilt();
+setupClips();
 setupBeatGrid();
 setupPopup();
 setupAboutLines();

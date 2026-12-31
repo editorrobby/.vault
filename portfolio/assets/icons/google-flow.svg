@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="bg-google-flow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3a3e"/>
+      <stop offset="1" stop-color="#18181b"/>
+    </linearGradient>
+    <linearGradient id="rim-google-flow" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#3ddc97" stop-opacity="0.85"/>
+    </linearGradient>
+    <radialGradient id="glow-google-flow" cx="0.5" cy="0.55" r="0.5">
+      <stop offset="0" stop-color="#3ddc97" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#3ddc97" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shine-google-flow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="54" fill="url(#bg-google-flow)"/>
+  <rect width="240" height="240" rx="54" fill="url(#glow-google-flow)"/>
+  <path d="M54 0h132a54 54 0 0 1 54 54v46H0V54A54 54 0 0 1 54 0Z" fill="url(#shine-google-flow)"/>
+  <rect x="1.75" y="1.75" width="236.5" height="236.5" rx="52.5" fill="none" stroke="url(#rim-google-flow)" stroke-width="3.5"/>
+  <defs><linearGradient id="g-google-flow" gradientUnits="userSpaceOnUse" x1="55" y1="55" x2="185" y2="185"><stop offset="0" stop-color="#7df0c0"/><stop offset="0.5" stop-color="#3cc8e8"/><stop offset="1" stop-color="#5b7bff"/></linearGradient></defs>
+  <g fill="none" stroke="url(#g-google-flow)" stroke-width="17" stroke-linecap="round"><path d="M54 84c22-26 44-26 66 0s44 26 66 0"/><path d="M54 120c22-26 44-26 66 0s44 26 66 0"/><path d="M54 156c22-26 44-26 66 0s44 26 66 0"/></g>
+</svg>

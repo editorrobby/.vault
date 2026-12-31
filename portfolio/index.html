@@ -245,6 +245,38 @@
 
 
     <!-- =========================================================
+         3a. LOOPING CLIPS
+         Six short horizontal (16:9) clips that play non-stop, without
+         sound. They animate in as you scroll to them and out as you
+         scroll past.
+         ✏️ To use your own: put your files in assets/clips/ with the same
+         names (clip-1.mp4 … clip-6.mp4). Nothing to change here.
+         ========================================================= -->
+    <section class="clips" id="clips">
+      <div class="clips-grid">
+        <div class="clip"><div class="clip-inner">
+          <video src="assets/clips/clip-1.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Looping clip 1"></video>
+        </div></div>
+        <div class="clip"><div class="clip-inner">
+          <video src="assets/clips/clip-2.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Looping clip 2"></video>
+        </div></div>
+        <div class="clip"><div class="clip-inner">
+          <video src="assets/clips/clip-3.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Looping clip 3"></video>
+        </div></div>
+        <div class="clip"><div class="clip-inner">
+          <video src="assets/clips/clip-4.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Looping clip 4"></video>
+        </div></div>
+        <div class="clip"><div class="clip-inner">
+          <video src="assets/clips/clip-5.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Looping clip 5"></video>
+        </div></div>
+        <div class="clip"><div class="clip-inner">
+          <video src="assets/clips/clip-6.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Looping clip 6"></video>
+        </div></div>
+      </div>
+    </section>
+
+
+    <!-- =========================================================
          3b. BEAT GRID
          A band of pads that light up in rhythm (script.js builds the
          pads).
@@ -268,6 +300,11 @@
         work that truly matches what they want. I'm always learning, experimenting, and looking for new
         ways to improve my craft.
       </p>
+
+      <!-- ✏️ RESUME: replace assets/resume/resume.pdf with your own PDF (same name) -->
+      <div class="resume" data-reveal>
+        <a class="resume-button" href="assets/resume/resume.pdf" target="_blank" rel="noopener">View my resume</a>
+      </div>
     </section>
 
 
@@ -307,6 +344,18 @@
           <button class="tool" type="button" style="--brand: #d97757">
             <span class="tool-tile"><img class="tool-icon" src="assets/icons/claude.svg" alt=""></span>
             <span class="tool-name">Claude</span>
+          </button>
+          <button class="tool" type="button" style="--brand: #e6e6e6">
+            <span class="tool-tile"><img class="tool-icon" src="assets/icons/elevenlabs.svg" alt=""></span>
+            <span class="tool-name">ElevenLabs</span>
+          </button>
+          <button class="tool" type="button" style="--brand: #5b8cff">
+            <span class="tool-tile"><img class="tool-icon" src="assets/icons/gemini.svg" alt=""></span>
+            <span class="tool-name">Gemini</span>
+          </button>
+          <button class="tool" type="button" style="--brand: #3cc8e8">
+            <span class="tool-tile"><img class="tool-icon" src="assets/icons/google-flow.svg" alt=""></span>
+            <span class="tool-name">Google Flow</span>
           </button>
         </div>
       </div>

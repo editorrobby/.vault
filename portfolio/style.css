@@ -8,7 +8,8 @@
      3. Navbar
      4. Banner
      5. Work (board + cards + filters)
-     5b. Beat grid (after Work)
+     5a. Looping clips (after Work)
+     5b. Beat grid
      6. About
      6b. Tools I use
      7. Services
@@ -625,6 +626,66 @@ header {
 
 
 /* ==============================================================
+   5a. LOOPING CLIPS
+   Six 16:9 clips. script.js adds "is-in" while a clip is on screen
+   and "is-past" once you've scrolled beyond it.
+   ============================================================== */
+.clips {
+  padding: 2vh var(--side-space) 4vh;
+}
+
+.clips-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); /* clips per row on PC */
+  gap: 1.6vw;
+}
+
+/* .clip keeps its place on the page; only .clip-inner moves */
+.clip {
+  aspect-ratio: 16 / 9;
+}
+
+/* Waiting below the screen */
+.clip-inner {
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--corner);
+  background: var(--thumb-bg);
+  opacity: 0;
+  transform: translateY(9vh) scale(0.86);
+  clip-path: inset(100% 0 0 0 round var(--corner));
+  transition: opacity 0.7s var(--ease), transform 1.1s var(--ease), clip-path 1.1s var(--ease);
+  transition-delay: var(--delay, 0s);
+}
+
+.clip video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.3);
+  transition: transform 1.5s var(--ease) var(--delay, 0s);
+}
+
+/* IN: uncovered from the bottom while it rises and settles */
+.clip.is-in .clip-inner {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0 round var(--corner));
+}
+
+.clip.is-in video {
+  transform: none;
+}
+
+/* OUT: closes upwards while it shrinks away */
+.clip.is-past .clip-inner {
+  opacity: 0;
+  transform: translateY(-5vh) scale(0.86);
+  clip-path: inset(0 0 100% 0 round var(--corner));
+}
+
+
+/* ==============================================================
    5b. BEAT GRID
    A full-width band of tall pads (like a beat maker) that light up
    in rhythm. script.js builds the pads and plays the pattern.
@@ -794,6 +855,29 @@ header {
 }
 
 /* (the red gradient for .line.is-front is in section 11b) */
+
+/* Resume button */
+.resume {
+  margin-top: 5vh;
+}
+
+.resume-button {
+  display: inline-block;
+  padding: 0.85em 1.7em;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: clamp(13px, 1vw, 16px);
+  font-weight: 500;
+  transition: border-color var(--hover-time), box-shadow var(--hover-time), transform var(--hover-time) var(--ease);
+}
+
+.resume-button:hover,
+.resume-button:focus-visible {
+  outline: none;
+  border-color: var(--accent-2);
+  box-shadow: 0 0 1.6em var(--glow-blue);
+  transform: translateY(-6%);
+}
 
 
 /* ==============================================================
@@ -1661,6 +1745,11 @@ header {
     /* ✏️ edge fade on phones */
     -webkit-mask-image: linear-gradient(to right, transparent 0%, transparent 12%, rgba(0, 0, 0, 0.12) 22%, rgba(0, 0, 0, 0.5) 33%, #000 44%, #000 56%, rgba(0, 0, 0, 0.5) 67%, rgba(0, 0, 0, 0.12) 78%, transparent 88%, transparent 100%);
     mask-image: linear-gradient(to right, transparent 0%, transparent 12%, rgba(0, 0, 0, 0.12) 22%, rgba(0, 0, 0, 0.5) 33%, #000 44%, #000 56%, rgba(0, 0, 0, 0.5) 67%, rgba(0, 0, 0, 0.12) 78%, transparent 88%, transparent 100%);
+  }
+
+  .clips-grid {
+    gap: 3vw;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .beat-grid,

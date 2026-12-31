@@ -18,7 +18,10 @@ portfolio/
 └── assets/
     ├── logo/        ← logo.mp4 goes here
     ├── showreel/    ← showreel.mp4 goes here
-    ├── videos/      ← your work videos
+    ├── clips/       ← the six looping clips (clip-1.mp4 … clip-6.mp4)
+    ├── resume/      ← resume.pdf
+    ├── icons/       ← tool icons
+    ├── videos/      ← optional video files (your work plays from YouTube)
     └── thumbnails/  ← your custom thumbnails
 ```
 
@@ -96,6 +99,19 @@ embedding is turned off for it in YouTube Studio.
 **Want a video file instead of YouTube for one card?** Put the .mp4 in
 `assets/videos/` (under 25 MB if uploading on the GitHub website) and replace
 `data-youtube="…"` with `data-video="assets/videos/your-file.mp4"`.
+
+---
+
+## 2b. The six looping clips, and your resume
+
+**Clips** (below the videos): name your files `clip-1.mp4` to `clip-6.mp4` and put them
+in `assets/clips/`, replacing the placeholders. Nothing to change in the code.
+- Horizontal 16:9, 1280×720 is enough, 5–10 seconds, under ~4 MB each.
+- H.264 MP4. They play without sound, so export without audio to save space.
+- For a clean loop, make the last frame match the first.
+
+**Resume:** replace `assets/resume/resume.pdf` with your own PDF, keeping the same name.
+Anyone can open it, so leave out your phone number and home address.
 
 ---
 
