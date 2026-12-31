@@ -4,7 +4,7 @@ import engine
 S = '/tmp/claude-0/s/158348601118/scratchpad'
 
 def make_renderer():
-    spec = json.load(open(S + '/build/spec.json'))
+    spec = json.load(open(os.environ.get('SPEC', S + '/build/spec.json')))
     ft = {'MAIN': engine.Footage(S + '/src/f%05d.jpg', 25)}
     return spec, engine.Renderer(spec, ft)
 

@@ -1,7 +1,7 @@
 """Generate an After Effects ExtendScript that rebuilds the edit as a native, fully layered project."""
 import json
 S = '/tmp/claude-0/s/158348601118/scratchpad'
-spec = json.load(open(S + '/build/spec.json'))
+spec = json.load(open(S + '/build/spec_scenes.json'))
 
 # left-aligned text: convert centre x to left x so AE uses left justification + left-centre anchor
 def fix_left(L):
@@ -30,7 +30,8 @@ JS = r'''/*  VSL Reel – After Effects 2026 project builder
     1. Install the fonts in /Fonts first (Inter Tight Medium + ExtraBold, Instrument Serif Italic).
     2. Keep your original clip VID_20261212_235523_605.mp4 next to this script
        (or pick it when asked).
-    Everything is built natively: footage cuts, text layers, shape layers, precomps.
+    Structure: VSL_Reel_MAIN > 6 scene precomps (SC01-SC06), each with its own footage + audio
+    > element precomps (cards / full-screen). Every layer is trimmed to what is seen.
     Keyframes: only the ones each move needs (2 per move), LINEAR, so you can shape
     them in the speed graph. Set APPLY_EASE = true to get the eases used in the preview.
 */
@@ -53,8 +54,9 @@ function folder(name, parent) {
 }
 var root = folder("VSL_Reel");
 var fComps = folder("01_Main", root);
-var fPre = folder("02_Precomps", root);
-var fFoot = folder("03_Footage", root);
+var fScenes = folder("02_Scenes", root);
+var fPre = folder("03_Scene_Elements", root);
+var fFoot = folder("04_Footage", root);
 
 function hex(h) {
     h = h.replace("#", "");
@@ -301,7 +303,6 @@ function buildPrecomp(comp, d) {
     setTiming(L, d);
     applyTransform(L, d.tr);
     applyFx(L, d.fx || []);
-    if (d.comp != "EDIT" && L.hasAudio) L.audioEnabled = false;
     return L;
 }
 
@@ -310,7 +311,7 @@ for (var ci = 0; ci < D.order.length; ci++) {
     var id = D.order[ci];
     var C = D.comps[id];
     var comp = proj.items.addComp(C.name, C.w, C.h, 1, C.dur, D.fps);
-    comp.parentFolder = (id == D.main) ? fComps : fPre;
+    comp.parentFolder = (C.folder == "main") ? fComps : (C.folder == "scenes") ? fScenes : fPre;
     comp.bgColor = [0, 0, 0];
     comp.motionBlur = true;
     built[id] = comp;

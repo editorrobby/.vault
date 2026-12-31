@@ -1,0 +1,131 @@
+
+SC01_CARD_Browser  (83 frames)
+  Button text                                       0 ->   83
+  Button                                            0 ->   83
+  Text lines                                        0 ->   83
+  Hero text                                         0 ->   83
+  Hero                                              0 ->   83
+  URL text                                          0 ->   83
+  URL pill                                          0 ->   83
+  Window dots                                       0 ->   83
+  Card bg                                           0 ->   83
+
+SC02_FS_VSL_Fullscreen  (78 frames)
+  Expand Letters                                   56 ->   78
+  Expand Sales                                     47 ->   78
+  Expand Video                                     42 ->   78
+  VSL big                                           1 ->   78
+  BG gradient                                       0 ->   78
+
+SC03_CARD_Growth  (72 frames)
+  End dot                                          40 ->   72
+  Growth line                                       7 ->   72
+  Grid                                              0 ->   72
+  Pill text                                         0 ->   72
+  Pill                                              0 ->   72
+  Title                                             0 ->   72
+  Card bg                                           0 ->   72
+
+SC04_CARD_VSL_Player  (108 frames)
+  Card time                                         0 ->  108
+  Card title                                        0 ->  108
+  Progress fill                                     7 ->  108
+  Progress track                                    0 ->  108
+  Play button                                       4 ->  108
+  Video label                                       0 ->  108
+  Video area                                        0 ->  108
+  Card bg                                           0 ->  108
+
+SC05_CARD_Checklist  (207 frames)
+  Row4 text                                       194 ->  207
+  Row4 check                                      196 ->  207
+  Row4 dot                                        194 ->  207
+  Row4 ring                                         0 ->  207
+  Row3 text                                       127 ->  207
+  Row3 check                                      129 ->  207
+  Row3 dot                                        127 ->  207
+  Row3 ring                                         0 ->  207
+  Row2 text                                        81 ->  207
+  Row2 check                                       83 ->  207
+  Row2 dot                                         81 ->  207
+  Row2 ring                                         0 ->  207
+  Row1 text                                        20 ->  207
+  Row1 check                                       22 ->  207
+  Row1 dot                                         20 ->  207
+  Row1 ring                                         0 ->  207
+  Header                                            0 ->  207
+  Card bg                                           0 ->  207
+
+SC01_Hook_OnlineBusiness  (193 frames)
+  TITLE line2                                      11 ->  112
+  TITLE line1                                       5 ->  112
+  TITLE pill                                        3 ->  112
+  CAP04B market yourself?                         175 ->  193
+  CAP04A Is How Do You                            156 ->  193
+  CAP03B consideration                            137 ->  156
+  CAP03A That You Should Take Into                112 ->  156
+  CAP02B important things                          94 ->  112
+  CAP02A One Of The Most                           77 ->  112
+  CAP01B online business,                          50 ->   74
+  CAP01A In The Era Of                              1 ->   74
+  CARD_Browser                                     52 ->  135
+  FOOTAGE S01 era of online business                0 ->  191 [audio]
+
+SC02_Topic_VSLs  (116 frames)
+  FS_VSL_Fullscreen                                38 ->  116
+  CAP05B speak about                               24 ->   44
+  CAP05A And Today I Wanted To                      3 ->   44
+  FOOTAGE S02 today VSLs                            0 ->  103 [audio]
+
+SC03_Proof_OurSuccess  (103 frames)
+  CAP08B marketing efforts                         82 ->  103
+  CAP08A To Our                                    76 ->  103
+  CAP07B success                                   56 ->   76
+  CAP07A Of Our                                    50 ->   76
+  CAP06B majority                                  31 ->   50
+  CAP06A I Attribute The                           10 ->   50
+  CARD_Growth                                      28 ->  100
+  FOOTAGE S03 attribute success                     0 ->   99 [audio]
+
+SC04_OneFormat_TheVSL  (191 frames)
+  CAP11B VSL.                                      89 ->  112
+  CAP11A The                                       85 ->  112
+  CAP10B one format,                               47 ->   85
+  CAP09B hinges on                                 28 ->   47
+  CAP09A And That Mainly                            4 ->   47
+  CARD_VSL_Player                                  83 ->  191
+  FOOTAGE S04 hinges on one format                  0 ->  107 [audio]
+
+SC05_Definition_PainPoints  (295 frames)
+  CAP18B pain points.                             275 ->  290
+  CAP18A Their                                    268 ->  290
+  CAP17B by understanding                         247 ->  268
+  CAP17A To Your Clients                          222 ->  268
+  CAP16B add value                                206 ->  222
+  CAP16A And How You Can                          180 ->  222
+  CAP15B social proof                             162 ->  180
+  CAP15A The                                      159 ->  180
+  CAP14B importantly,                             141 ->  159
+  CAP14A But More                                 128 ->  159
+  CAP13B describe your services,                   84 ->  120
+  CAP13A That You Use To                           64 ->  120
+  CAP12B a short video                             46 ->   64
+  CAP12A A Video Sales Letter Is                    5 ->   64
+  CARD_Checklist                                   82 ->  289
+  FOOTAGE S05b more importantly                   126 ->  295 [audio]
+  FOOTAGE S05a video sales letter is                0 ->  126 [audio]
+
+SC06_Outro_VSL  (66 frames)
+  Recap                                            22 ->   66
+  Divider                                          18 ->   66
+  Subline                                          10 ->   66
+  VSL                                               3 ->   66
+  BG gradient                                       0 ->   66
+
+VSL_Reel_MAIN  (855 frames)
+  SC06_Outro_VSL                                  789 ->  855
+  SC01_Hook_OnlineBusiness                          0 ->  193
+  SC02_Topic_VSLs                                 191 ->  307
+  SC03_Proof_OurSuccess                           294 ->  397
+  SC04_OneFormat_TheVSL                           393 ->  584
+  SC05_Definition_PainPoints                      500 ->  795
