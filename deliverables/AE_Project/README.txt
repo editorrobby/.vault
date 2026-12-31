@@ -15,26 +15,40 @@ INSPECTION vs APPRAISAL - After Effects 2026 project
    Wait for the "Done!" message, then File > Save As... (.aep).
 
 PROJECT PANEL
-   01 MAIN        Inspection vs Appraisal - MAIN   (1080x1920, 30 fps, 33.1 s)
-   02 Precomps    cards, full-screen scenes, pills, badges, VOICE
-   03 Footage     your clip
+   01 MAIN                      Inspection vs Appraisal - MAIN (1080x1920, 30 fps, 33.1 s)
+   02 Scenes                    one precomp per scene, each with its own VOICE audio
+   03 Scene elements (nested)   cards, pills, badges, full-screen graphics
+   04 Footage                   your clip
 
-MAIN COMP - LAYER ORDER (top to bottom)
-   CAP 01..41        captions - live text, word-by-word "Reveal" animator
-                     (Range Selector Start 0 -> 100, 2 keys) + "Highlight"
-                     animator for the copper words
-   KW - ...          big keywords (Archivo Black) + small lead-in lines
-   Summary - ...     Inspection card / Appraisal card / VS badge
-   FS3 - ...         full screen: nearby homes map
-   Card - Appraised value content, House card -> Value card (morph)
-   FS2 - ...         full screen: bank sends the appraiser
-   Card B - Private report
-   FS1 - ...         full screen: inspection checklist
-   Card A - ...      offer content, inspector content, check badge,
-                     background (the background grows into FS1)
-   Hook - ...        INSPECTION / vs / APPRAISAL
-   VOICE             your audio, ONE layer (precomp of the 6 trimmed parts)
-   Footage 1..9      your clip split at the trimmed pauses (audio off)
+MAIN COMP = 10 SCENE PRECOMPS (each only as long as it is on screen)
+   S01 Hook                        0.00 - 2.43
+   S02 Offer accepted              2.43 - 7.27
+   S03 Home inspector              7.27 - 10.40   (card grows to full screen)
+   S04 Inspection checklist  FS   10.40 - 14.37   (sits above S05 for the zoom-out)
+   S05 Private report             14.13 - 17.37
+   S06 Appraisal                  17.37 - 19.57
+   S07 Bank sends appraiser  FS   19.23 - 21.07   (above S06 and S08: circle wipe in,
+                                                    house card morphs into the value card)
+   S08 Appraised value            20.70 - 23.80
+   S09 Nearby homes          FS   23.80 - 25.67   (above S10 for the fade out)
+   S10 Summary                    25.57 - 33.10
+   Scene names are also comp markers in MAIN.
+   Overlaps exist only where a transition needs both scenes at once.
+
+INSIDE EVERY SCENE
+   CAP ..        captions - live text, word-by-word "Reveal" animator
+                 (Range Selector Start 0 -> 100, 2 keys) + "Highlight" animator
+   KW ..         big keywords + small lead-in lines
+   graphics      shape layers / nested element precomps
+   Footage N     your clip, video only (audio off)
+   VOICE N       your clip, audio only (video off) - the scene's own audio.
+                 The VOICE pieces butt together across scenes with no gaps or
+                 overlaps (a new piece starts at each trimmed pause).
+
+LAYER LENGTHS
+   Every layer, nested precomp and scene is trimmed to the frames where it
+   is actually seen. Example: in S04 the footage layer only exists for the
+   3 frames that show through the zoom-out.
 
 KEYFRAMES
    Every move is exactly 2 keyframes with Easy Ease (outgoing 33%,
