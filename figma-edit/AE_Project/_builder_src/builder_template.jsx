@@ -1,7 +1,8 @@
 /*  Build_Figma_Edit.jsx  -  rebuilds the approved "Figma" vertical edit inside After Effects 2026.
     File > Scripts > Run Script File...  and pick this file (keep it next to the "assets" folder).
-    Creates: footage precomp (14 cuts + grade), every graphic as shape / live text layers, captions precomp,
-    your voice on ONE audio layer, scene markers. Keyframes are 2 per move; set your own easing in the Graph Editor.
+    Main comp = 12 scene precomps in a row. Each scene precomp holds its own footage cut, graphics
+    (shape + live text layers), word-by-word captions and its piece of your voice (one audio layer).
+    Every layer starts/ends only where it is actually seen. 2 keyframes per move; ease it in the Graph Editor.
     Install the fonts in /fonts first (Inter + Archivo).                                                       */
 (function () {
 /*__DATA__*/
@@ -12,7 +13,8 @@ app.beginUndoGroup("Build Figma Edit");
 if (!app.project) app.newProject();
 var P = app.project;
 function folder(n) { return P.items.addFolder(n); }
-var F_MAIN = folder("01 Main"), F_PRE = folder("02 Precomps"), F_FOOT = folder("03 Footage & Audio"), F_IMG = folder("04 Icons");
+var F_MAIN = folder("01 Main"), F_SCN = folder("02 Scenes"), F_PRE = folder("03 Precomps (cards, UI)"), F_FOOT = folder("04 Footage & Audio"), F_IMG = folder("05 Icons");
+var ORGF = 0, ORG = 0, KSH = 0, PREF = F_PRE;   // ORG = absolute time of the current comp's 0;  KSH = temporary key shift (see keyed())
 var LOG = [];
 
 // ---------------- helpers ----------------
@@ -39,7 +41,7 @@ function setP(prop, v, map) {
   if (!isKF(v)) { prop.setValue(map(v)); return; }
   var times = [], i;
   for (i = 0; i < v.length; i++) {
-    var t = snap(v[i][0]); if (i > 0 && t <= times[i - 1]) t = times[i - 1] + 1 / FPS;
+    var t = snap(v[i][0]) - ORG + KSH; if (i > 0 && t <= times[i - 1]) t = times[i - 1] + 1 / FPS;
     times.push(t); prop.setValueAtTime(t, map(v[i][1]));
   }
   var n = easeDims(prop);
@@ -83,15 +85,28 @@ function img(id) {
   if (!IMG[id]) { var it = P.importFile(new ImportOptions(new File(A + "icons/" + id + ".png"))); it.parentFolder = F_IMG; IMG[id] = it; }
   return IMG[id];
 }
-function inOut(L, tin, tout) {
-  var a = Math.max(0, snap(tin)), b = Math.min(DUR, snap(tout));
+// in/out in absolute frames -> local comp time
+function inOut(L, fa, fb, dur) {
+  var a = Math.max(0, (fa - ORGF) / FPS), b = Math.min(dur, (fb - ORGF) / FPS);
   if (b <= a) b = a + 1 / FPS;
   L.outPoint = b; L.inPoint = a; L.outPoint = b;
 }
-function mkComp(name, w, h) {
-  var c = P.items.addComp(name, Math.max(4, Math.round(w)), Math.max(4, Math.round(h)), 1, DUR, FPS);
-  c.parentFolder = F_PRE; return c;
+function mkComp(name, w, h, dur, fol) {
+  var c = P.items.addComp(name, Math.max(4, Math.round(w)), Math.max(4, Math.round(h)), 1, Math.max(1 / FPS, dur), FPS);
+  c.parentFolder = fol || PREF; return c;
 }
+function setOrg(f) { ORGF = f; ORG = f / FPS; }
+// earliest keyframe (absolute seconds) of a node's animation
+function minKey(o) {
+  var m = 1e9;
+  for (var k in o) { if (!o.hasOwnProperty(k)) continue; var v = o[k];
+    if (k === "num") v = v.k;
+    if (isKF(v)) for (var i = 0; i < v.length; i++) m = Math.min(m, v[i][0]); }
+  return m;
+}
+// keys that fall before the comp's 0 are written shifted right, then the layer is slid back:
+// AE keeps them exactly where they belong, the layer just starts before frame 0.
+function shiftFor(km) { return km < ORG ? Math.ceil((ORG - km) * FPS - 1e-6) / FPS : 0; }
 
 // ---------------- primitives ----------------
 function mkRect(comp, p, an, name) {
@@ -148,7 +163,7 @@ function mkRect(comp, p, an, name) {
   if (p.blob) addBlur(L, 200, false);
   else if (p.blur) addBlur(L, p.blur * 2.2, false);
   applyFx(L, p.fx);
-  L.anchorPoint.setValue([0, 0]);
+  L.transform.anchorPoint.setValue([0, 0]);
   return L;
 }
 function mkText(comp, p, name) {
@@ -181,11 +196,11 @@ function mkPath(comp, list, name) {
       if (p.trim) { var tr = c.addProperty("ADBE Vector Filter - Trim"); tr.name = "Trim Paths"; }
     }
   }
-  L.anchorPoint.setValue([0, 0]);
+  L.transform.anchorPoint.setValue([0, 0]);
   return L;
 }
 function mkImg(comp, p, name) {
-  var L = comp.layers.add(img(p.id)); L.name = name; L.anchorPoint.setValue([0, 0]); L.transform.scale.setValue([50, 50]); return L;
+  var L = comp.layers.add(img(p.id)); L.name = name; L.transform.anchorPoint.setValue([0, 0]); L.transform.scale.setValue([50, 50]); return L;
 }
 // create the AE layer for a prim; returns {L, k} where k = pixel scale of the layer's own space (images are 2x)
 function mkPrim(comp, p, name, an) {
@@ -222,9 +237,46 @@ function glassBlur(comp, L) {   // frosted glass: blurred adjustment matted to t
   adj.inPoint = L.inPoint; adj.outPoint = L.outPoint;
 }
 
+// counting number: "Counter %" slider 0 -> 100 (2 keys) drives the Source Text
+function addCounter(L, num) {
+  var sl = fxAdd(L, ["ADBE Slider Control"]); sl.name = "Counter %"; setP(sl.property(1), num.k);
+  var ex = "var p=effect(\"Counter %\")(1)/100; var v=Math.round(" + num.a + "+(" + num.b + "-" + num.a + ")*p);";
+  ex += num.kind === "money" ? "\"$\"+v.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g,\",\")+(v>=" + num.b + "?\"+\":\"\")" : "v.toString()";
+  L.property("ADBE Text Properties").property("ADBE Text Document").expression = ex;
+}
 // ---------------- build node ----------------
-function build(n, comp, off) {
-  var L;
+var INNER = {};
+function buildInner(n) {           // a precomp's content is built once; split copies reuse it
+  if (INNER[n.id]) return INNER[n.id];
+  var sv = [ORGF, KSH]; setOrg(n.fa); KSH = 0;
+  var pad = n.pad, dur = (n.fb - n.fa) / FPS;
+  var C = mkComp(n.n, n.w + 2 * pad, n.h + 2 * pad, dur);
+  var clip = null;
+  for (var i = 0; i < n.prims.length; i++) {
+    var p = n.prims[i], an = p.own ? n.pr : null, cnt = (p.t === "text" && p.num && n.pr.num) ? n.pr.num : null;
+    KSH = an ? shiftFor(minKey(an)) : (cnt ? shiftFor(minKey({ num: cnt })) : 0);
+    var mk2 = mkPrim(C, p, (p.t === "text" ? p.txt : (p.own ? "Card" : p.t)), an);
+    if (cnt) addCounter(mk2.L, cnt);
+    mk2.L.transform.position.setValue([pad + p.ref[0], pad + p.ref[1]]);
+    if (mk2.k === 2) mk2.L.transform.scale.setValue([50, 50]);
+    mk2.L.startTime = -KSH; KSH = 0;
+    inOut(mk2.L, n.fa, n.fb, dur);
+    if (p.own && n.ovf) { clip = mk2.L.duplicate(); clip.name = "Clip matte"; clip.enabled = false; var cfx = clip.property("ADBE Effect Parade"); while (cfx.numProperties > 0) cfx.property(1).remove(); }
+    else if (clip) { try { mk2.L.setTrackMatte(clip, TrackMatteType.ALPHA); } catch (e) {} }
+  }
+  for (var j = 0; j < n.kids.length; j++) {
+    var KL = build(n.kids[j], C, [pad, pad], dur, n.fa, n.fb);
+    if (clip && KL) { try { KL.setTrackMatte(clip, TrackMatteType.ALPHA); } catch (e) {} }
+  }
+  setOrg(sv[0]); KSH = sv[1];
+  INNER[n.id] = C; return C;
+}
+// n = node, comp = where it goes, off = pixel offset, dur = comp duration, [fa,fb) = frames it may live in
+function build(n, comp, off, dur, fa, fb) {
+  var L, base = 0;
+  fa = Math.max(fa, n.fa); fb = Math.min(fb, n.fb);
+  if (fb <= fa) return null;
+  KSH = shiftFor(minKey(n.pr));
   if (n.k === "leaf") {
     var mk;
     if (n.prims[0].t === "path") mk = { L: mkPath(comp, n.prims, n.n), k: 1 };
@@ -243,93 +295,107 @@ function build(n, comp, off) {
       var an = L.property("ADBE Text Properties").property("ADBE Text Animators").addProperty("ADBE Text Animator"); an.name = "Tracking";
       setP(an.property("ADBE Text Animator Properties").addProperty("ADBE Text Tracking Amount"), n.pr.ls);
     }
-    if (n.pr.num && p0.t === "text") {
-      var sl = fxAdd(L, ["ADBE Slider Control"]); sl.name = "Counter %"; setP(sl.property(1), n.pr.num.k);
-      var ex = "var p=effect(\"Counter %\")(1)/100; var v=Math.round(" + n.pr.num.a + "+(" + n.pr.num.b + "-" + n.pr.num.a + ")*p);";
-      ex += n.pr.num.kind === "money" ? "\"$\"+v.toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g,\",\")+(v>=" + n.pr.num.b + "?\"+\":\"\")" : "v.toString()";
-      L.property("ADBE Text Properties").property("ADBE Text Document").expression = ex;
-    }
+    if (n.pr.num && p0.t === "text") addCounter(L, n.pr.num);
   } else {
-    var pad = n.pad;
-    var C = mkComp(n.n, n.w + 2 * pad, n.h + 2 * pad);
-    var clip = null;
-    for (var i = 0; i < n.prims.length; i++) {
-      var p = n.prims[i];
-      var mk2 = mkPrim(C, p, (p.t === "text" ? p.txt : (p.own ? "Card" : p.t)), p.own ? n.pr : null);
-      mk2.L.transform.position.setValue([pad + p.ref[0], pad + p.ref[1]]);
-      if (mk2.k === 2) mk2.L.transform.scale.setValue([50, 50]);
-      if (p.own && n.ovf) { clip = mk2.L.duplicate(); clip.name = "Clip matte"; clip.enabled = false; var cfx = clip.property("ADBE Effect Parade"); while (cfx.numProperties > 0) cfx.property(1).remove(); }
-      else if (clip) { try { mk2.L.setTrackMatte(clip, TrackMatteType.ALPHA); } catch (e) {} }
-    }
-    for (var j = 0; j < n.kids.length; j++) {
-      var KL = build(n.kids[j], C, [pad, pad]);
-      if (clip && KL) { try { KL.setTrackMatte(clip, TrackMatteType.ALPHA); } catch (e) {} }
-    }
+    var kshOuter = KSH, C = buildInner(n); KSH = kshOuter;
     L = comp.layers.add(C); L.name = n.n;
-    applyXf(L, n, off, 1, [-pad, -pad]);
+    base = (n.fa - ORGF) / FPS;              // precomp frame 0 = the node's first visible frame
+    L.startTime = base + KSH;
+    applyXf(L, n, off, 1, [-n.pad, -n.pad]);
   }
-  inOut(L, n.tin < 0 ? 0 : n.tin, n.tout > DUR ? DUR : n.tout);
+  L.startTime = base;                        // slide back: keys land exactly on their frames
+  if (n.k === "leaf") L.startTime = -KSH;
+  KSH = 0;
+  inOut(L, fa, fb, dur);
   if (n.glass) glassBlur(comp, L);
   return L;
 }
 
-// ---------------- footage ----------------
+// ---------------- footage source (graded once, used by every cut) ----------------
 var rawItem = P.importFile(new ImportOptions(new File(A + "footage/raw_footage_upright.mp4"))); rawItem.parentFolder = F_FOOT;
 var voiceItem = P.importFile(new ImportOptions(new File(A + "audio/voice_edit_clean.wav"))); voiceItem.parentFolder = F_FOOT;
-var FC = P.items.addComp("FOOTAGE - edited cuts", W, H, 1, DUR, FPS); FC.parentFolder = F_PRE;
-var KX = W / rawItem.width * 100, KY = H / rawItem.height * 100;
-for (var c = 0; c < DATA.clips.length; c++) {
-  var cl = DATA.clips[c], sg = null;
-  for (var s = 0; s < DATA.seg.length; s++) if (cl.t0 + 0.001 >= DATA.seg[s][0] && cl.t0 < DATA.seg[s][1]) sg = DATA.seg[s];
-  var FL = FC.layers.add(rawItem); FL.name = "Cut " + (c + 1 < 10 ? "0" : "") + (c + 1);
-  FL.audioEnabled = false;
-  FL.startTime = snap(cl.t0) - cl.src;
-  FL.inPoint = snap(cl.t0); FL.outPoint = snap(cl.t1);
-  var ox = sg[4], oy = sg[5], tx = sg[6] || 0, ty = sg[7] || 0;
-  FL.transform.anchorPoint.setValue([ox / KX * 100, oy / KY * 100]);
-  FL.transform.position.setValue([ox + tx, oy + ty]);
-  var t0 = Math.max(cl.t0, sg[0]), t1 = Math.min(cl.t1, sg[1]);
-  var u0 = (t0 - sg[0]) / (sg[1] - sg[0]), u1 = (t1 - sg[0]) / (sg[1] - sg[0]);
-  var s0 = sg[2] + (sg[3] - sg[2]) * u0, s1 = sg[2] + (sg[3] - sg[2]) * u1;
-  if (Math.abs(s1 - s0) > 0.0001) setP(FL.transform.scale, [[t0, [KX * s0, KY * s0], "soft"], [t1, [KX * s1, KY * s1]]]);
-  else FL.transform.scale.setValue([KX * s0, KY * s0]);
-}
-var GR = FC.layers.addSolid([1, 1, 1], "GRADE (adjustment)", W, H, 1); GR.adjustmentLayer = true;
+var SRC = P.items.addComp("SOURCE - raw footage (graded)", W, H, 1, rawItem.duration, rawItem.frameRate || 25); SRC.parentFolder = F_FOOT;
+var RL = SRC.layers.add(rawItem); RL.name = "raw_footage_upright.mp4";
+RL.transform.scale.setValue([W / rawItem.width * 100, H / rawItem.height * 100]);
+var GR = SRC.layers.addSolid([1, 1, 1], "GRADE (adjustment)", W, H, 1, rawItem.duration); GR.adjustmentLayer = true;
 var bc = fxAdd(GR, ["ADBE Brightness & Contrast 2"]); if (bc) { setFx(bc, 1, -4); setFx(bc, 2, 16); try { bc.property(3).setValue(1); } catch (e) {} }
 var vb = fxAdd(GR, ["ADBE Vibrance"]); if (vb) { setFx(vb, 1, 22); setFx(vb, 2, 14); }
 var us = fxAdd(GR, ["ADBE Unsharp Mask2"]); if (us) { setFx(us, 1, 45); setFx(us, 2, 1.5); }
+function tc(s) { var m = Math.floor(s / 60), r = s - m * 60; return m + ":" + (r < 10 ? "0" : "") + r.toFixed(2); }
 
-// ---------------- main comp ----------------
-var MC = P.items.addComp("FIGMA EDIT - 1080x1920 30fps", W, H, 1, DUR, FPS); MC.parentFolder = F_MAIN;
-var FTL = MC.layers.add(FC); FTL.name = "FOOTAGE - edited cuts";
-FTL.transform.position.dimensionsSeparated = true;
-setP(FTL.transform.property("ADBE Position_1"), DATA.footY);
-addBlur(FTL, DATA.footB, true);
-for (var t = 0; t < DATA.tops.length; t++) {
-  var n = DATA.tops[t];
-  if (n.caps) {
-    var CC = P.items.addComp("CAPTIONS - word by word", W, H, 1, DUR, FPS); CC.parentFolder = F_PRE;
-    for (var w = 0; w < DATA.caps.length; w++) {
-      var cp = DATA.caps[w];
-      var WL = mkText(CC, cp, cp.txt);
-      WL.transform.anchorPoint.setValue([0, 0]);
-      WL.transform.position.dimensionsSeparated = true;
-      WL.transform.property("ADBE Position_0").setValue(cp.ref[0]);
-      setP(WL.transform.property("ADBE Position_1"), [[cp.t0, cp.ref[1] + 18, "out"], [cp.t0 + 0.2, cp.ref[1]]]);
-      setP(WL.transform.opacity, [[cp.t0, 0, "out"], [cp.t0 + 0.2, 100]]);
-      addBlur(WL, [[cp.t0, 20, "out"], [cp.t0 + 0.2, 0]], false);
-      inOut(WL, cp.tin, cp.tout);
-    }
-    var CL = MC.layers.add(CC); CL.name = "CAPTIONS - word by word";
-    continue;
+// ---------------- scenes ----------------
+var SCN = [];
+for (var si = 0; si < DATA.scenes.length; si++) {
+  var sc = DATA.scenes[si], f0 = sc.f0, f1 = sc.f1, sdur = (f1 - f0) / FPS;
+  setOrg(f0); KSH = 0;
+  PREF = P.items.addFolder(sc.c + " " + sc.n); PREF.parentFolder = F_PRE;
+  var SC = P.items.addComp(sc.c + " - " + sc.n, W, H, 1, sdur, FPS); SC.parentFolder = F_SCN;
+  // footage cut(s): only the frames where the footage is not hidden behind a full-screen card
+  for (var c = 0; c < DATA.clips.length; c++) {
+    var cl = DATA.clips[c]; if (cl.fb <= f0 || cl.fa >= f1) continue;
+    var FL = SC.layers.add(SRC); FL.name = sc.c + " Footage - cut " + (cl.n < 10 ? "0" : "") + cl.n + " (raw " + tc(cl.src) + ")";
+    FL.audioEnabled = false;
+    var fbase = cl.t0 - cl.src - ORG;          // raw time cl.src plays at edit time cl.t0
+    KSH = shiftFor(Math.min(minKey({ y: cl.y, b: cl.bl, s: cl.sc }), 1e9));
+    FL.startTime = fbase + KSH;
+    FL.transform.anchorPoint.setValue(cl.an);
+    FL.transform.position.dimensionsSeparated = true;
+    FL.transform.property("ADBE Position_0").setValue(cl.x);
+    setP(FL.transform.property("ADBE Position_1"), cl.y);
+    setP(FL.transform.scale, cl.sc);
+    if (isKF(cl.bl) || cl.bl > 0) addBlur(FL, cl.bl, true);
+    FL.startTime = fbase; KSH = 0;
+    inOut(FL, cl.fa, cl.fb, sdur);
   }
-  build(n, MC, [0, 0]);
+  // graphics + captions, bottom to top
+  for (var t = 0; t < DATA.tops.length; t++) {
+    var n = DATA.tops[t];
+    if (n.caps) {
+      var ws = [];
+      for (var w = 0; w < DATA.caps.length; w++) if (DATA.caps[w].fa < f1 && DATA.caps[w].fb > f0) ws.push(DATA.caps[w]);
+      if (!ws.length) continue;
+      var CC = mkComp(sc.c + " Captions - word by word", W, H, sdur);
+      var cf0 = 1e9, cf1 = 0;
+      for (var w2 = 0; w2 < ws.length; w2++) {
+        var cp = ws[w2];
+        KSH = shiftFor(cp.t0);
+        var WL = mkText(CC, cp, cp.txt);
+        WL.transform.anchorPoint.setValue([0, 0]);
+        WL.transform.position.dimensionsSeparated = true;
+        WL.transform.property("ADBE Position_0").setValue(cp.ref[0]);
+        setP(WL.transform.property("ADBE Position_1"), [[cp.t0, cp.ref[1] + 18, "out"], [cp.t0 + 0.2, cp.ref[1]]]);
+        setP(WL.transform.opacity, [[cp.t0, 0, "out"], [cp.t0 + 0.2, 100]]);
+        addBlur(WL, [[cp.t0, 20, "out"], [cp.t0 + 0.2, 0]], false);
+        WL.startTime = -KSH; KSH = 0;
+        inOut(WL, Math.max(cp.fa, f0), Math.min(cp.fb, f1), sdur);
+        cf0 = Math.min(cf0, Math.max(cp.fa, f0)); cf1 = Math.max(cf1, Math.min(cp.fb, f1));
+      }
+      var CL = SC.layers.add(CC); CL.name = sc.c + " Captions - word by word";
+      inOut(CL, cf0, cf1, sdur);
+      continue;
+    }
+    if (n.fa < f1 && n.fb > f0) {
+      var GL = build(n, SC, [0, 0], sdur, f0, f1);
+      if (GL && n.n.indexOf(sc.c) !== 0) GL.name = sc.c + " " + n.n.replace(/^S\d\d /, "") + (parseInt(n.n.substr(1, 2), 10) > si + 1 ? " (enters early)" : " (cont.)");
+    }
+  }
+  // this scene's piece of your voice - one audio layer
+  var VL = SC.layers.add(voiceItem); VL.name = sc.c + " VOICE (your audio)";
+  VL.startTime = -ORG; inOut(VL, f0, f1, sdur);
+  SCN.push({ comp: SC, f0: f0, f1: f1 });
 }
-var VL = MC.layers.add(voiceItem); VL.name = "VOICE (your audio - one layer)";
-try { for (var m = 0; m < DATA.scenes.length; m++) MC.markerProperty.setValueAtTime(snap(DATA.scenes[m][0]), new MarkerValue(DATA.scenes[m][1])); } catch (em) { LOG.push("Scene markers skipped"); }
+
+// ---------------- main comp: scenes back to back ----------------
+setOrg(0);
+var MC = P.items.addComp("FIGMA EDIT - 1080x1920 30fps", W, H, 1, DUR, FPS); MC.parentFolder = F_MAIN;
+for (var q = SCN.length - 1; q >= 0; q--) {            // S01 ends up on top of the stack
+  var SL = MC.layers.add(SCN[q].comp); SL.name = SCN[q].comp.name;
+  SL.startTime = SCN[q].f0 / FPS; inOut(SL, SCN[q].f0, SCN[q].f1, DUR);
+}
+try { for (var m = 0; m < DATA.scenes.length; m++) MC.markerProperty.setValueAtTime(DATA.scenes[m].f0 / FPS, new MarkerValue(DATA.scenes[m].c + " " + DATA.scenes[m].n)); } catch (em) { LOG.push("Scene markers skipped"); }
 MC.openInViewer();
 var save = new File(ROOT.fsName + "/Figma_Edit.aep");
 try { P.save(save); } catch (e) { LOG.push("Could not auto-save: " + e); }
 app.endUndoGroup();
-alert("Figma edit built.\n\nMain comp: \"FIGMA EDIT - 1080x1920 30fps\"\nSaved as: " + save.fsName + (LOG.length ? "\n\nNotes:\n" + LOG.join("\n") : ""));
+alert("Figma edit built.\n\nMain comp: \"FIGMA EDIT - 1080x1920 30fps\" (12 scene precomps)\nSaved as: " + save.fsName + (LOG.length ? "\n\nNotes:\n" + LOG.join("\n") : ""));
 })();
