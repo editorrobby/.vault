@@ -4,7 +4,7 @@
      <script src="script.js"></script>
      <script src="extras.js"></script>
    --------------------------------------------------------------
-     1. Clips on loop (6 horizontal 16:9 clips, endless row, in & out)
+     1. Clips on loop (6 horizontal 16:9 clips in a grid, in & out)
      2. Resume button (leans toward the mouse)
      3. Animated favicon (gradient "S", or your own video)
    ============================================================== */
@@ -13,10 +13,8 @@
 
   /* ---------- SETTINGS ---------- */
   const EXTRAS = {
-    clipSpeed: 55,          // px per second the clips row drifts
-    clipHoverSpeed: 12,     // px per second while the mouse is over a clip
-    clipScrollBoost: 0.5,   // how much scrolling speeds the row up (0 = off)
-    clipTilt: 22,           // degrees the row leans back while entering/leaving the screen
+    clipTilt: 14,           // degrees the clips grid leans back near the top/bottom of the screen (0 = off)
+    clipStagger: 90,        // ms between tiles when they rise in / drop out
 
     animatedFavicon: true,  // false = keep the plain favicon files
     faviconVideo: "",       // e.g. "assets/favicon/favicon.mp4" to play a video as the favicon
@@ -28,64 +26,34 @@
   const pageTop = (el) => { let t = 0; while (el) { t += el.offsetTop; el = el.offsetParent; } return t; };
 
   /* ==============================================================
-     1. CLIPS ON LOOP
+     1. CLIPS ON LOOP — grid of 6 looping clips
      ============================================================== */
   function setupClips() {
     const section = q(".clips");
     if (!section) return;
-    const stage = q(".clips-stage", section);
     const tilt = q(".clips-3d", section);
-    const track = q(".clips-track", section);
-    const originals = qa(".clip", track);
-    if (!originals.length) return;
+    const clips = qa(".clip", section);
+    if (!clips.length) return;
 
-    // each clip shows its video once the file loads; a missing file keeps the placeholder
-    originals.forEach((clip, i) => {
+    // each tile shows its video once the file loads; a missing file keeps the placeholder
+    clips.forEach((clip, i) => {
       clip.style.setProperty("--k", i);
+      clip.style.setProperty("--stagger", `${EXTRAS.clipStagger}ms`);
       const v = q("video", clip);
       if (!v) return;
       v.muted = true;
       v.loop = true;
       v.playsInline = true;
-      v.addEventListener("loadeddata", () => clip.classList.add("has-video"));
+      const ready = () => clip.classList.add("has-video");
+      v.addEventListener("loadeddata", ready);
+      v.addEventListener("playing", ready);
+      if (v.readyState >= 2) ready();
     });
-
-    // copy the six clips until the row is long enough to loop without a gap
-    let setW = 1, stageW = 1, clipW = 1, gap = 0;
-    function measure() {
-      clipW = originals[0].offsetWidth;
-      gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      setW = originals.length * (clipW + gap);
-      stageW = stage.clientWidth;
-      const setsNeeded = Math.ceil(stageW / setW) + 1;
-      const setsNow = qa(".clip", track).length / originals.length;
-      for (let s = setsNow; s < setsNeeded; s++) {
-        originals.forEach((clip, i) => {
-          const copy = clip.cloneNode(true);
-          copy.setAttribute("aria-hidden", "true");
-          copy.style.setProperty("--k", i);
-          const v = q("video", copy);
-          if (v) {
-            v.muted = true;
-            const ready = () => copy.classList.add("has-video");
-            v.addEventListener("loadeddata", ready);
-            v.addEventListener("playing", ready);
-            if (v.readyState >= 2) ready();
-          }
-          track.appendChild(copy);
-        });
-      }
-      secTop = pageTop(section);
-      secH = section.offsetHeight;
-    }
-    let secTop = 0, secH = 1;
-    measure();
-    window.addEventListener("resize", measure);
-    if (document.fonts) document.fonts.ready.then(measure);
-    window.addEventListener("load", measure);
+    const videos = clips.map((c) => q("video", c)).filter(Boolean);
+    const playAll = () => videos.forEach((v) => { if (v.paused) { const p = v.play(); if (p) p.catch(() => {}); } });
+    const pauseAll = () => videos.forEach((v) => { if (!v.paused) v.pause(); });
 
     // in & out: rise in when the section arrives, drop away when it leaves
-    let near = false;
     new IntersectionObserver((entries) => {
       entries.forEach((e) => {
         if (e.isIntersecting) {
@@ -96,59 +64,34 @@
           section.classList.toggle("is-past", e.boundingClientRect.top < 0);
         }
       });
-    }, { threshold: 0.18 }).observe(section);
+    }, { threshold: 0.15 }).observe(section);
+
+    // videos play only while the section is on (or near) the screen
+    let near = false;
     new IntersectionObserver((entries) => {
       near = entries[0].isIntersecting;
       section.classList.toggle("is-off", !near);   // pauses its looping animations off screen
-      if (!near) qa("video", track).forEach((v) => v.pause());
-    }, { rootMargin: "300px 0px" }).observe(section);
+      if (near) playAll(); else pauseAll();
+    }, { rootMargin: "200px 0px" }).observe(section);
+    document.addEventListener("visibilitychange", () => { if (document.hidden) pauseAll(); else if (near) playAll(); });
 
-    // hover slows the row down
-    let hover = false;
-    track.addEventListener("mouseover", (e) => { if (e.target.closest(".clip")) hover = true; });
-    track.addEventListener("mouseleave", () => { hover = false; });
+    // scroll-linked lean: flat in the middle of the screen, tilted back near the edges
+    let secTop = 0, secH = 1, lastCx = "", lastCs = "";
+    const measure = () => { secTop = pageTop(section); secH = section.offsetHeight; };
+    measure();
+    window.addEventListener("resize", measure);
+    window.addEventListener("load", measure);
+    if (document.fonts) document.fonts.ready.then(measure);
 
-    let x = 0, speed = EXTRAS.clipSpeed, lastY = scrollY, last = performance.now(), playCheck = 0;
-    let lastCx = "", lastCs = "";
-
-    function frame(now) {
-      const dt = Math.min(now - last, 64) / 1000;
-      last = now;
-      if (near) {
-        // speed: eases toward its target; scrolling gives it a push (and reverses it when scrolling up)
-        const dy = scrollY - lastY;
-        const target = (hover ? EXTRAS.clipHoverSpeed : EXTRAS.clipSpeed) + Math.abs(dy) * EXTRAS.clipScrollBoost * 60;
-        speed += (target - speed) * Math.min(1, dt * 4);
-        const dir = dy < -0.5 ? -1 : 1;
-        x -= speed * dt * dir;
-        if (-x >= setW) x += setW;
-        if (x > 0) x -= setW;
-        track.style.transform = `translate3d(${x.toFixed(2)}px, 0, 0)`;
-
-        // scroll-linked lean: flat in the middle of the screen, tilted back at the edges
+    function frame() {
+      if (near && EXTRAS.clipTilt) {
         const mid = secTop + secH / 2 - scrollY;
-        const p = Math.max(-1, Math.min(1, (mid - innerHeight / 2) / (innerHeight * 0.75)));
+        const p = Math.max(-1, Math.min(1, (mid - innerHeight / 2) / (innerHeight * 0.8)));
         const cx = (p * EXTRAS.clipTilt).toFixed(2);
-        const cs = (1 - Math.abs(p) * 0.08).toFixed(3);
+        const cs = (1 - Math.abs(p) * 0.06).toFixed(3);
         if (cx !== lastCx) { tilt.style.setProperty("--cx", `${cx}deg`); lastCx = cx; }
         if (cs !== lastCs) { tilt.style.setProperty("--cs", cs); lastCs = cs; }
-
-        // only the clips actually on screen play (saves a lot of battery)
-        if (now - playCheck > 250) {
-          playCheck = now;
-          qa(".clip", track).forEach((clip, i) => {
-            const v = q("video", clip);
-            if (!v) return;
-            const left = x + i * (clipW + gap);
-            const visible = left + clipW > -40 && left < stageW + 40;
-            if (v.readyState >= 2 && !clip.classList.contains("has-video")) clip.classList.add("has-video");
-            if (visible && v.paused && v.readyState >= 2) { const pr = v.play(); if (pr) pr.catch(() => {}); }
-            else if (!visible && !v.paused) v.pause();
-            if (visible && v.readyState === 0 && v.preload === "none") { v.preload = "auto"; v.load(); }
-          });
-        }
       }
-      lastY = scrollY;
       requestAnimationFrame(frame);
     }
     requestAnimationFrame(frame);

@@ -26,7 +26,7 @@ Open `index.html` in a browser. No build step.
 The sample clips in `assets/videos/` are placeholders — delete them once real videos are in.
 
 ## Motion (settings at the top of `script.js`, `extras.js` and `styles.css`)
-- Clips on loop (`extras.js`): endless row of 6 looping clips, rise in / drop out, leans back in 3D at the screen edges
+- Clips on loop (`extras.js`): grid of 6 looping 16:9 clips (3 × 2 on computer, 2 × 3 on phone), rise in / drop out, leans back in 3D at the screen edges
 - Smooth scrolling (Lenis, `libs/`), every scroll animation replays when you scroll back
 - Banner: letters rise and tighten, "PORTFOLIO" spreads in, parallax + letter spread on scroll
 - Navbar: drops in, disappears while you scroll and glides back when you stop; current section glows with a sliding pill
