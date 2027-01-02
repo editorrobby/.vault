@@ -6,6 +6,13 @@
   <title>Shruti Portfolio</title>
   <meta name="description" content="Shruti: video editor and motion designer. Selected work, services and contact.">
 
+  <!-- Favicon (browser tab icon) -->
+  <link rel="icon" href="assets/favicon/favicon.ico" sizes="any">
+  <link rel="icon" href="assets/favicon/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/favicon/favicon-32.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="assets/favicon/apple-touch-icon.png">
+  <meta name="theme-color" content="#0c0b0f">
+
   <!-- Theme before paint: the visitor's last choice, otherwise dark -->
   <script>
     (function () {
@@ -217,6 +224,28 @@
     </div>
   </section>
 
+  <!-- ===== CLIPS ON LOOP (6 horizontal 16:9 clips) =====
+       Put your clips at assets/clips/clip-1.mp4 … clip-6.mp4 (16:9, short, muted, under ~5 MB each).
+       Until a file exists, its tile shows a placeholder. -->
+  <section class="clips" id="clips" aria-label="Clips">
+    <div class="clips-head">
+      <p class="label" data-reveal>In motion</p>
+      <h2 class="section-title" data-split data-reveal>Clips on <span class="gradient-text">loop.</span></h2>
+    </div>
+    <div class="clips-stage">
+      <div class="clips-3d">
+        <div class="clips-track">
+          <figure class="clip"><span class="clip-num">01</span><span class="clip-ph"><b>Clip 01</b><small>16:9 · assets/clips/clip-1.mp4</small></span><video src="assets/clips/clip-1.mp4" muted loop playsinline preload="metadata"></video></figure>
+          <figure class="clip"><span class="clip-num">02</span><span class="clip-ph"><b>Clip 02</b><small>16:9 · assets/clips/clip-2.mp4</small></span><video src="assets/clips/clip-2.mp4" muted loop playsinline preload="metadata"></video></figure>
+          <figure class="clip"><span class="clip-num">03</span><span class="clip-ph"><b>Clip 03</b><small>16:9 · assets/clips/clip-3.mp4</small></span><video src="assets/clips/clip-3.mp4" muted loop playsinline preload="metadata"></video></figure>
+          <figure class="clip"><span class="clip-num">04</span><span class="clip-ph"><b>Clip 04</b><small>16:9 · assets/clips/clip-4.mp4</small></span><video src="assets/clips/clip-4.mp4" muted loop playsinline preload="metadata"></video></figure>
+          <figure class="clip"><span class="clip-num">05</span><span class="clip-ph"><b>Clip 05</b><small>16:9 · assets/clips/clip-5.mp4</small></span><video src="assets/clips/clip-5.mp4" muted loop playsinline preload="metadata"></video></figure>
+          <figure class="clip"><span class="clip-num">06</span><span class="clip-ph"><b>Clip 06</b><small>16:9 · assets/clips/clip-6.mp4</small></span><video src="assets/clips/clip-6.mp4" muted loop playsinline preload="metadata"></video></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== ABOUT (stickers can be dragged around; click one to peel it) ===== -->
   <section class="about" id="about">
     <div class="about-stage">
@@ -316,6 +345,14 @@
           communication is key to creating work that truly matches what they want. I'm always
           learning, experimenting, and looking for new ways to improve my craft.
         </p>
+        <!-- Resume button: put your PDF at assets/resume/Shruti-Resume.pdf -->
+        <div class="resume-wrap" data-reveal>
+          <a class="resume-btn" href="assets/resume/Shruti-Resume.pdf" target="_blank" rel="noopener">
+            <svg class="resume-doc" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>
+            <span>View my resume</span>
+            <svg class="resume-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+          </a>
+        </div>
       </div>
 
       <div class="stickers stickers-right" aria-hidden="true">
@@ -427,6 +464,22 @@
             <span class="tool-tile"><img class="tool-icon" src="assets/icons/claude.svg" alt=""></span>
             <span class="tool-name">Claude</span>
           </button>
+          <button class="tool" type="button" style="--brand: #f2f2f2">
+            <span class="tool-tile"><img class="tool-icon" src="assets/icons/elevenlabs.svg" alt=""></span>
+            <span class="tool-name">ElevenLabs</span>
+          </button>
+          <button class="tool" type="button" style="--brand: #8a7dff">
+            <span class="tool-tile"><img class="tool-icon" src="assets/icons/gemini.svg" alt=""></span>
+            <span class="tool-name">Gemini</span>
+          </button>
+          <button class="tool" type="button" style="--brand: #4fb6ff">
+            <span class="tool-tile"><img class="tool-icon" src="assets/icons/google-flow.svg" alt=""></span>
+            <span class="tool-name">Google Flow</span>
+          </button>
+          <button class="tool" type="button" style="--brand: #a259ff">
+            <span class="tool-tile"><img class="tool-icon" src="assets/icons/figma.svg" alt=""></span>
+            <span class="tool-name">Figma</span>
+          </button>
       </div>
     </div>
   </section>
@@ -522,5 +575,6 @@
   <!-- Lenis: smooth scrolling (free MIT library, in libs/) -->
   <script src="libs/lenis.min.js"></script>
   <script src="script.js"></script>
+  <script src="extras.js"></script>
 </body>
 </html>

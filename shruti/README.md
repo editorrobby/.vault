@@ -7,6 +7,9 @@ Open `index.html` in a browser. No build step.
 |---|---|
 | Banner image | replace `assets/images/banner.jpg` (wide, ~2400×900) |
 | Showreel (plays over the banner, muted, looping) | `assets/showreel/showreel.mp4` (16:9, under ~15 MB) |
+| Clips on loop (6 horizontal clips) | `assets/clips/clip-1.mp4` … `clip-6.mp4` (16:9, short, muted) |
+| Resume button | `assets/resume/Shruti-Resume.pdf` |
+| Favicon | `assets/favicon/` (animated in the tab by `extras.js`; settings at its top) |
 | Logo video (round navbar logo) | `assets/logo/logo.mp4` (square, 2–5 s, under ~1 MB) — the "S" shows until then |
 | Videos | each `<button class="card">` in `index.html` (see below) |
 | Bio | the About paragraph in `index.html` |
@@ -22,7 +25,8 @@ Open `index.html` in a browser. No build step.
 
 The sample clips in `assets/videos/` are placeholders — delete them once real videos are in.
 
-## Motion (settings at the top of `script.js` and `styles.css`)
+## Motion (settings at the top of `script.js`, `extras.js` and `styles.css`)
+- Clips on loop (`extras.js`): endless row of 6 looping clips, rise in / drop out, leans back in 3D at the screen edges
 - Smooth scrolling (Lenis, `libs/`), every scroll animation replays when you scroll back
 - Banner: letters rise and tighten, "PORTFOLIO" spreads in, parallax + letter spread on scroll
 - Navbar: drops in, disappears while you scroll and glides back when you stop; current section glows with a sliding pill

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="bg-figma" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3a3e"/>
+      <stop offset="1" stop-color="#18181b"/>
+    </linearGradient>
+    <linearGradient id="rim-figma" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#a259ff" stop-opacity="0.85"/>
+    </linearGradient>
+    <radialGradient id="glow-figma" cx="0.5" cy="0.55" r="0.5">
+      <stop offset="0" stop-color="#a259ff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#a259ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shine-figma" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="54" fill="url(#bg-figma)"/>
+  <rect width="240" height="240" rx="54" fill="url(#glow-figma)"/>
+  <path d="M54 0h132a54 54 0 0 1 54 54v46H0V54A54 54 0 0 1 54 0Z" fill="url(#shine-figma)"/>
+  <rect x="1.75" y="1.75" width="236.5" height="236.5" rx="52.5" fill="none" stroke="url(#rim-figma)" stroke-width="3.5"/>
+  <path d="M84 84a18 18 0 0 1 18-18h18v36h-18a18 18 0 0 1-18-18Z" fill="#f24e1e"/>
+  <path d="M120 66h18a18 18 0 0 1 0 36h-18Z" fill="#ff7262"/>
+  <path d="M84 120a18 18 0 0 1 18-18h18v36h-18a18 18 0 0 1-18-18Z" fill="#a259ff"/>
+  <circle cx="138" cy="120" r="18" fill="#1abcfe"/>
+  <path d="M84 156a18 18 0 0 1 18-18h18v18a18 18 0 0 1-36 0Z" fill="#0acf83"/>
+</svg>
