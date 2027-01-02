@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="bg-gemini" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a3a3e"/>
+      <stop offset="1" stop-color="#18181b"/>
+    </linearGradient>
+    <linearGradient id="rim-gemini" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.28"/>
+      <stop offset="0.45" stop-color="#ffffff" stop-opacity="0.04"/>
+      <stop offset="1" stop-color="#8a7dff" stop-opacity="0.85"/>
+    </linearGradient>
+    <radialGradient id="glow-gemini" cx="0.5" cy="0.55" r="0.5">
+      <stop offset="0" stop-color="#8a7dff" stop-opacity="0.22"/>
+      <stop offset="1" stop-color="#8a7dff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shine-gemini" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="54" fill="url(#bg-gemini)"/>
+  <rect width="240" height="240" rx="54" fill="url(#glow-gemini)"/>
+  <path d="M54 0h132a54 54 0 0 1 54 54v46H0V54A54 54 0 0 1 54 0Z" fill="url(#shine-gemini)"/>
+  <rect x="1.75" y="1.75" width="236.5" height="236.5" rx="52.5" fill="none" stroke="url(#rim-gemini)" stroke-width="3.5"/>
+  <defs><linearGradient id="g-gemini" x1="0.15" y1="0.1" x2="0.85" y2="0.9">
+    <stop offset="0" stop-color="#4f9bff"/><stop offset="0.55" stop-color="#9b72f2"/><stop offset="1" stop-color="#e56f9a"/></linearGradient></defs>
+  <path d="M120 48C124 93 147 116 192 120C147 124 124 147 120 192C116 147 93 124 48 120C93 116 116 93 120 48Z" fill="url(#g-gemini)"/>
+</svg>
